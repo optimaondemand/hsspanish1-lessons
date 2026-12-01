@@ -58,58 +58,173 @@
     .dictrow .num { min-width:26px; height:26px; border-radius:50%; background:#0E1C42; color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .dictrow .lead { font-size:15px; color:#1a2340; flex:1; min-width:120px; }
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ---- Siglo de Oro skin ---- */
+  :root { --ink:#2a1f16; --red:#8e1b2c; --red-dk:#6f1422; --gold:#b8892e; --gold-lt:#e9d39a; --blue:#1d4e8f; --wood:#3a2414;
+          --lime:#f7f1e3; --paper:#efe6d2; --rule:#ddcba4; --muted:#5f554a; --green:#2f6b4f; }
+  body { background: var(--paper) url(../../img/siglo/paper.jpg) repeat; }
+  .canvas-frame { background: #fffdf7; box-shadow: 0 6px 28px rgba(60,40,10,.18); }
+  .sg-fell, .sg-h3, .sg-title, .sg-tlabel, .v-es, .assess-title { font-family: 'IM Fell English', Garamond, Georgia, serif; }
+  /* ceiling + tiles */
+  .sg-ceiling { height: 40px; background: var(--wood) url(../../img/siglo/artesonado.svg) repeat-x; background-size: 67px 40px; }
+  .sg-tiles { height: 30px; background: #f4ecd8 url(../../img/siglo/azulejo.svg) repeat-x; background-size: 30px 30px; border-top: 3px solid var(--blue); border-bottom: 3px solid var(--blue); }
+  /* hero */
+  .sg-hero { position: relative; }
+  .sg-band { height: 340px; background: url(img/m5-hero.jpg) center 45% / cover; position: relative; }
+  .sg-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,15,8,.55) 0%, rgba(25,15,8,0) 40%, rgba(255,253,247,0) 70%, #fffdf7 100%); }
+  .sg-pend { position: absolute; top: -2px; z-index: 1; display: flex; gap: 8px; } .sg-pend img { width: 150px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .sg-pend.l { left: 22px; } .sg-pend.r { right: 22px; }
+  .sg-brand { position: absolute; z-index: 1; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; letter-spacing: .04em; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .sg-brand img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 3px; box-sizing: border-box; }
+  .sg-brand b { font-weight: 600; display: block; } .sg-brand small { display: block; font-size: 11.5px; letter-spacing: .06em; opacity: .92; }
+  .sg-titlecard { position: relative; z-index: 2; max-width: 700px; margin: -130px auto 0; padding: 7px; border-radius: 360px 360px 4px 4px / 150px 150px 4px 4px;
+      background: linear-gradient(135deg,#f3dc93 0%,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4 100%); box-shadow: 0 10px 26px rgba(40,20,5,.3); }
+  .sg-titlein { background: var(--lime) url(../../img/siglo/paper.jpg) repeat; border-radius: 354px 354px 2px 2px / 144px 144px 2px 2px; padding: 42px 30px 16px; text-align: center; }
+  .sg-kick { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-where { display: inline-block; margin: 8px 0 0; padding: 3px 14px; border: 1px solid var(--rule); border-radius: 999px; background: #fffdf7; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
+  .sg-title { font-family: 'IM Fell English SC', Garamond, Georgia, serif; font-size: 46px; line-height: 1.08; color: var(--red); margin: 8px 0 2px; font-weight: 400; }
+  .sg-title .sol { color: var(--gold); } .sg-title .dg { font-family: 'IM Fell English', Georgia, serif; }
+  .sg-sub { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 19px; color: var(--muted); }
+  .sg-flourish { display: block; margin: 10px auto 2px; width: 340px; max-width: 80%; height: auto; }
+  .sg-caption { text-align: center; font-size: 13px; color: var(--muted); padding: 10px 16px 0; font-style: italic; }
+  .sg-info { display: flex; flex-wrap: wrap; margin: 14px 34px 0; background: var(--lime); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--blue); border-radius: 4px; }
+  .sg-info > div { flex: 1 1 150px; padding: 10px 16px; border-right: 1px solid var(--rule); }
+  .sg-info > div:last-child { border-right: 0; }
+  .sg-il { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 3px; }
+  .sg-iv { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .sg-is { display: block; font-family: 'IM Fell English', Garamond, Georgia, serif; font-style: italic; font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) { .sg-info { margin: 12px 12px 0; } }
+  /* cards */
+  .sg-card { position: relative; background: #fffdf7; border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: 4px; padding: 22px 26px; margin: 0 0 36px; box-shadow: 0 1px 4px rgba(60,40,10,.07); }
+  .sg-card + .sg-card::before { content: ''; position: absolute; top: -32px; left: 50%; width: 22px; height: 26px; transform: translateX(-50%); background: url(../../img/siglo/campana.svg) center / contain no-repeat; }
+  .sg-kicker { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; font-weight: 700; }
+  .sg-part { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-num { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IM Fell English SC', Georgia, serif;
+      font-size: 21px; letter-spacing: 0; color: var(--red); background: radial-gradient(circle, #fffdf7 58%, transparent 60%), linear-gradient(135deg,#f3dc93,#c99a38 40%,#8a6119 60%,#f6e3a4); }
+  .sg-h3 { font-size: 29px !important; font-weight: 400; color: var(--ink) !important; margin: 4px 0 10px !important; line-height: 1.15; }
+  .pill-time { background: transparent; color: var(--red); border: 1px solid var(--red); letter-spacing: .05em; font-weight: 600; }
+  .vocab-item { background: var(--lime); border-color: var(--rule); border-left: 4px solid var(--blue); }
+  .v-es { color: var(--ink); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 23px; font-weight: 700; line-height: 1.25; min-width: 200px; } .v-en { color: #1a2340; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.35; }
+  .v-pic { flex: 0 0 auto; width: 240px; height: 180px; object-fit: cover; border-radius: 2px; border: 3px solid #c7922c; outline: 1px solid #e9d39a; outline-offset: -5px; background: #3b2a1a; box-shadow: 0 2px 6px rgba(0,0,0,.25); } .vocab-item:has(.v-pic) { gap: 16px; padding: 12px 16px; } @media (max-width: 640px) { .vocab-item:has(.v-pic) { flex-wrap: wrap; } .vocab-item .v-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
+  .say { background: var(--blue); border-radius: 50%; min-width: 40px; width: 40px; height: 40px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold-lt); }
+  .say:hover { background: #163d70; } .say.playing { background: var(--gold); }
+  .reveal-btn, .rep-btn, .rep-check, .go-btn { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; padding: 9px 20px !important; color: #fff !important; }
+  .reveal-btn:hover, .rep-btn:hover, .rep-check:hover { background: var(--red-dk) !important; }
+  .optima-widget { background: #fffdf7; border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 4px; }
+  .widget-kicker { color: var(--blue); letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; }
+  .widget-question { color: var(--ink); }
+  .widget-options button { border-color: var(--rule); border-radius: 999px; color: var(--ink); }
+  .widget-options button:hover { background: var(--lime); border-color: var(--gold); }
+  .widget-options button.correct, .widget-options button.correct:hover { background: #2A9D5C; color: #fff; border-color: #2A9D5C; }
+  .widget-options button.incorrect, .widget-options button.incorrect:hover { background: #C0392B; color: #fff; border-color: #C0392B; }
+  .widget-options button.selected:hover { background: var(--ink); color: #fff; }
+  .widget-options button.selected { background: var(--ink); border-color: var(--ink); }
+  .widget-feedback, .rep-fb { border-left-color: var(--gold); background: var(--lime); }
+  .widget-reset { border-color: var(--red); color: var(--red); border-radius: 999px; } .widget-reset:hover { background: #fbf3f2; }
+  .widget-feedback.fb-ok > strong:first-child { color: #1e8a3c; font-weight: 800; font-size: 16px; }
+  .widget-feedback.fb-ok > strong:first-child::before { content: "\2713 "; }
+  .rep-input { border-color: var(--rule); border-bottom: 2px solid var(--gold); border-radius: 4px; font-family: 'IM Fell English', Georgia, serif; font-size: 18px; color: var(--ink); }
+  .gtable th, .conj-table th { background: var(--red); color: #fff; font-family: 'IM Fell English SC', Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: .03em; }
+  .gtable td, .conj-table td { border-color: var(--rule); }
+  .gtable tr:nth-child(even) td { background: #fbf6ea; } .conj-table td.subj { background: var(--lime); }
+  .gtable.big th { font-size: 22px; letter-spacing: .02em; padding-top: 11px; padding-bottom: 11px; } .gtable.big td { font-size: 18px; padding-top: 12px; padding-bottom: 12px; } .gtable.big .pron { font-size: 19px; }
+  .pron { color: var(--red); }
+  .opt-strip { background: var(--lime); border: 1px dashed var(--gold); }
+  .culture-box { background: #fbf5e8; border-color: var(--rule); border-left: 5px solid var(--blue); }
+  .virtue-box { background: #fbf3f2; border-color: #e5c9c9; border-left: 5px solid var(--red); }
+  .markdone { background: #f1f7f3; border-color: var(--green); border-radius: 4px; }
+  .acc-bank { border-color: var(--gold); background: var(--lime); }
+  .flip-front { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 6px; }
+  .flip-back { background: var(--red) !important; border: 1px solid var(--red-dk) !important; border-radius: 6px; }
+  .flip-es { font-family: 'IM Fell English', Georgia, serif; font-weight: 400 !important; font-size: 25px !important; color: var(--ink) !important; }
+  .flip-en { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-weight: 400 !important; font-size: 22px !important; color: #fff !important; }
+  .flip-back .flip-hint { color: #f3dfd9 !important; }
+  /* flashcards with a painting on the back (Vocabulario) */
+  .flip-grid.has-art { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .flip-grid.has-art .flip-inner { min-height: 300px; }
+  .flip-grid.has-art .flip-back { justify-content: flex-start; gap: 6px; padding: 10px 10px 8px; }
+  .flip-grid.has-art .flip-back:not(:has(.flip-pic)) { justify-content: center; }
+  .flip-pic { position: relative; display: block; width: 100%; }
+  .flip-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 3px solid #d7ad4c; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .flip-arrow { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 26px; font-weight: 700;
+      line-height: 38px; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.4); }
+  .flip-credit { font-size: 11.5px; line-height: 1.3; color: #f3dfd9; font-style: italic; }
+  .flip-credit em { font-style: normal; }
+  .sg-credits { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--ink); } .flip-card:focus-visible .flip-front { box-shadow: 0 0 0 3px var(--gold) !important; }
+  .rep-block { background: var(--lime) !important; border-color: var(--rule) !important; border-left: 4px solid var(--blue) !important; border-radius: 4px !important; }
+  .mw-acc { background: var(--lime) !important; border: 1px dashed var(--gold) !important; }
+  .mw-acc button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; background: #fffdf7 !important; border-radius: 6px !important; }
+  .mw-acc button:hover { background: #fff !important; border-color: var(--gold) !important; }
+  .assess-card { background: #fffdf7; border: 1px solid var(--rule); border-top: 4px solid var(--red); border-radius: 4px; }
+  .assess-title { font-size: 27px !important; color: var(--ink); }
+  .mw-check { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* "All Your Work" card: same function, Siglo de Oro look (my-work.js sets inline styles, hence !important) */
+  .mw-save { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 4px !important;
+      outline: 1px solid var(--gold-lt); outline-offset: -7px; padding: 26px 30px 22px !important; box-shadow: 0 4px 16px rgba(60,40,10,.10) !important; }
+  .mw-save > div[style*="font-size:22px"] { font-family: 'IM Fell English SC', Georgia, serif; font-size: 30px !important; font-weight: 400 !important; color: var(--red) !important; }
+  .mw-save p { color: var(--muted) !important; }
+  .mw-save .mw-name { border: 1.5px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; border-radius: 4px !important; background: #fffdf7 !important; font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink); }
+  .mw-save .mw-copy { background: #fff !important; color: var(--red) !important; border: 1.5px solid var(--red) !important; border-radius: 999px !important; }
+  .mw-save .mw-pdf { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* En el cuadro */
+  .sg-cuadro { margin: 4px 0 6px; padding: 18px 20px 14px; background: linear-gradient(180deg, var(--lime), #fffdf7); border: 1px solid var(--rule); border-radius: 4px; text-align: center; }
+  .sg-tlabel { font-size: 27px; font-style: italic; color: var(--ink); }
+  .sg-cuadro p { font-size: 17px; color: var(--ink); line-height: 1.6; margin: 8px auto 12px; max-width: 640px; }
+  .sg-arch.wide, .sg-arch.wide > div, .sg-arch.wide img { border-radius: 50% 50% 0 0 / 18% 18% 0 0; } .sg-arch.wide { max-width: 560px; } .sg-arch.wide + .sg-tiles { max-width: 578px; }
+  .sg-arch { max-width: 340px; margin: 0 auto; padding: 8px 8px 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg,#e3d6b9,#cbb991); border: 1px solid #b9a67c; border-bottom: 0; }
+  .sg-arch > div { padding: 5px; border-radius: 999px 999px 0 0; background: linear-gradient(135deg,#f3dc93,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4); }
+  .sg-arch img { display: block; width: 100%; border-radius: 999px 999px 0 0; }
+  .sg-arch + .sg-tiles { max-width: 358px; margin: 0 auto 10px; height: 22px; background-size: 22px 22px; }
+  .sg-phrase { font-family: 'IM Fell English', Georgia, serif; font-size: 26px; color: var(--ink); margin-top: 6px; }
+  .sg-blank { display: inline-block; min-width: 120px; border-bottom: 2px dashed var(--gold); color: var(--muted); }
+  .sg-blank.filled { border-bottom-color: transparent; color: var(--red); }
+  .sg-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+  .sg-opts button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px; color: var(--ink); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 16px; cursor: pointer; }
+  .sg-opts button:hover { border-color: var(--gold); background: var(--lime); }
+  .sg-opts button.right { background: var(--green); color: #fff; border-color: var(--green); }
+  .sg-opts button.wrong { border-color: var(--red); color: var(--red); text-decoration: line-through; }
+  .sg-fb { min-height: 22px; font-size: 15px; line-height: 1.45; margin-top: 8px; }
+  .sg-fb.ok { color: #1e8a3c; font-weight: 700; } .sg-fb.no { color: var(--red); }
+  .sg-look { margin: 14px auto 2px; max-width: 620px; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 16px; font-size: 16px; color: var(--ink); text-align: left; }
+  .sg-look summary { cursor: pointer; color: var(--blue); font-weight: 600; } .sg-look summary::marker { color: var(--gold); }
+  .sg-foot { background: var(--wood) !important; border-top: 3px solid var(--gold) !important; }
+  .sg-plaza { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); }
+  @media (max-width: 640px) { .sg-pend { display: none; } .sg-brand { left: 22px; } }
+  @media (max-width: 640px) {
+    .sg-band { height: 200px; } .sg-titlecard { margin: -70px 12px 0; } .sg-titlein { padding: 30px 14px 12px; } .sg-title { font-size: 34px; }
+    .sg-card { padding: 18px 16px; } .sg-h3 { font-size: 24px !important; }
+  }
+</style>
 </head>
 <body>
 <div class="canvas-frame">
 
-<div data-ra-skip style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SPANISH 1 <span style="font-size:22px;">&#127758;</span></div>
+<div class="sg-hero" data-ra-skip>
+  <div class="sg-ceiling"></div>
+  <div class="sg-band"><div class="sg-brand"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt=""><span><b>Optima Academy Online</b><small>An Education Experience Company</small></span></div></div>
+  <div class="sg-titlecard"><div class="sg-titlein">
+    <div class="sg-kick">Spanish 1 &nbsp;&#10070;&nbsp; M&oacute;dulo 5 &middot; La comida</div>
+    <div class="sg-where">Lesson 5.04 &middot; Day 4 of 8</div>
+    <h1 class="sg-title">Aplicaci&oacute;n</h1>
+    <div class="sg-sub">Use It in Writing &amp; by Ear &middot; about 50 minutes</div>
+    <svg class="sg-flourish" viewBox="0 0 340 30" fill="none" stroke="#b8892e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M150 15 C 120 15, 92 5, 66 12 C 50 17, 44 25, 34 23 C 25 21, 29 11, 38 13 C 45 15, 42 22, 35 21"/><path d="M190 15 C 220 15, 248 5, 274 12 C 290 17, 296 25, 306 23 C 315 21, 311 11, 302 13 C 295 15, 298 22, 305 21"/><path d="M170 6 L178 15 L170 24 L162 15 Z" fill="#b8892e" stroke="none"/><circle cx="154" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/><circle cx="186" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/></svg>
+  </div></div>
+  <div class="sg-caption">El cuadro del m&oacute;dulo: Juan S&aacute;nchez Cot&aacute;n, <em>Bodeg&oacute;n con membrillo, repollo, mel&oacute;n y pepino</em> (<em>Still Life with Quince, Cabbage, Melon and Cucumber</em>), about 1602</div>
+  <div class="sg-info"><div><span class="sg-il">Quarter / Module</span><span class="sg-iv">Q3 &middot; M&oacute;dulo 5</span><span class="sg-is">La comida</span></div><div><span class="sg-il">Lesson</span><span class="sg-iv">Lesson 5.04 &middot; Day 4 of 8</span></div><div><span class="sg-il">Topic</span><span class="sg-iv">Aplicaci&oacute;n: saber/conocer &amp; pronombres</span></div><div><span class="sg-il">Module Theme</span><span class="sg-iv">Food &amp; Shopping</span></div></div>
 </div>
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-
-<div data-ra-skip style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q3 &middot; M&oacute;dulo 5</div>
-        <div style="font-size: 12px; color: #666;">La comida</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 5.04 &middot; Day 4 of 8</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Aplicaci&oacute;n: saber/conocer &amp; pronombres</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Food &amp; Shopping</div>
-    </div>
-</div>
-
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 5.04</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;"><span class="sol">&#9733;</span> Aplicaci&oacute;n &mdash; Use It in Writing &amp; by Ear</div>
-        <div style="font-size: 16px; color: #666;">Lesson &middot; about 50 minutes</div>
-    </div>
-
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+    <div class="sg-card">
+        <div class="sg-kicker">TODAY'S FOCUS</div>
         <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Yesterday you learned the rules. Today you <em>use</em> them &mdash; in writing and by ear.</div>
         <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">This is your <strong>second encounter</strong> with <em>saber</em>/<em>conocer</em> and the direct-object pronouns, a day after the first on purpose &mdash; spacing is how a choice becomes automatic. There's <strong>no new grammar</strong> today. You'll make the calls yourself in a short guided writing, then train your ear with a five-sentence dictation using the exact clips from Lesson 5.03. It's all ungraded: mistakes here are how the habit gets built. You'll finish with a short <strong>production round</strong>: whole sentences that combine <em>gustar</em>, <em>saber</em> or <em>conocer</em>, and a pronoun.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div class="sg-card">
+        <div class="sg-kicker">BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
             <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
             <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> choose <em>saber</em> or <em>conocer</em>, and the right pronoun, to complete a sentence.</div>
@@ -125,9 +240,9 @@
     </div>
 
     <!-- PART 1 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9200; PART 1 &middot; PARA EMPEZAR <span class="pill-time">5 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">The rules, in one breath</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">I</span><span>PARA EMPEZAR</span><span class="pill-time">5 min</span></div>
+        <h3 class="sg-h3">The rules, in one breath</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Say the two shortcuts aloud before you write: <strong>saber</strong> = facts &amp; skills (<em>how to</em>); <strong>conocer</strong> = people &amp; places (<em>familiar with</em>). And a pronoun (<em>lo/la/los/las</em>) replaces a thing you've already named &mdash; matching its gender and number, sitting before the verb.</p>
         <div class="optima-widget ow-reflect">
             <div class="widget-kicker">&#128173; QUICK CHECK-IN &middot; no wrong answer</div>
@@ -143,10 +258,10 @@
     </div>
 
     <!-- PART 2 · Guided writing -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9997;&#65039; PART 2 &middot; ESCRITURA GUIADA <span class="pill-time">14 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">You make the choice</h3>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">On paper or in a document, copy each sentence and fill the blank. Items&nbsp;1&ndash;4 want the correct form of <strong>saber</strong> or <strong>conocer</strong>; items&nbsp;5&ndash;6 want the correct pronoun (<strong>lo, la, los, las</strong>). Say <em>why</em> as you write. Commit to all six before you reveal &mdash; the thinking is the practice.</p>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">II</span><span>ESCRITURA GUIADA</span><span class="pill-time">14 min</span></div>
+        <h3 class="sg-h3">You make the choice</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">Type the missing word in the box after each sentence. Items&nbsp;1&ndash;4 want the correct form of <strong>saber</strong> or <strong>conocer</strong>; items&nbsp;5&ndash;6 want the correct pronoun (<strong>lo, la, los, las</strong>). Think <em>why</em> as you type. Commit to all six before you reveal &mdash; the thinking is the practice.</p>
 
         <div class="contrast" style="margin-bottom:16px;">
             <div class="col ser">
@@ -160,16 +275,16 @@
         </div>
 
         <ol style="font-size:17px;color:#1a2340;line-height:1.9;margin:0 0 4px 1.2em;">
-            <li>Yo ______ cocinar tortilla espa&ntilde;ola. <span style="color:#6b7a99;font-size:14px;">(saber / conocer)</span></li>
-            <li>Nosotros ______ un buen mercado en Sevilla. <span style="color:#6b7a99;font-size:14px;">(saber / conocer)</span></li>
-            <li>&iquest;______ (t&uacute;) a mi amigo Diego? <span style="color:#6b7a99;font-size:14px;">(saber / conocer)</span></li>
-            <li>Ella ______ d&oacute;nde est&aacute; el supermercado. <span style="color:#6b7a99;font-size:14px;">(saber / conocer)</span></li>
-            <li>&iquest;La fruta? Yo ______ compro en el mercado. <span style="color:#6b7a99;font-size:14px;">(lo / la / los / las)</span></li>
-            <li>&iquest;Los huevos? El camarero ______ pone en la mesa. <span style="color:#6b7a99;font-size:14px;">(lo / la / los / las)</span></li>
-        </ol>
+            <li class="mw-box"><span class="mw-prompt">Yo ______ cocinar tortilla espa&ntilde;ola. <span style="color:#6b7a99;font-size:14px;">(saber / conocer)</span></span><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r1" data-hints="[[&quot;\\bconozco\\b&quot;, &quot;Cooking is a skill: saber.&quot;], [&quot;\\bsabo\\b&quot;, &quot;The yo form of saber is irregular: sé.&quot;], [&quot;^se$&quot;, &quot;Right word; it needs its accent: sé.&quot;]]" data-hint-else="Not yet. Ask: a skill or a fact (saber) or a person or place (conocer)? Which thing does the pronoun stand for?" data-answer="sé" aria-label="Your answer" placeholder="your answer" style="width:150px;max-width:100%;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;padding:2px 8px;margin-left:8px;vertical-align:middle;resize:vertical"></textarea></li>
+            <li class="mw-box"><span class="mw-prompt">Nosotros ______ un buen mercado en Sevilla. <span style="color:#6b7a99;font-size:14px;">(saber / conocer)</span></span><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r1" data-hints="[[&quot;\\bsabemos\\b&quot;, &quot;A market is a place: conocer.&quot;], [&quot;\\bconozcamos\\b&quot;, &quot;With nosotros: conocemos.&quot;]]" data-hint-else="Not yet. Ask: a skill or a fact (saber) or a person or place (conocer)? Which thing does the pronoun stand for?" data-answer="conocemos" aria-label="Your answer" placeholder="your answer" style="width:150px;max-width:100%;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;padding:2px 8px;margin-left:8px;vertical-align:middle;resize:vertical"></textarea></li>
+            <li class="mw-box"><span class="mw-prompt">&iquest;______ (t&uacute;) a mi amigo Diego? <span style="color:#6b7a99;font-size:14px;">(saber / conocer)</span></span><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r1" data-hints="[[&quot;\\bsabes\\b&quot;, &quot;Diego is a person (see the personal a): conocer.&quot;], [&quot;\\bconozco\\b&quot;, &quot;The subject is tú: conoces.&quot;]]" data-hint-else="Not yet. Ask: a skill or a fact (saber) or a person or place (conocer)? Which thing does the pronoun stand for?" data-answer="conoces" aria-label="Your answer" placeholder="your answer" style="width:150px;max-width:100%;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;padding:2px 8px;margin-left:8px;vertical-align:middle;resize:vertical"></textarea></li>
+            <li class="mw-box"><span class="mw-prompt">Ella ______ d&oacute;nde est&aacute; el supermercado. <span style="color:#6b7a99;font-size:14px;">(saber / conocer)</span></span><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r1" data-hints="[[&quot;\\bconoce\\b&quot;, &quot;Where it is = information: saber.&quot;], [&quot;\\b(se|sabo)\\b&quot;, &quot;The subject is ella: sabe.&quot;]]" data-hint-else="Not yet. Ask: a skill or a fact (saber) or a person or place (conocer)? Which thing does the pronoun stand for?" data-answer="sabe" aria-label="Your answer" placeholder="your answer" style="width:150px;max-width:100%;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;padding:2px 8px;margin-left:8px;vertical-align:middle;resize:vertical"></textarea></li>
+            <li class="mw-box"><span class="mw-prompt">&iquest;La fruta? Yo ______ compro en el mercado. <span style="color:#6b7a99;font-size:14px;">(lo / la / los / las)</span></span><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r1" data-hints="[[&quot;^(lo|los|las)$&quot;, &quot;la fruta is feminine and singular: la.&quot;]]" data-hint-else="Not yet. Ask: a skill or a fact (saber) or a person or place (conocer)? Which thing does the pronoun stand for?" data-answer="la" aria-label="Your answer" placeholder="your answer" style="width:150px;max-width:100%;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;padding:2px 8px;margin-left:8px;vertical-align:middle;resize:vertical"></textarea></li>
+            <li class="mw-box"><span class="mw-prompt">&iquest;Los huevos? El camarero ______ pone en la mesa. <span style="color:#6b7a99;font-size:14px;">(lo / la / los / las)</span></span><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r1" data-hints="[[&quot;^(lo|la|las)$&quot;, &quot;los huevos is masculine and plural: los.&quot;]]" data-hint-else="Not yet. Ask: a skill or a fact (saber) or a person or place (conocer)? Which thing does the pronoun stand for?" data-answer="los" aria-label="Your answer" placeholder="your answer" style="width:150px;max-width:100%;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;padding:2px 8px;margin-left:8px;vertical-align:middle;resize:vertical"></textarea></li>
+        </ol><div data-mw-added class="mw-acc" data-ra-skip style="margin:6px 0 4px;background:#FFFFFF;border:1px dashed #9FB3CC;border-radius:8px;padding:5px 12px 8px;max-width:560px"><span style="display:block;font-size:12.5px;color:#41506b;font-style:italic">Accents are part of the word. Click in a box, then click a letter to add it.</span><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uuml;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iquest;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iexcl;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uuml;</button></div>
 
         <div style="margin-top:14px;">
-            <button class="reveal-btn">Reveal the answer key</button>
+            <button class="reveal-btn" data-mw-gate="l5-04-r1">Reveal the answer key</button>
             <div class="reveal-body">
                 <strong>1. s&eacute;</strong> &mdash; a skill (<em>how to</em> cook) &rarr; <em>saber</em>.<br>
                 <strong>2. conocemos</strong> &mdash; a place we're familiar with &rarr; <em>conocer</em>.<br>
@@ -187,113 +302,102 @@
     </div>
 
     <!-- PART 3 · Dictation -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127911; PART 3 &middot; DICTADO <span class="pill-time">13 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Listen and write &mdash; five sentences</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">III</span><span>DICTADO</span><span class="pill-time">13 min</span></div>
+        <h3 class="sg-h3">Listen and write &mdash; five sentences</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">These are the same clips you met in Lesson 5.03 &mdash; now the training wheels are off. For each one: click <strong>&#128266;</strong> (play as many times as you need), write down exactly what you hear, mind your accents, then reveal to check. Don't reveal until you've written your best guess.</p>
 
+        <div data-mw-added class="mw-acc" data-ra-skip style="margin:6px 0 4px;background:#FFFFFF;border:1px dashed #9FB3CC;border-radius:8px;padding:5px 12px 8px;max-width:560px"><span style="display:block;font-size:12.5px;color:#41506b;font-style:italic">Accents are part of the word. Click in a box, then click a letter to add it.</span><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uuml;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iquest;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iexcl;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uuml;</button></div>
         <div class="dictrow">
             <div class="num">1</div>
             <button class="say" data-audio="grammar/s2m5-se.mp3" aria-label="Escuchar">&#128266;</button>
-            <div class="lead">Write what you hear&hellip;</div>
-            <button class="reveal-btn">Reveal</button>
+            <div class="lead">Write what you hear&hellip;</div><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r2" data-hints="[[&quot;\\bconozco\\b&quot;, &quot;Listen again: a skill uses saber.&quot;], [&quot;^(?!yo\\b)&quot;, &quot;Listen to the first word: yo.&quot;], [&quot;\\bse\\b&quot;, &quot;Right sound; the word \&quot;I know\&quot; needs its accent: sé.&quot;], [&quot;^(?!.*\\bcocinar\\b)&quot;, &quot;It ends with the skill: cocinar.&quot;]]" data-hint-else="Almost. Play it again: yo + sé + one more word." data-answer="Yo sé cocinar." aria-label="Type what you hear" placeholder="Type what you hear, then press Check" style="flex-basis:100%;width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;margin:6px 0;resize:vertical"></textarea>
+            <button class="reveal-btn" data-mw-gate="l5-04-r2">Reveal</button>
             <div class="reveal-body" style="flex-basis:100%;"><strong>Yo s&eacute; cocinar.</strong> (I know how to cook.) &mdash; <em>saber</em> + infinitive = a skill.</div>
         </div>
 
         <div class="dictrow">
             <div class="num">2</div>
             <button class="say" data-audio="grammar/s2m5-conozco.mp3" aria-label="Escuchar">&#128266;</button>
-            <div class="lead">Write what you hear&hellip;</div>
-            <button class="reveal-btn">Reveal</button>
+            <div class="lead">Write what you hear&hellip;</div><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r3" data-hints="[[&quot;\\bconoco\\b&quot;, &quot;conocer has a z in the yo form: conozco.&quot;], [&quot;^(?!.*\\bun buen\\b)&quot;, &quot;\&quot;a good\&quot; = un buen (short for bueno before the noun).&quot;], [&quot;^(?!.*\\brestaurante\\b)&quot;, &quot;The last word is restaurante.&quot;]]" data-hint-else="Almost. Play it again and compare word by word: the sentence has 5 words." data-answer="Yo conozco un buen restaurante." aria-label="Type what you hear" placeholder="Type what you hear, then press Check" style="flex-basis:100%;width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;margin:6px 0;resize:vertical"></textarea>
+            <button class="reveal-btn" data-mw-gate="l5-04-r3">Reveal</button>
             <div class="reveal-body" style="flex-basis:100%;"><strong>Yo conozco un buen restaurante.</strong> (I know a good restaurant.) &mdash; a place &rarr; <em>conocer</em>.</div>
         </div>
 
         <div class="dictrow">
             <div class="num">3</div>
             <button class="say" data-audio="grammar/s2m5-sabes.mp3" aria-label="Escuchar">&#128266;</button>
-            <div class="lead">Write what you hear&hellip;</div>
-            <button class="reveal-btn">Reveal</button>
+            <div class="lead">Write what you hear&hellip;</div><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r4" data-hints="[[&quot;^(?!sabes)&quot;, &quot;It starts with \&quot;Do you know\&quot;: sabes.&quot;], [&quot;^(?!.*\\bdonde esta\\b)&quot;, &quot;\&quot;where it is\&quot; = dónde está.&quot;], [&quot;^(?!.*\\bel mercado\\b)&quot;, &quot;It ends with el mercado.&quot;]]" data-hint-else="Almost. Remember the ¿ ? and the accents on dónde and está." data-answer="¿Sabes dónde está el mercado?" aria-label="Type what you hear" placeholder="Type what you hear, then press Check" style="flex-basis:100%;width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;margin:6px 0;resize:vertical"></textarea>
+            <button class="reveal-btn" data-mw-gate="l5-04-r4">Reveal</button>
             <div class="reveal-body" style="flex-basis:100%;"><strong>&iquest;Sabes d&oacute;nde est&aacute; el mercado?</strong> (Do you know where the market is?) &mdash; information &rarr; <em>saber</em>; note the accents on <em>d&oacute;nde</em> and <em>est&aacute;</em>.</div>
         </div>
 
         <div class="dictrow">
             <div class="num">4</div>
             <button class="say" data-audio="grammar/s2m5-dop1.mp3" aria-label="Escuchar">&#128266;</button>
-            <div class="lead">Write what you hear&hellip;</div>
-            <button class="reveal-btn">Reveal</button>
+            <div class="lead">Write what you hear&hellip;</div><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r5" data-hints="[[&quot;\\blo compro\\b&quot;, &quot;la fruta is feminine: la compro.&quot;], [&quot;^(?!.*\\bla compro\\b)&quot;, &quot;You hear the pronoun before the verb: la compro.&quot;], [&quot;^(?!.*\\ben el mercado\\b)&quot;, &quot;It ends with \&quot;at the market\&quot;: en el mercado.&quot;]]" data-hint-else="Almost. Two parts: ¿La fruta? + La compro en el mercado." data-answer="¿La fruta? La compro en el mercado." aria-label="Type what you hear" placeholder="Type what you hear, then press Check" style="flex-basis:100%;width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;margin:6px 0;resize:vertical"></textarea>
+            <button class="reveal-btn" data-mw-gate="l5-04-r5">Reveal</button>
             <div class="reveal-body" style="flex-basis:100%;"><strong>&iquest;La fruta? La compro en el mercado.</strong> (The fruit? I buy it at the market.) &mdash; <em>la</em> replaces <em>la fruta</em>.</div>
         </div>
 
         <div class="dictrow">
             <div class="num">5</div>
             <button class="say" data-audio="grammar/s2m5-dop2.mp3" aria-label="Escuchar">&#128266;</button>
-            <div class="lead">Write what you hear&hellip;</div>
-            <button class="reveal-btn">Reveal</button>
+            <div class="lead">Write what you hear&hellip;</div><textarea data-mw-added class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r6" data-hints="[[&quot;\\blos pono\\b&quot;, &quot;The yo form of poner has a g: pongo.&quot;], [&quot;^(?!.*\\blos pongo\\b)&quot;, &quot;You hear the pronoun before the verb: los pongo.&quot;], [&quot;^(?!.*\\ben la mesa\\b)&quot;, &quot;It ends with \&quot;on the table\&quot;: en la mesa.&quot;]]" data-hint-else="Almost. Two parts: ¿Los huevos? + Los pongo en la mesa." data-answer="¿Los huevos? Los pongo en la mesa." aria-label="Type what you hear" placeholder="Type what you hear, then press Check" style="flex-basis:100%;width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;margin:6px 0;resize:vertical"></textarea>
+            <button class="reveal-btn" data-mw-gate="l5-04-r6">Reveal</button>
             <div class="reveal-body" style="flex-basis:100%;"><strong>&iquest;Los huevos? Los pongo en la mesa.</strong> (The eggs? I put them on the table.) &mdash; <em>los</em> replaces <em>los huevos</em>.</div>
         </div>
 
         <p style="font-size:14px;color:#6b7a99;margin:10px 0 0;">Notice how the pronoun always matches the food it stands for &mdash; that agreement is exactly what your ear is learning to expect.</p>
     </div>
 
-    <!-- PART 4 · Contrast checks -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#129504; PART 4 &middot; &iquest;CU&Aacute;L ES CORRECTO&#63; <span class="pill-time">8 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Two to finish on</h3>
-        <p style="font-size:16px;color:#1a2340;line-height:1.6;margin:0 0 4px;">Same questions every time: fact/skill (saber) or person/place (conocer)? And does the pronoun match the thing?</p>
-
-        <div class="optima-widget ow-eval">
-            <div class="widget-kicker">&#9989; TRY IT &middot; choose the verb</div>
-            <div class="widget-question">"Yo no ______ a la nueva camarera todav&iacute;a." (I don't ______ the new waitress yet.)</div>
-            <div class="widget-options">
-                <button data-correct="true">conozco</button>
-                <button data-correct="false">s&eacute;</button>
-            </div>
-            <div class="widget-feedback"></div>
-            <button class="widget-reset">Reset</button>
-        </div>
-
-        <div class="optima-widget ow-eval">
-            <div class="widget-kicker">&#9989; TRY IT &middot; which pronoun?</div>
-            <div class="widget-question">"&iquest;El postre? Mi hermano ______ prepara." (The dessert? My brother makes ______.)</div>
-            <div class="widget-options">
-                <button data-correct="false">la</button>
-                <button data-correct="true">lo</button>
-                <button data-correct="false">las</button>
-            </div>
-            <div class="widget-feedback"></div>
-            <button class="widget-reset">Reset</button>
-        </div>
-
-        <div style="margin-top:16px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">One to build yourself: say <em>"Do you (t&uacute;) know how to make a tortilla?"</em> Say it out loud first, then reveal.</p>
-            <button class="reveal-btn">Reveal answer</button>
-            <div class="reveal-body"><strong>&iquest;Sabes hacer una tortilla?</strong> A skill (<em>how to</em>) &rarr; <em>saber</em>; <em>t&uacute;</em> &rarr; <em>sabes</em>; + infinitive <em>hacer</em>.</div>
-        </div>
+    <!-- GAME · Vamos al supermercado (super.js, 2026-12-01) -->
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">IV</span><span>EL SUPERMERCADO</span><span class="pill-time">10 min</span></div>
+        <h3 class="sg-h3">Vamos al supermercado</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">Take a shopping trip! Push your cart through the aisles of a Spanish supermarket, put every food on your list into the cart, and pay at <em>la caja</em>. At the checkout you&rsquo;ll use today&rsquo;s pronouns: <em>Sí, <strong>lo</strong> compro</em>. Push the cart with the arrow keys, drag the mouse to look around, and click the food you need.</p>
+        <div class="super-game" data-super='{"id":"m5-super","title":"Vamos al supermercado","audioBase":"../../audio/"}'></div>
     </div>
 
     <!-- PART 4 · Production -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9997;&#65039; PART 5 &middot; A PRODUCIR <span class="pill-time">8 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Build it yourself, then check</h3>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">For each prompt, <strong>say the full Spanish sentence out loud first</strong> &mdash; commit before you peek. This is a self-test, so being honest with yourself is where the value is.</p>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">V</span><span>A PRODUCIR</span><span class="pill-time">8 min</span></div>
+        <h3 class="sg-h3">Build it yourself, then check</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">For each prompt, <strong>type the full Spanish sentence</strong>, then press <strong>Check</strong> &mdash; commit before you peek. This is a self-test, so being honest with yourself is where the value is.</p>
+        <p style="font-size:16px;color:#1a2340;margin:0 0 10px">The <strong>word key</strong> on the right has every word you need: click a word to type it into your box. If something is off, the checker tells you what to fix.</p>
+        <div class="jt-grid"><div class="jt-items">
 
         <div style="margin-top:14px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">1. Say: <em>&ldquo;I like fish, and I know how to cook it.&rdquo;</em> (use <em>gustar</em>, <em>saber</em>, and a pronoun)</p>
-            <button class="reveal-btn">Reveal answer</button>
+            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">1. Write: <em>&ldquo;I like fish, and I know how to cook it.&rdquo;</em> (use <em>gustar</em>, <em>saber</em>, and a pronoun)</p>
+            <div data-mw-added class="mw-box" style="margin:6px 0"><textarea class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r8" data-hints="[[&quot;\\bme gustan el pescado\\b&quot;, &quot;One thing (el pescado): gusta, not gustan.&quot;], [&quot;\\bconozco cocinar&quot;, &quot;Cooking is a skill: sé (saber).&quot;], [&quot;\\bcocinarla\\b|\\bla (se|cocino)\\b&quot;, &quot;el pescado is masculine: lo.&quot;], [&quot;\\bse cocinar el pescado\\b&quot;, &quot;Use a pronoun instead of repeating el pescado: sé cocinarlo.&quot;], [&quot;^(?!me gusta)&quot;, &quot;Start with \&quot;I like\&quot;: me gusta.&quot;], [&quot;^(?!.*\\b(cocinarlo|lo se cocinar)\\b)&quot;, &quot;Add \&quot;I know how to cook it\&quot;: sé cocinarlo (or lo sé cocinar).&quot;]]" data-hint-else="Almost. Me gusta el pescado, + y sé cocinarlo." data-answer="Me gusta el pescado, y sé cocinarlo || Me gusta el pescado, y lo sé cocinar || Me gusta el pescado y sé cocinarlo || Me gusta el pescado y lo sé cocinar" aria-label="“I like fish, and I know how to cook it.”" placeholder="Type it, then press Check" style="width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;vertical-align:middle;resize:vertical"></textarea></div>
+            <button class="reveal-btn" data-mw-gate="l5-04-r8">Reveal answer</button>
             <div class="reveal-body"><strong>Me gusta el pescado, y s&eacute; cocinarlo.</strong> (Or <em>&hellip;y lo s&eacute; cocinar.</em>) <em>Gusta</em> for one thing; <em>s&eacute;</em> + infinitive for a skill; <em>lo</em> replaces <em>el pescado</em>.</div>
         </div>
 
         <div style="margin-top:16px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">2. Say: <em>&ldquo;I know a good supermarket; I buy vegetables there.&rdquo;</em> (use <em>conocer</em> + a pronoun)</p>
-            <button class="reveal-btn">Reveal answer</button>
+            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">2. Write: <em>&ldquo;I know a good supermarket; I buy vegetables there.&rdquo;</em> (use <em>conocer</em> + a pronoun)</p>
+            <div data-mw-added class="mw-box" style="margin:6px 0"><textarea class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r9" data-hints="[[&quot;\\b(se|sabo) un\\b&quot;, &quot;A place you are familiar with: conocer (conozco).&quot;], [&quot;\\bconoco\\b&quot;, &quot;conocer has a z in the yo form: conozco.&quot;], [&quot;\\b(la|lo|los) compro\\b&quot;, &quot;las verduras is feminine plural: las.&quot;], [&quot;\\bcompro las verduras\\b&quot;, &quot;Use a pronoun instead of repeating las verduras: las compro.&quot;], [&quot;^(?!.*\\bun buen supermercado\\b)&quot;, &quot;\&quot;a good supermarket\&quot; = un buen supermercado.&quot;], [&quot;^(?!.*\\balli\\b)&quot;, &quot;Add \&quot;there\&quot;: allí.&quot;]]" data-hint-else="Almost. Conozco un buen supermercado; + allí las compro." data-answer="Conozco un buen supermercado; allí las compro || Conozco un buen supermercado, allí las compro || Conozco un buen supermercado; las compro allí || Conozco un buen supermercado, las compro allí || Conozco un buen supermercado y allí las compro || Conozco un buen supermercado y las compro allí" aria-label="“I know a good supermarket; I buy vegetables there.”" placeholder="Type it, then press Check" style="width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;vertical-align:middle;resize:vertical"></textarea></div>
+            <button class="reveal-btn" data-mw-gate="l5-04-r9">Reveal answer</button>
             <div class="reveal-body"><strong>Conozco un buen supermercado; all&iacute; las compro.</strong> A place &rarr; <em>conocer</em>; <em>las</em> replaces <em>las verduras</em>.</div>
         </div>
 
         <div style="margin-top:16px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">3. Say: <em>&ldquo;I like desserts, but they are expensive.&rdquo;</em></p>
-            <button class="reveal-btn">Reveal answer</button>
+            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">3. Write: <em>&ldquo;I like desserts, but they are expensive.&rdquo;</em></p>
+            <div data-mw-added class="mw-box" style="margin:6px 0"><textarea class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-04-r10" data-hints="[[&quot;\\bme gusta los\\b&quot;, &quot;More than one dessert: gustan.&quot;], [&quot;\\bbaratos\\b&quot;, &quot;expensive = caros.&quot;], [&quot;\\bcaro\\b|\\bcaras\\b&quot;, &quot;los postres is masculine plural: caros.&quot;], [&quot;\\bes caro&quot;, &quot;They (plural) are: son caros.&quot;], [&quot;^(?!.*\\bpero\\b)&quot;, &quot;\&quot;but\&quot; = pero.&quot;]]" data-hint-else="Almost. Me gustan los postres, + pero son caros." data-answer="Me gustan los postres, pero son caros || Me gustan los postres pero son caros" aria-label="“I like desserts, but they are expensive.”" placeholder="Type it, then press Check" style="width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;vertical-align:middle;resize:vertical"></textarea></div>
+            <button class="reveal-btn" data-mw-gate="l5-04-r10">Reveal answer</button>
             <div class="reveal-body"><strong>Me gustan los postres, pero son caros.</strong> Plural &rarr; <em>gustan</em>; the adjective <em>caros</em> agrees with <em>los postres</em>.</div>
         </div>
+        </div>
+<style id="jt-key-css">
+.jt-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+.jt-key{position:sticky;top:12px;background:#fbf6e9;border:1px solid #c9b58a;border-top:4px solid #8e1b2c;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;color:#1a2340}
+.jt-key h4{margin:0 0 6px;font-size:15px;color:#8e1b2c;letter-spacing:.3px}
+.jt-key h5{margin:10px 0 3px;font-size:13px;color:#0e1c42;text-transform:uppercase;letter-spacing:.4px}
+.jt-key ul{margin:0;padding:0;list-style:none}
+.jt-key li{padding:1px 0}
+.jt-key .boot{margin-top:8px;padding:6px 8px;background:#f3e2b3;border-radius:6px;font-size:14px}
+@media (max-width:720px){.jt-grid{grid-template-columns:1fr}.jt-key{position:static}}
+</style><aside class="jt-key" aria-label="Word key"><h4>&#128273; WORD KEY</h4><h5>Two ways to know</h5><ul><li><b>s&eacute;</b> &mdash; I know (a skill, a fact)</li><li><b>conozco</b> &mdash; I know (a person, a place)</li></ul><div class="boot"><em>saber</em> + infinitive = know how to: <em>s&eacute; cocinar</em>.</div><h5>Pronouns (it, them)</h5><ul><li><b>lo</b> &mdash; it (el pescado)</li><li><b>las</b> &mdash; them (las verduras)</li></ul><div class="boot">The pronoun goes before the verb (<em>las compro</em>), or on the end of an infinitive (<em>cocinarlo</em>).</div><h5>Verbs</h5><ul><li><b>me gusta</b> &mdash; I like (one thing)</li><li><b>me gustan</b> &mdash; I like (more than one)</li><li><b>cocinar</b> &mdash; to cook</li><li><b>compro</b> &mdash; I buy</li><li><b>son</b> &mdash; they are</li></ul><h5>Food and places</h5><ul><li><b>el pescado</b> &mdash; fish</li><li><b>los postres</b> &mdash; desserts</li><li><b>las verduras</b> &mdash; vegetables</li><li><b>un buen supermercado</b> &mdash; a good supermarket</li><li><b>caros</b> &mdash; expensive</li></ul><h5>Little words</h5><ul><li><b>y</b> &mdash; and</li><li><b>pero</b> &mdash; but</li><li><b>all&iacute;</b> &mdash; there</li></ul></aside></div>
     </div>
 
     <div class="culture-box">
@@ -304,34 +408,35 @@
     </div>
 
     <!-- Look ahead -->
-    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+    <div class="sg-card">
+        <div class="sg-kicker">WHAT YOU'LL DO NEXT</div>
         <div style="display: flex; align-items: flex-start; gap: 14px;">
             <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">5</div>
             <div>
-                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Continue to Lesson 5.05 &mdash; Week 2 begins</strong></div>
-                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">That's the end of Week 1. Next week opens with a short passage set in Sevilla, a trip to Espa&ntilde;a on the interactive map, and a deeper look at Spain's food culture &mdash; your third encounter with this week's grammar, this time inside a real story instead of drills. Graded work begins Day 6.</div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Continue to Lesson 5.05 &mdash; Week 2 of M&oacute;dulo 5 begins</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">That's the end of Week 1 of M&oacute;dulo 5. Next week opens with a short passage set in Sevilla, a trip to Espa&ntilde;a on the interactive map, and a deeper look at Spain's food culture &mdash; your third encounter with this week's grammar, this time inside a real story instead of drills.</div>
             </div>
         </div>
     </div>
 
     <div class="markdone">
         <div class="lbl">&#9989; BEFORE YOU LEAVE</div>
-        <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then, without looking, write one sentence with <em>saber</em> or <em>conocer</em> and one that answers a food question with a pronoun &mdash; check that each one matches its job.</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then, without looking, say out loud one sentence with <em>saber</em> or <em>conocer</em> and one that answers a food question with a pronoun &mdash; check that each one matches its job.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; &iexcl;BIEN HECHO&#33; (Well done!)</div>
+    <div class="sg-card">
+        <div class="sg-kicker">&iexcl;BIEN HECHO&#33; (Well done!)</div>
         <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You didn't just read the rules today &mdash; you used them, in writing and by ear. Every choice you made is a rep. <em>&iexcl;Hasta la pr&oacute;xima semana!</em> (See you next week!)</p>
     </div>
 
 </div>
 
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 3 &middot; Student Lesson Page</div>
+<img class="sg-plaza" src="../../img/siglo/plaza-sevilla.jpg" alt="The Plaza de San Francisco in Seville around 1850">
+<div class="sg-tiles"></div>
+<div class="sg-foot" style="padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #e9d39a;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 3 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 5.04 &middot; Aplicaci&oacute;n: saber/conocer &amp; pronombres</div>
-    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company &middot; Plaza de San Francisco, Sevilla, c. 1850 (all public domain)</div>
 </div>
 
 </div>
@@ -401,5 +506,9 @@
 })();
 </script>
 <script defer src="../../shared/read-aloud/read-aloud.js?target=es"></script>
+<!-- mywork -->
+<script src="../../my-work.js"></script>
+<script src="../../clave.js"></script>
+<script src="../../super.js"></script>
 </body>
 </html>

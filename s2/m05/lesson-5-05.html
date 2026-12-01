@@ -74,58 +74,173 @@
     .conj-table td.subj { background: #FAFCFF; width: 34%; }
     .acc-bank { background: #FFF; border: 1.5px dashed #0E1C42; border-radius: 8px; padding: 12px 14px; margin: 10px 0; font-size: 26px; line-height: 2.1; letter-spacing: .10em; word-spacing: .55em; color: #0E1C42; text-align: center; user-select: text; -webkit-user-select: text; }
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ---- Siglo de Oro skin ---- */
+  :root { --ink:#2a1f16; --red:#8e1b2c; --red-dk:#6f1422; --gold:#b8892e; --gold-lt:#e9d39a; --blue:#1d4e8f; --wood:#3a2414;
+          --lime:#f7f1e3; --paper:#efe6d2; --rule:#ddcba4; --muted:#5f554a; --green:#2f6b4f; }
+  body { background: var(--paper) url(../../img/siglo/paper.jpg) repeat; }
+  .canvas-frame { background: #fffdf7; box-shadow: 0 6px 28px rgba(60,40,10,.18); }
+  .sg-fell, .sg-h3, .sg-title, .sg-tlabel, .v-es, .assess-title { font-family: 'IM Fell English', Garamond, Georgia, serif; }
+  /* ceiling + tiles */
+  .sg-ceiling { height: 40px; background: var(--wood) url(../../img/siglo/artesonado.svg) repeat-x; background-size: 67px 40px; }
+  .sg-tiles { height: 30px; background: #f4ecd8 url(../../img/siglo/azulejo.svg) repeat-x; background-size: 30px 30px; border-top: 3px solid var(--blue); border-bottom: 3px solid var(--blue); }
+  /* hero */
+  .sg-hero { position: relative; }
+  .sg-band { height: 340px; background: url(img/m5-hero.jpg) center 45% / cover; position: relative; }
+  .sg-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,15,8,.55) 0%, rgba(25,15,8,0) 40%, rgba(255,253,247,0) 70%, #fffdf7 100%); }
+  .sg-pend { position: absolute; top: -2px; z-index: 1; display: flex; gap: 8px; } .sg-pend img { width: 150px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .sg-pend.l { left: 22px; } .sg-pend.r { right: 22px; }
+  .sg-brand { position: absolute; z-index: 1; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; letter-spacing: .04em; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .sg-brand img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 3px; box-sizing: border-box; }
+  .sg-brand b { font-weight: 600; display: block; } .sg-brand small { display: block; font-size: 11.5px; letter-spacing: .06em; opacity: .92; }
+  .sg-titlecard { position: relative; z-index: 2; max-width: 700px; margin: -130px auto 0; padding: 7px; border-radius: 360px 360px 4px 4px / 150px 150px 4px 4px;
+      background: linear-gradient(135deg,#f3dc93 0%,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4 100%); box-shadow: 0 10px 26px rgba(40,20,5,.3); }
+  .sg-titlein { background: var(--lime) url(../../img/siglo/paper.jpg) repeat; border-radius: 354px 354px 2px 2px / 144px 144px 2px 2px; padding: 42px 30px 16px; text-align: center; }
+  .sg-kick { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-where { display: inline-block; margin: 8px 0 0; padding: 3px 14px; border: 1px solid var(--rule); border-radius: 999px; background: #fffdf7; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
+  .sg-title { font-family: 'IM Fell English SC', Garamond, Georgia, serif; font-size: 46px; line-height: 1.08; color: var(--red); margin: 8px 0 2px; font-weight: 400; }
+  .sg-title .sol { color: var(--gold); } .sg-title .dg { font-family: 'IM Fell English', Georgia, serif; }
+  .sg-sub { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 19px; color: var(--muted); }
+  .sg-flourish { display: block; margin: 10px auto 2px; width: 340px; max-width: 80%; height: auto; }
+  .sg-caption { text-align: center; font-size: 13px; color: var(--muted); padding: 10px 16px 0; font-style: italic; }
+  .sg-info { display: flex; flex-wrap: wrap; margin: 14px 34px 0; background: var(--lime); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--blue); border-radius: 4px; }
+  .sg-info > div { flex: 1 1 150px; padding: 10px 16px; border-right: 1px solid var(--rule); }
+  .sg-info > div:last-child { border-right: 0; }
+  .sg-il { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 3px; }
+  .sg-iv { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .sg-is { display: block; font-family: 'IM Fell English', Garamond, Georgia, serif; font-style: italic; font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) { .sg-info { margin: 12px 12px 0; } }
+  /* cards */
+  .sg-card { position: relative; background: #fffdf7; border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: 4px; padding: 22px 26px; margin: 0 0 36px; box-shadow: 0 1px 4px rgba(60,40,10,.07); }
+  .sg-card + .sg-card::before { content: ''; position: absolute; top: -32px; left: 50%; width: 22px; height: 26px; transform: translateX(-50%); background: url(../../img/siglo/campana.svg) center / contain no-repeat; }
+  .sg-kicker { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; font-weight: 700; }
+  .sg-part { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-num { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IM Fell English SC', Georgia, serif;
+      font-size: 21px; letter-spacing: 0; color: var(--red); background: radial-gradient(circle, #fffdf7 58%, transparent 60%), linear-gradient(135deg,#f3dc93,#c99a38 40%,#8a6119 60%,#f6e3a4); }
+  .sg-h3 { font-size: 29px !important; font-weight: 400; color: var(--ink) !important; margin: 4px 0 10px !important; line-height: 1.15; }
+  .pill-time { background: transparent; color: var(--red); border: 1px solid var(--red); letter-spacing: .05em; font-weight: 600; }
+  .vocab-item { background: var(--lime); border-color: var(--rule); border-left: 4px solid var(--blue); }
+  .v-es { color: var(--ink); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 23px; font-weight: 700; line-height: 1.25; min-width: 200px; } .v-en { color: #1a2340; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.35; }
+  .v-pic { flex: 0 0 auto; width: 240px; height: 180px; object-fit: cover; border-radius: 2px; border: 3px solid #c7922c; outline: 1px solid #e9d39a; outline-offset: -5px; background: #3b2a1a; box-shadow: 0 2px 6px rgba(0,0,0,.25); } .vocab-item:has(.v-pic) { gap: 16px; padding: 12px 16px; } @media (max-width: 640px) { .vocab-item:has(.v-pic) { flex-wrap: wrap; } .vocab-item .v-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
+  .say { background: var(--blue); border-radius: 50%; min-width: 40px; width: 40px; height: 40px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold-lt); }
+  .say:hover { background: #163d70; } .say.playing { background: var(--gold); }
+  .reveal-btn, .rep-btn, .rep-check, .go-btn { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; padding: 9px 20px !important; color: #fff !important; }
+  .reveal-btn:hover, .rep-btn:hover, .rep-check:hover { background: var(--red-dk) !important; }
+  .optima-widget { background: #fffdf7; border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 4px; }
+  .widget-kicker { color: var(--blue); letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; }
+  .widget-question { color: var(--ink); }
+  .widget-options button { border-color: var(--rule); border-radius: 999px; color: var(--ink); }
+  .widget-options button:hover { background: var(--lime); border-color: var(--gold); }
+  .widget-options button.correct, .widget-options button.correct:hover { background: #2A9D5C; color: #fff; border-color: #2A9D5C; }
+  .widget-options button.incorrect, .widget-options button.incorrect:hover { background: #C0392B; color: #fff; border-color: #C0392B; }
+  .widget-options button.selected:hover { background: var(--ink); color: #fff; }
+  .widget-options button.selected { background: var(--ink); border-color: var(--ink); }
+  .widget-feedback, .rep-fb { border-left-color: var(--gold); background: var(--lime); }
+  .widget-reset { border-color: var(--red); color: var(--red); border-radius: 999px; } .widget-reset:hover { background: #fbf3f2; }
+  .widget-feedback.fb-ok > strong:first-child { color: #1e8a3c; font-weight: 800; font-size: 16px; }
+  .widget-feedback.fb-ok > strong:first-child::before { content: "\2713 "; }
+  .rep-input { border-color: var(--rule); border-bottom: 2px solid var(--gold); border-radius: 4px; font-family: 'IM Fell English', Georgia, serif; font-size: 18px; color: var(--ink); }
+  .gtable th, .conj-table th { background: var(--red); color: #fff; font-family: 'IM Fell English SC', Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: .03em; }
+  .gtable td, .conj-table td { border-color: var(--rule); }
+  .gtable tr:nth-child(even) td { background: #fbf6ea; } .conj-table td.subj { background: var(--lime); }
+  .gtable.big th { font-size: 22px; letter-spacing: .02em; padding-top: 11px; padding-bottom: 11px; } .gtable.big td { font-size: 18px; padding-top: 12px; padding-bottom: 12px; } .gtable.big .pron { font-size: 19px; }
+  .pron { color: var(--red); }
+  .opt-strip { background: var(--lime); border: 1px dashed var(--gold); }
+  .culture-box { background: #fbf5e8; border-color: var(--rule); border-left: 5px solid var(--blue); }
+  .virtue-box { background: #fbf3f2; border-color: #e5c9c9; border-left: 5px solid var(--red); }
+  .markdone { background: #f1f7f3; border-color: var(--green); border-radius: 4px; }
+  .acc-bank { border-color: var(--gold); background: var(--lime); }
+  .flip-front { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 6px; }
+  .flip-back { background: var(--red) !important; border: 1px solid var(--red-dk) !important; border-radius: 6px; }
+  .flip-es { font-family: 'IM Fell English', Georgia, serif; font-weight: 400 !important; font-size: 25px !important; color: var(--ink) !important; }
+  .flip-en { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-weight: 400 !important; font-size: 22px !important; color: #fff !important; }
+  .flip-back .flip-hint { color: #f3dfd9 !important; }
+  /* flashcards with a painting on the back (Vocabulario) */
+  .flip-grid.has-art { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .flip-grid.has-art .flip-inner { min-height: 300px; }
+  .flip-grid.has-art .flip-back { justify-content: flex-start; gap: 6px; padding: 10px 10px 8px; }
+  .flip-grid.has-art .flip-back:not(:has(.flip-pic)) { justify-content: center; }
+  .flip-pic { position: relative; display: block; width: 100%; }
+  .flip-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 3px solid #d7ad4c; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .flip-arrow { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 26px; font-weight: 700;
+      line-height: 38px; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.4); }
+  .flip-credit { font-size: 11.5px; line-height: 1.3; color: #f3dfd9; font-style: italic; }
+  .flip-credit em { font-style: normal; }
+  .sg-credits { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--ink); } .flip-card:focus-visible .flip-front { box-shadow: 0 0 0 3px var(--gold) !important; }
+  .rep-block { background: var(--lime) !important; border-color: var(--rule) !important; border-left: 4px solid var(--blue) !important; border-radius: 4px !important; }
+  .mw-acc { background: var(--lime) !important; border: 1px dashed var(--gold) !important; }
+  .mw-acc button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; background: #fffdf7 !important; border-radius: 6px !important; }
+  .mw-acc button:hover { background: #fff !important; border-color: var(--gold) !important; }
+  .assess-card { background: #fffdf7; border: 1px solid var(--rule); border-top: 4px solid var(--red); border-radius: 4px; }
+  .assess-title { font-size: 27px !important; color: var(--ink); }
+  .mw-check { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* "All Your Work" card: same function, Siglo de Oro look (my-work.js sets inline styles, hence !important) */
+  .mw-save { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 4px !important;
+      outline: 1px solid var(--gold-lt); outline-offset: -7px; padding: 26px 30px 22px !important; box-shadow: 0 4px 16px rgba(60,40,10,.10) !important; }
+  .mw-save > div[style*="font-size:22px"] { font-family: 'IM Fell English SC', Georgia, serif; font-size: 30px !important; font-weight: 400 !important; color: var(--red) !important; }
+  .mw-save p { color: var(--muted) !important; }
+  .mw-save .mw-name { border: 1.5px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; border-radius: 4px !important; background: #fffdf7 !important; font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink); }
+  .mw-save .mw-copy { background: #fff !important; color: var(--red) !important; border: 1.5px solid var(--red) !important; border-radius: 999px !important; }
+  .mw-save .mw-pdf { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* En el cuadro */
+  .sg-cuadro { margin: 4px 0 6px; padding: 18px 20px 14px; background: linear-gradient(180deg, var(--lime), #fffdf7); border: 1px solid var(--rule); border-radius: 4px; text-align: center; }
+  .sg-tlabel { font-size: 27px; font-style: italic; color: var(--ink); }
+  .sg-cuadro p { font-size: 17px; color: var(--ink); line-height: 1.6; margin: 8px auto 12px; max-width: 640px; }
+  .sg-arch.wide, .sg-arch.wide > div, .sg-arch.wide img { border-radius: 50% 50% 0 0 / 18% 18% 0 0; } .sg-arch.wide { max-width: 560px; } .sg-arch.wide + .sg-tiles { max-width: 578px; }
+  .sg-arch { max-width: 340px; margin: 0 auto; padding: 8px 8px 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg,#e3d6b9,#cbb991); border: 1px solid #b9a67c; border-bottom: 0; }
+  .sg-arch > div { padding: 5px; border-radius: 999px 999px 0 0; background: linear-gradient(135deg,#f3dc93,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4); }
+  .sg-arch img { display: block; width: 100%; border-radius: 999px 999px 0 0; }
+  .sg-arch + .sg-tiles { max-width: 358px; margin: 0 auto 10px; height: 22px; background-size: 22px 22px; }
+  .sg-phrase { font-family: 'IM Fell English', Georgia, serif; font-size: 26px; color: var(--ink); margin-top: 6px; }
+  .sg-blank { display: inline-block; min-width: 120px; border-bottom: 2px dashed var(--gold); color: var(--muted); }
+  .sg-blank.filled { border-bottom-color: transparent; color: var(--red); }
+  .sg-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+  .sg-opts button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px; color: var(--ink); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 16px; cursor: pointer; }
+  .sg-opts button:hover { border-color: var(--gold); background: var(--lime); }
+  .sg-opts button.right { background: var(--green); color: #fff; border-color: var(--green); }
+  .sg-opts button.wrong { border-color: var(--red); color: var(--red); text-decoration: line-through; }
+  .sg-fb { min-height: 22px; font-size: 15px; line-height: 1.45; margin-top: 8px; }
+  .sg-fb.ok { color: #1e8a3c; font-weight: 700; } .sg-fb.no { color: var(--red); }
+  .sg-look { margin: 14px auto 2px; max-width: 620px; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 16px; font-size: 16px; color: var(--ink); text-align: left; }
+  .sg-look summary { cursor: pointer; color: var(--blue); font-weight: 600; } .sg-look summary::marker { color: var(--gold); }
+  .sg-foot { background: var(--wood) !important; border-top: 3px solid var(--gold) !important; }
+  .sg-plaza { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); }
+  @media (max-width: 640px) { .sg-pend { display: none; } .sg-brand { left: 22px; } }
+  @media (max-width: 640px) {
+    .sg-band { height: 200px; } .sg-titlecard { margin: -70px 12px 0; } .sg-titlein { padding: 30px 14px 12px; } .sg-title { font-size: 34px; }
+    .sg-card { padding: 18px 16px; } .sg-h3 { font-size: 24px !important; }
+  }
+</style>
 </head>
 <body>
 <div class="canvas-frame">
 
-<div data-ra-skip style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SPANISH 1 <span style="font-size:22px;">&#127758;</span></div>
+<div class="sg-hero" data-ra-skip>
+  <div class="sg-ceiling"></div>
+  <div class="sg-band"><div class="sg-brand"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt=""><span><b>Optima Academy Online</b><small>An Education Experience Company</small></span></div></div>
+  <div class="sg-titlecard"><div class="sg-titlein">
+    <div class="sg-kick">Spanish 1 &nbsp;&#10070;&nbsp; M&oacute;dulo 5 &middot; La comida</div>
+    <div class="sg-where">Lesson 5.05 &middot; Day 5 of 8</div>
+    <h1 class="sg-title">Marta en Sevilla</h1>
+    <div class="sg-sub">A Reading &amp; a Taste of Spain &middot; about 50 minutes</div>
+    <svg class="sg-flourish" viewBox="0 0 340 30" fill="none" stroke="#b8892e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M150 15 C 120 15, 92 5, 66 12 C 50 17, 44 25, 34 23 C 25 21, 29 11, 38 13 C 45 15, 42 22, 35 21"/><path d="M190 15 C 220 15, 248 5, 274 12 C 290 17, 296 25, 306 23 C 315 21, 311 11, 302 13 C 295 15, 298 22, 305 21"/><path d="M170 6 L178 15 L170 24 L162 15 Z" fill="#b8892e" stroke="none"/><circle cx="154" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/><circle cx="186" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/></svg>
+  </div></div>
+  <div class="sg-caption">El cuadro del m&oacute;dulo: Juan S&aacute;nchez Cot&aacute;n, <em>Bodeg&oacute;n con membrillo, repollo, mel&oacute;n y pepino</em> (<em>Still Life with Quince, Cabbage, Melon and Cucumber</em>), about 1602</div>
+  <div class="sg-info"><div><span class="sg-il">Quarter / Module</span><span class="sg-iv">Q3 &middot; M&oacute;dulo 5</span><span class="sg-is">La comida</span></div><div><span class="sg-il">Lesson</span><span class="sg-iv">Lesson 5.05 &middot; Day 5 of 8</span></div><div><span class="sg-il">Topic</span><span class="sg-iv">Lectura: Marta en Sevilla</span></div><div><span class="sg-il">Module Theme</span><span class="sg-iv">Food &amp; Shopping</span></div></div>
 </div>
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-
-<div data-ra-skip style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q3 &middot; M&oacute;dulo 5</div>
-        <div style="font-size: 12px; color: #666;">La comida</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 5.05 &middot; Day 5 of 8</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Lectura: Marta en Sevilla</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Food &amp; Shopping</div>
-    </div>
-</div>
-
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 5.05 &middot; Week 2 begins</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;"><span class="sol">&#9733;</span> Marta en Sevilla &mdash; A Reading &amp; a Taste of Spain</div>
-        <div style="font-size: 16px; color: #666;">Lesson &middot; about 50 minutes</div>
-    </div>
-
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+    <div class="sg-card">
+        <div class="sg-kicker">TODAY'S FOCUS</div>
         <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Your grammar meets a real person &mdash; Marta, who shops and cooks in Sevilla.</div>
         <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">This is your <strong>third encounter</strong> with <em>saber</em>/<em>conocer</em> and the pronouns &mdash; but instead of drills, they live inside a short story. You'll read (and hear) Marta describe her neighborhood market and her Sunday <em>tortilla espa&ntilde;ola</em>, spotting each grammar move as it happens. Then you'll find Espa&ntilde;a on the <strong>interactive map</strong> and take a deeper look at Spanish food culture. Nothing new to memorize &mdash; just the tools you have, working in the wild.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div class="sg-card">
+        <div class="sg-kicker">BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
             <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
             <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> read a short passage and find <em>saber</em>, <em>conocer</em>, and direct-object pronouns at work.</div>
@@ -141,9 +256,9 @@
     </div>
 
     <!-- PART 1 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9200; PART 1 &middot; PARA EMPEZAR <span class="pill-time">6 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Before you meet Marta</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">I</span><span>PARA EMPEZAR</span><span class="pill-time">6 min</span></div>
+        <h3 class="sg-h3">Before you meet Marta</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">You're about to read about someone who <em>conoce</em> a great market and <em>sabe</em> how to cook. Warm up the two verbs one more time so your ear catches them in the reading.</p>
         <div class="optima-widget ow-reflect">
             <div class="widget-kicker">&#128173; QUICK CHECK-IN &middot; no wrong answer</div>
@@ -159,24 +274,23 @@
     </div>
 
     <!-- PART 2 · Reading -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128214; PART 2 &middot; A LEER <span class="pill-time">13 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Marta, de Sevilla &mdash; listen and read</h3>
-        <p style="font-size: 16px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0;">Press play and follow along. Then read it once more on your own, watching for the <strong>bold</strong> grammar: a <em>conocer</em>, a <em>saber</em>, and the pronoun <em>la</em> that keeps standing in for the tortilla.</p>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">II</span><span>A LEER</span><span class="pill-time">13 min</span></div>
+        <h3 class="sg-h3">Marta, de Sevilla &mdash; listen and read</h3>
+        <p style="font-size: 16px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0;">Press play and follow along. Then read it once more on your own, watching for the <strong>bold</strong> verbs, and for the pronoun <em>la</em> that keeps standing in for the tortilla.</p>
         <p style="margin: 0 0 10px 0;"><button class="say" data-audio="passage/s2m5-espana.mp3" aria-label="Escuchar la lectura">&#128266;</button> <span style="font-size:14px;color:#6b7a99;vertical-align:middle;">Play the reading</span></p>
         <p style="font-size:14px;color:#6b7a99;margin:0 0 8px 0;"><strong>Glosario:</strong> <em>preparar</em> (to prepare / to make)</p>
         <p style="font-size:17px;color:#1a2340;line-height:1.75;">
-        &laquo;Me llamo Marta y vivo en Sevilla, Espa&ntilde;a. <strong>Conozco</strong> un mercado muy bueno cerca de mi casa. All&iacute; compro fruta, pescado y queso. <strong>S&eacute;</strong> preparar una tortilla espa&ntilde;ola deliciosa. &iquest;<strong>La</strong> quieres probar? <strong>La</strong> hago los domingos para mi familia.&raquo;</p>
-        <div class="opt-strip">
-            <div class="lbl">&#11088; COMPRUEBA &middot; optional</div>
-            <div style="font-size:16px;color:#1a2340;line-height:1.6;">Point to each bold word and say its job: <em>Conozco</em> (a place she's familiar with), <em>S&eacute;</em> (a skill &mdash; how to make the tortilla), <em>La quieres probar / La hago</em> (the pronoun <em>la</em> replacing <em>la tortilla</em> so she doesn't repeat it). Why <em>la</em> and not <em>lo</em>? Because <em>tortilla</em> is feminine.</div>
-        </div>
+        &laquo;Me llamo Marta y <strong>vivo</strong> en Sevilla, Espa&ntilde;a. <strong>Conozco</strong> un mercado muy bueno cerca de mi casa. All&iacute; <strong>compro</strong> fruta, pescado y queso. <strong>S&eacute;</strong> preparar una tortilla espa&ntilde;ola deliciosa. &iquest;<strong>La</strong> <strong>quieres</strong> probar? <strong>La</strong> <strong>hago</strong> los domingos para mi familia.&raquo;</p>
+        <!-- ¿De dónde viene? (origen.js; replaces "point to each bold word and say its job", 2026-11-24) -->
+        <div class="origen" data-origen='{"verbs": [{"form": "vivo", "inf": "vivir", "hint": "viv-o: look for the infinitive that starts with viv-."}, {"form": "Conozco", "inf": "conocer", "hint": "cono-zco: the yo form adds a z. Look for the infinitive that starts with cono-."}, {"form": "compro", "inf": "comprar", "hint": "compr-o: look for the infinitive that starts with compr-."}, {"form": "S&eacute;", "inf": "saber", "hint": "s&eacute; is the irregular yo form of the verb for knowing a skill or a fact."}, {"form": "quieres", "inf": "querer", "hint": "qu-ie-res: the e jumped to ie. Look for the infinitive that starts with qu-."}, {"form": "hago", "inf": "hacer", "hint": "ha-go: a yo form with -go. Look for the infinitive that starts with ha-."}], "retell": [{"pre": "Marta", "post": "en Sevilla.", "yo": "vivo", "ella": "vive", "why": "Marta = ella: <strong>vive</strong>, ending <em>-e</em>."}, {"pre": "Marta", "post": "un mercado muy bueno.", "yo": "conozco", "ella": "conoce", "why": "Marta = ella: <strong>conoce</strong>. The z is only for <em>yo</em>."}, {"pre": "Marta", "post": "preparar una tortilla.", "yo": "s&eacute;", "ella": "sabe", "why": "Marta = ella: <strong>sabe</strong>. <em>S&eacute;</em> is only for <em>yo</em>."}, {"pre": "Marta la", "post": "los domingos.", "yo": "hago", "ella": "hace", "why": "Marta = ella: <strong>hace</strong>. The -go is only for <em>yo</em>."}], "matchText": "Match all six.", "allDone": "&#10003; All six matched. Marta tells her story with <em>yo</em>, so these are all <em>yo</em> forms (except <em>quieres</em>: she asks <em>you</em>).", "retellHead": "Ahora, Marta &middot; Tell it about her", "retellIntro": "Now tell Marta&rsquo;s story about her: <em>ella</em>. Choose the right form for each one.", "wrongYo": "that is the <em>yo</em> form, the way Marta says it herself. About her (<em>ella</em>), the verb changes.", "finish": "&iexcl;Muy bien! Six verbs traced to their infinitives, and Marta&rsquo;s story retold with <em>ella</em>.", "name": "¿De dónde viene? (5.05)", "summary": "six verbs matched, Marta&#39;s story retold with ella"}'></div>
+        <p style="font-size:16px;color:#1a2340;line-height:1.6;margin:10px 0 0">One more look at the pronoun: in <em>&iquest;La quieres probar?</em> and <em>La hago</em>, <strong>la</strong> stands in for <em>la tortilla</em>, so Marta does not repeat it. Why <em>la</em> and not <em>lo</em>? Because <em>tortilla</em> is feminine.</p>
     </div>
 
     <!-- PART 3 · Comprehension -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9989; PART 3 &middot; &iquest;COMPRENDES&#63; <span class="pill-time">12 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Check what you understood</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">III</span><span>&iquest;COMPRENDES&#63;</span><span class="pill-time">12 min</span></div>
+        <h3 class="sg-h3">Check what you understood</h3>
 
         <div class="optima-widget ow-eval">
             <div class="widget-kicker">&#9989; READING CHECK</div>
@@ -215,16 +329,18 @@
         </div>
 
         <div style="margin-top:16px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">Your turn: answer Marta's question &mdash; &laquo;&iquest;La quieres probar?&raquo; &mdash; using a pronoun (&ldquo;Yes, I want to try it&rdquo;). Say it, then reveal.</p>
-            <button class="reveal-btn">Reveal answer</button>
+            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">Your turn: answer Marta's question &mdash; &laquo;&iquest;La quieres probar?&raquo; &mdash; using a pronoun (&ldquo;Yes, I want to try it&rdquo;). Type it, then press <strong>Check</strong>.</p>
+            <p style="font-size:15px;color:#5f554a;margin:-4px 0 8px;">Words you need: <em>s&iacute;</em> = yes &middot; <em>la</em> = it (for <em>la tortilla</em>) &middot; <em>quiero</em> = I want &middot; <em>probar</em> = to try</p>
+            <div data-mw-added class="mw-box" style="margin:6px 0"><span class="mw-prompt" style="display:inline-block;min-width:150px;margin-right:8px;font-size:16px;color:#1a2340">“Yes, I want to try it.”</span><textarea class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l5-05-r1" data-hints="[[&quot;\\blo quiero\\b|\\bprobarlo\\b&quot;, &quot;la tortilla is feminine: la.&quot;], [&quot;\\bquero\\b&quot;, &quot;querer jumps e to ie: quiero.&quot;], [&quot;\\bquiero probar la tortilla\\b&quot;, &quot;Use a pronoun instead of repeating la tortilla.&quot;], [&quot;^(?!si\\b)&quot;, &quot;Start with \&quot;yes\&quot;: sí.&quot;], [&quot;^(?!.*\\b(la quiero probar|quiero probarla)\\b)&quot;, &quot;Two ways: la quiero probar, or quiero probarla.&quot;]]" data-hint-else="Almost. Sí, + la quiero probar." data-answer="Sí, la quiero probar || Sí, quiero probarla || Si, la quiero probar || Si, quiero probarla" aria-label="“Yes, I want to try it.”" placeholder="Type it, then press Check" style="width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;vertical-align:middle;resize:vertical"></textarea></div><div data-mw-added class="mw-acc" data-ra-skip style="margin:6px 0 4px;background:#FFFFFF;border:1px dashed #9FB3CC;border-radius:8px;padding:5px 12px 8px;max-width:560px"><span style="display:block;font-size:12.5px;color:#41506b;font-style:italic">Accents are part of the word. Click in a box, then click a letter to add it.</span><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uuml;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iquest;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iexcl;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uuml;</button></div>
+            <button class="reveal-btn" data-mw-gate="l5-05-r1">Reveal answer</button>
             <div class="reveal-body"><strong>S&iacute;, la quiero probar.</strong> (Or <em>S&iacute;, quiero probarla.</em>) Both are correct &mdash; <em>la</em> replaces <em>la tortilla</em>, before the verb or attached to the infinitive.</div>
         </div>
     </div>
 
     <!-- PART 1 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9200; PART 4 &middot; &iquest;D&Oacute;NDE EST&Aacute;? <span class="pill-time">6 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Where in the world?</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">IV</span><span>&iquest;D&Oacute;NDE EST&Aacute;?</span><span class="pill-time">6 min</span></div>
+        <h3 class="sg-h3">Where in the world?</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Marta said <em>&laquo;vivo en Sevilla, Espa&ntilde;a&raquo;</em> and <em>&laquo;conozco un mercado&raquo;</em>. Spain is where Spanish began &mdash; the country you'll place on the map today. Warm up with a couple of clips before you go.</p>
         <div class="optima-widget ow-reflect">
             <div class="widget-kicker">&#128173; QUICK CHECK-IN &middot; no wrong answer</div>
@@ -240,47 +356,15 @@
     </div>
 
     <!-- PART 2 · Map -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128506;&#65039; PART 5 &middot; EL MAPA DEL MUNDO HISPANO <span class="pill-time">14 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Explore Espa&ntilde;a</h3>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">Open the interactive map in a new tab. Switch it to <strong>Explorador</strong> mode and click on <strong>Espa&ntilde;a</strong> &mdash; the country on the Iberian Peninsula in Europe. Read its country card: note the capital, <strong>Madrid</strong>, and find <strong>Sevilla</strong> in the south. Then try the map's built-in <strong>quiz</strong>. It's ungraded; go as many rounds as you like.</p>
-        <div style="text-align:center; margin: 16px 0;">
-            <a href="../../mapa-del-mundo-hispano.html" target="_blank" rel="noopener" style="display:inline-block; background:#0E1C42; color:#fff; text-decoration:none; border-radius:8px; padding:14px 26px; font-size:17px; border-bottom:3px solid #55C8E8;">&#128506;&#65039; Abrir el mapa del mundo hispano &rarr;</a>
-            <div style="font-size:13px; color:#6b7a99; margin-top:8px;">Opens in a new tab &middot; use <em>Explorador</em> mode, then the <em>quiz</em></div>
-        </div>
-        <p style="font-size: 16px; color: #1a2340; line-height: 1.6; margin: 8px 0 0;">As you click, describe the country with grammar you own: <em>Madrid <strong>es</strong> la capital de Espa&ntilde;a</em> (identity), and <em>Sevilla <strong>est&aacute;</strong> en el sur</em> (location &mdash; <em>el sur</em> = the south).</p>
-
-        <div class="optima-widget ow-eval" data-fb-pre="¡Correcto! (Correct!) " data-fb-suf=" — check it against the map to be sure." data-fb-no="Not quite — open the map, click España, and read its country card.">
-            <div class="widget-kicker">&#9989; ON THE MAP &middot; the capital</div>
-            <div class="widget-question">What is the capital of <strong>Espa&ntilde;a</strong>?</div>
-            <div class="widget-options">
-                <button data-correct="false">Sevilla</button>
-                <button data-correct="true">Madrid</button>
-                <button data-correct="false">Barcelona</button>
-            </div>
-            <div class="widget-feedback"></div>
-            <button class="widget-reset">Reset</button>
-        </div>
-
-        <div class="optima-widget ow-eval" data-fb-pre="¡Correcto! " data-fb-suf=" — check it against the map to be sure." data-fb-no="Not quite — open the map, click España, and read its country card.">
-            <div class="widget-kicker">&#9989; ON THE MAP &middot; where is it?</div>
-            <div class="widget-question">Sevilla, Marta's city, is in which part of Spain?</div>
-            <div class="widget-options">
-                <button data-correct="true">the south (Andaluc&iacute;a)</button>
-                <button data-correct="false">the far north</button>
-                <button data-correct="false">an island</button>
-            </div>
-            <div class="widget-feedback"></div>
-            <button class="widget-reset">Reset</button>
-        </div>
-
-        <div style="margin-top:16px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">Before you check the map: on which continent is Spain? Say it, then reveal.</p>
-            <button class="reveal-btn">Reveal answer</button>
-            <div class="reveal-body"><strong>Europa.</strong> Spain sits on the Iberian Peninsula in southwestern Europe, sharing it with Portugal &mdash; the only Spanish-speaking country in Europe, and the origin of the language.</div>
-        </div>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">V</span><span>EL MAPA DE ESPA&Ntilde;A</span><span class="pill-time">14 min</span></div>
+        <h3 class="sg-h3">La Espa&ntilde;a de Marta</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">Marta said <em>&laquo;vivo en Sevilla, Espa&ntilde;a&raquo;</em>. Now explore her country: its regions, its cities, and the fast train that takes Marta home. Work through the steps on the right of the map.</p>
+        <!-- espana.js map (fourday/siglo/mapa/m05_espana.py) -->
+        <div class="espana"><script type="application/json" class="espana-data">{"title":"La España de Marta","subtitle":"Módulo 5 · las comunidades, las ciudades y el AVE","aria":"Map of Spain with its 17 comunidades autónomas","labelOff":{"madrid":[0,-22],"cataluna":[10,-18],"andalucia":[10,22]},"star":["andalucia","madrid","cataluna","paisvasco","galicia"],"seas":[{"name":"Océano Atlántico","ll":[-7.75,36.42]},{"name":"Mar Mediterráneo","ll":[0.9,37.7]},{"name":"Mar Cantábrico","ll":[-5.6,44.0]}],"countries":[{"name":"PORTUGAL","ll":[-8.05,39.75]},{"name":"FRANCIA","ll":[1.6,43.85]},{"name":"MARRUECOS","ll":[-4.6,34.85]},{"name":"ARGELIA","ll":[1.6,35.15]}],"compass":[3.75,36.2],"compassWords":["norte","este","sur","oeste"],"cities":[{"id":"sevilla","name":"Sevilla","ll":[-5.98,37.39],"dx":-14,"region":"Andalucía","photos":[{"src":"img/ciudades/sevilla-0-1.jpg","es":"la Giralda","en":"the cathedral bell tower","alt":"The Giralda bell tower and Sevilla Cathedral lit up at night","credit":"Diliff, CC BY-SA 3.0","url":"https://commons.wikimedia.org/wiki/File:Plaza_Virgen_de_los_Reyes,_Seville,_Spain_-_Sep_2009.jpg"},{"src":"img/ciudades/sevilla-1-2.jpg","es":"la Plaza de España","en":"","alt":"The Plaza de España in Sevilla: a great half-circle of brick buildings with towers","credit":"Benjamin Smith, CC BY-SA 4.0","url":"https://commons.wikimedia.org/wiki/File:Sevilla_-_Plaza_de_Espa%C3%B1a_-_3.jpg"},{"src":"img/ciudades/sevilla-2-2.jpg","es":"la Torre del Oro","en":"the Tower of Gold, by the river","alt":"The Torre del Oro, a round stone tower by the river Guadalquivir","credit":"Martinvl, CC BY-SA 4.0","url":"https://commons.wikimedia.org/wiki/File:Torre_del_Oro,_Guadalquivir,_Sevilla.jpg"}]},{"id":"madrid","name":"Madrid","ll":[-3.7,40.42],"capital":true,"region":"la capital de España","photos":[{"src":"img/ciudades/madrid-0-0.jpg","es":"el Palacio Real","en":"the Royal Palace","alt":"The Royal Palace of Madrid, a long white stone palace","credit":"Carlos Delgado, CC BY-SA 3.0","url":"https://commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_-_13.jpg"},{"src":"img/ciudades/madrid-1-0.jpg","es":"la Plaza Mayor","en":"the main square","alt":"The Plaza Mayor of Madrid with a statue of a king on horseback","credit":"Carlos Delgado, CC BY-SA 3.0","url":"https://commons.wikimedia.org/wiki/File:Plaza_Mayor_de_Madrid_-_01.jpg"},{"src":"img/ciudades/madrid-2-1.jpg","es":"el Palacio de Cibeles","en":"Madrid’s city hall","alt":"The white Palacio de Cibeles with its towers","credit":"Carlos Delgado, CC BY-SA 3.0","url":"https://commons.wikimedia.org/wiki/File:Palacio_de_Comunicaciones_-_47.jpg"}]},{"id":"barcelona","name":"Barcelona","ll":[2.17,41.39],"dx":-14,"region":"Cataluña","photos":[{"src":"img/ciudades/barcelona-0-1.jpg","es":"la Sagrada Familia","en":"a church by Antoni Gaudí","alt":"The towers of the Sagrada Familia church","credit":"Jopparn, CC BY-SA 3.0","url":"https://commons.wikimedia.org/wiki/File:Sagrada_Fam%C3%ADlia_2010.JPG"},{"src":"img/ciudades/barcelona-1-2.jpg","es":"el Park Güell","en":"a park by Gaudí","alt":"Colorful tile mosaics in Park Güell, with the city and the sea behind","credit":"Jorge Franganillo, CC BY 2.0","url":"https://commons.wikimedia.org/wiki/File:Park_G%C3%BCell_-_50030738311.jpg"},{"src":"img/ciudades/barcelona-2-0.jpg","es":"la Casa Batlló","en":"a house by Gaudí","alt":"The Casa Batlló, with a wavy roof of colored tiles","credit":"Bernard Gagnon, CC BY-SA 3.0","url":"https://commons.wikimedia.org/wiki/File:Casa_Batll%C3%B3_01.jpg"}]},{"id":"cordoba","name":"Córdoba","ll":[-4.78,37.89],"region":"Andalucía","photos":[{"src":"img/ciudades/cordoba-0-0.jpg","es":"la Mezquita-Catedral","en":"red and white arches","alt":"Red and white striped arches inside the Mezquita-Catedral of Córdoba","credit":"Martinvl, CC BY-SA 4.0","url":"https://commons.wikimedia.org/wiki/File:Mezquita-Catedral_de_C%C3%B3rdoba_-_Blending_of_Christian_and_Moorish_architecture.jpg"},{"src":"img/ciudades/cordoba-1-0.jpg","es":"el Puente Romano","en":"the Roman bridge","alt":"The Roman bridge over the river, with the Mezquita-Catedral behind","credit":"Jose María Ligero Loarte, CC BY-SA 4.0","url":"https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico,_16.9_--_2023_--_C%C3%B3rdoba,_Espa%C3%B1a.jpg"},{"src":"img/ciudades/cordoba-2-0.jpg","es":"las flores de Córdoba","en":"","alt":"A white street with blue flowerpots on the walls and a bell tower at the end","credit":"Kent Wang from Barcelona, Spain, CC BY-SA 2.0","url":"https://commons.wikimedia.org/wiki/File:Patios_de_C%C3%B3rdoba_(52002705797).jpg"}]}],"trainStops":[[-4.78,37.89]],"steps":[{"type":"explore","label":"Las comunidades","prompt":"Spain is made up of 17 <b>comunidades autónomas<\/b>: regions, a bit like U.S. states. Click each of the five <b>gold<\/b> regions from this lesson’s culture notes. Each name plays when you click. Click any other region too, if you like.","notes":{"andalucia":"Marta’s region, in the south: Sevilla, flamenco and gazpacho.","madrid":"In the center of Spain. The capital, Madrid, is here.","cataluna":"In the northeast, on the Mediterranean Sea.","paisvasco":"In the north, famous for its pintxos.","galicia":"In the northwest, known for its seafood."}},{"type":"find","label":"¿Dónde está?","es":"¿Dónde está Sevilla?","qclip":"s2m5-es-q-sevilla.mp3","prompt":"Look for the little <b style=\"color:#9b1b1b\">red circles<\/b> on the map: each one is a city. Marta lives in Sevilla. Click the circles to find <b>Sevilla<\/b>. Use the compass: <i>sur<\/i> = south.","answer":"sevilla","hint":"Sevilla is in the <b>south<\/b>, in Andalucía, near Portugal.","ok":"<b>Sevilla está en el sur, en Andalucía.<\/b>","clip":"s2m5-es-sevilla.mp3"},{"type":"find","label":"¿Dónde está?","es":"¿Dónde está Madrid?","qclip":"s2m5-es-q-madrid.mp3","prompt":"Now click the <b style=\"color:#9b1b1b\">red circle<\/b> for <b>Madrid<\/b>, the capital. It is right in the center of Spain.","answer":"madrid","hint":"Madrid is in the <b>center<\/b> of Spain.","ok":"<b>Madrid está en el centro. Es la capital de España.<\/b> <span class=\"esp-en\">(el centro = the center)<\/span>","clip":"s2m5-es-madrid.mp3"},{"type":"find","label":"¿Dónde está?","es":"¿Dónde está Barcelona?","qclip":"s2m5-es-q-barcelona.mp3","prompt":"Click the <b style=\"color:#9b1b1b\">red circle<\/b> for <b>Barcelona<\/b>. It is in the northeast (<i>el noreste<\/i>), on the Mediterranean Sea.","answer":"barcelona","hint":"Barcelona is in the <b>northeast<\/b>: up and to the right, on the sea.","ok":"<b>Barcelona está en el noreste, en Cataluña.<\/b>","clip":"s2m5-es-barcelona.mp3"},{"type":"choose","label":"ser o estar","prompt":"What is Madrid? Complete the sentence.","es":"Madrid ___ la capital de España.","en":"Madrid is the capital of Spain.","options":["es","está"],"answer":"es","why":{"está":"This sentence says what Madrid <b>is<\/b> (identity), not where it is. Use <b>ser<\/b>."},"ok":"Identity → <b>ser<\/b>: Madrid <b>es<\/b> la capital de España.","clip":"s2m5-es-capital.mp3"},{"type":"choose","label":"ser o estar","prompt":"Where is Sevilla? Complete the sentence.","es":"Sevilla ___ en el sur.","en":"Sevilla is in the south.","options":["es","está"],"answer":"está","why":{"es":"This sentence says <b>where<\/b> Sevilla is. Location takes <b>estar<\/b>."},"ok":"Location → <b>estar<\/b>: Sevilla <b>está<\/b> en el sur.","clip":"s2m5-es-sur.mp3"},{"type":"train","label":"El AVE","prompt":"Marta visits Madrid. Then she goes home on the <b>AVE<\/b>, Spain’s high-speed train. Press the button and ride with her.","esLine":" <i>Marta va de Madrid a Sevilla en el AVE.<\/i>","clip":"s2m5-es-ave.mp3","route":[[-3.69,40.41],[-3.71,40.25],[-3.78,39.95],[-3.86,39.45],[-3.93,38.99],[-4.11,38.69],[-4.29,38.64],[-4.5,38.35],[-4.68,38.05],[-4.78,37.89],[-5.1,37.74],[-5.45,37.55],[-5.72,37.44],[-5.97,37.39]],"facts":"The AVE line from Madrid to Sevilla opened in 1992. It was Spain’s first high-speed line. The trip is about 470 km (about 290 miles) and takes about two and a half hours.","ok":"<b>Marta va de Madrid a Sevilla en el AVE.<\/b> ¡Llegamos!","then":"On the way, the train stopped in one big city. Click its <b style=\"color:#9b1b1b\">red circle<\/b>.","answer":"cordoba","thenOk":"<b>Córdoba está en Andalucía, cerca de Sevilla.<\/b>","thenClip":"s2m5-es-cordoba.mp3","why":{"madrid":"Madrid is where the train started. Find the city where it stopped on the way.","sevilla":"Sevilla is where the train arrived. Find the city where it stopped on the way.","barcelona":"Barcelona is far away, in the northeast. The train stopped between Madrid and Sevilla."}},{"type":"write","label":"Escribe","saveId":"mw-l5-05-mapa","prompt":"Your turn. Write one sentence that says where one of Marta’s cities is. Use the map, then press <b>Check<\/b>.","words":["Sevilla","Madrid","Barcelona","Córdoba","está","en","el sur","el centro","el noreste","Andalucía","Cataluña","España"],"facts":[{"city":"sevilla","cityCap":"Sevilla","right":["el sur","andalucía","españa"],"wrong":[["el norte","Look at the map again: Sevilla is in the south (el sur)."],["el centro","Madrid is in the center. Sevilla is in the south."],["cataluña","Cataluña is in the northeast. Sevilla is in Andalucía."]],"note":"Marta’s city."},{"city":"madrid","cityCap":"Madrid","right":["el centro","españa","la comunidad de madrid"],"wrong":[["el sur","Madrid is in the center, not the south."],["el norte","Madrid is in the center, not the north."],["andalucía","Andalucía is in the south. Madrid is in the center."]],"note":"The capital."},{"city":"barcelona","cityCap":"Barcelona","right":["el noreste","cataluña","españa","el este"],"wrong":[["el sur","Barcelona is in the northeast (el noreste)."],["andalucía","Barcelona is in Cataluña, not Andalucía."],["el centro","Madrid is in the center. Barcelona is in the northeast."]],"note":"On the Mediterranean Sea."},{"city":"córdoba","cityCap":"Córdoba","right":["andalucía","el sur","españa"],"wrong":[["el norte","Córdoba is in the south, near Sevilla."],["cataluña","Córdoba is in Andalucía, near Sevilla."]],"note":"A stop on the AVE."}]},{"type":"end","label":"¡Fin!","prompt":"You found Marta’s cities and rode the AVE.","es":"¡Ya conoces la España de Marta!","en":"Now you know Marta’s Spain!","done":"¡Buen viaje!"}]}</script></div>
+        <div class="esp-write-home"><textarea class="journal-box" id="mw-l5-05-mapa" hidden lang="es" rows="2" data-label="Where is one of Marta&rsquo;s cities? (map of Spain)" placeholder="Sevilla est&aacute; en&hellip;"></textarea></div>
+        <p style="font-size: 15px; color: #4a5570; margin: 10px 0 0;">&#11088; Optional: explore the whole Spanish-speaking world on the <a href="../../mapa-del-mundo-hispano.html" target="_blank" rel="noopener">interactive world map</a> (opens in a new tab).</p>
     </div>
-
     <div class="culture-box">
         <div style="font-size:11px;color:#9a7b1e;letter-spacing:.4px;margin-bottom:6px;">&#127758; CULTURA &middot; ESPA&Ntilde;A</div>
         <div style="font-size:18px;color:#0e1c42;margin-bottom:6px;"><strong>El domingo en familia</strong></div>
@@ -300,35 +384,52 @@
         <p style="font-size:16px;color:#1a2340;line-height:1.6;margin:0;">Espa&ntilde;a is made of distinct regions, each with its own food and character: <strong>Andaluc&iacute;a</strong> in the south (Sevilla, flamenco, <em>gazpacho</em> (a cold tomato soup)), <strong>Catalu&ntilde;a</strong> in the northeast (Barcelona), the <strong>Pa&iacute;s Vasco</strong> with its famous <em>pintxos</em> (small snacks, often served on bread), and <strong>Galicia</strong> in the northwest, known for seafood. Some regions even have their own languages alongside Spanish &mdash; catal&aacute;n, euskera, gallego. One country, many tables.</p>
     </div>
 
+
+    <!-- VIRTUD · Miguel de Ma&ntilde;ara -->
+    <div class="virtue-box" data-virtud="m05" style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;">
+        <figure style="margin:0;flex:0 0 190px;text-align:center;">
+            <img src="img/virtud/manara.jpg" alt="Painted portrait of Miguel de Mañara in black with a red cross on his chest, one hand raised, the other on an open book" style="width:190px;height:auto;display:block;border:4px solid #C79A1E;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.25);">
+            <figcaption style="font-size:12px;color:#5a5a5a;line-height:1.35;margin-top:6px;">Miguel de Ma&ntilde;ara reading the rule of the Brotherhood of Charity, detail of a painting by Juan de Vald&eacute;s Leal, Sevilla, 1681. Photograph by Jl FilpoC (CC BY-SA 4.0).</figcaption>
+        </figure>
+        <div style="flex:1 1 280px;">
+            <div style="font-size:13px;color:#AA1E2D;letter-spacing:.4px;margin-bottom:6px;font-weight:700;">&#9733; LA VIRTUD &middot; RESPONSIBILITY</div>
+            <div style="font-size:20px;color:#0e1c42;margin-bottom:8px;"><strong>Miguel de Ma&ntilde;ara</strong> (Spain, 1627&ndash;1679)</div>
+            <p style="font-size:17px;color:#1a2340;line-height:1.6;margin:0 0 10px;">Miguel de Ma&ntilde;ara was born and died in Sevilla, Marta&rsquo;s city. He became one of the richest people in Sevilla. When his young wife died in 1661, he changed his life. He joined the <em>Hermandad de la Santa Caridad</em> (the Brotherhood of Holy Charity), a group of men who buried the poor and took sick people to hospitals, and in 1663 the members chose him as their leader.</p>
+            <p style="font-size:17px;color:#1a2340;line-height:1.6;margin:0 0 10px;">He did not just give money. He sold his own valuables to buy a building and beds, and he opened a shelter where poor people could sleep and eat, with rooms to care for the sick. By 1667 more than three thousand people had been taken in. Murillo and Vald&eacute;s Leal painted the brotherhood&rsquo;s church. That is <strong>responsibility</strong>: seeing what needs to be done and taking it on as your own job.</p>
+            <p style="font-size:18px;color:#1a2340;line-height:1.6;margin:0;"><em>Miguel de Ma&ntilde;ara <strong>es</strong> de Sevilla. <strong>Conoce</strong> bien su ciudad y <strong>sabe</strong> ayudar.</em><br><span style="font-size:16px;color:#3a4560;">(Miguel de Ma&ntilde;ara is from Sevilla. He knows his city well, and he knows how to help.)</span></p>
+        </div>
+    </div>
+
     <!-- Look ahead -->
-    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+    <div class="sg-card">
+        <div class="sg-kicker">WHAT YOU'LL DO NEXT</div>
         <div style="display: flex; align-items: flex-start; gap: 14px;">
             <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">6</div>
             <div>
                 <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Continue to Lesson 5.06</strong></div>
-                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Graded work begins tomorrow: the <strong>Vocabulary Check (25 pts)</strong> and the <strong>Lengua en acci&oacute;n (20 pts)</strong>. Everything you've practiced &mdash; the food and restaurant words, the two &ldquo;knows,&rdquo; and the pronouns &mdash; is exactly what those items draw on.</div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Tomorrow's lesson gives you time for two of the module's graded items: the <strong>Vocabulary Check (25 pts)</strong> and the <strong>Lengua en acci&oacute;n (20 pts)</strong>. Both have been assigned since M&oacute;dulo 5 started; you should complete them while the module is open. Everything you've practiced &mdash; the food and restaurant words, the two &ldquo;knows,&rdquo; and the pronouns &mdash; is exactly what those items draw on.</div>
             </div>
         </div>
     </div>
 
     <div class="markdone">
         <div class="lbl">&#9989; BEFORE YOU LEAVE</div>
-        <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then retell Marta's day in one or two sentences of your own &mdash; use one <em>conocer</em> or <em>saber</em> and one pronoun.</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then retell Marta's day out loud in one or two sentences of your own &mdash; use one <em>conocer</em> or <em>saber</em> and one pronoun.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; &iexcl;BUENA LECTURA&#33; (Good reading!)</div>
+    <div class="sg-card">
+        <div class="sg-kicker">&iexcl;BUENA LECTURA&#33; (Good reading!)</div>
         <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You read real Spanish and caught the grammar doing its job. That's the whole point &mdash; the rules exist to help someone like Marta tell you about her Sunday. <em>&iexcl;Hasta ma&ntilde;ana!</em> (See you tomorrow!)</p>
     </div>
 
 </div>
 
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 3 &middot; Student Lesson Page</div>
+<img class="sg-plaza" src="../../img/siglo/plaza-sevilla.jpg" alt="The Plaza de San Francisco in Seville around 1850">
+<div class="sg-tiles"></div>
+<div class="sg-foot" style="padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #e9d39a;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 3 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 5.05 &middot; Lectura: Marta en Sevilla</div>
-    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company &middot; Plaza de San Francisco, Sevilla, c. 1850 (all public domain)</div>
 </div>
 
 </div>
@@ -437,5 +538,10 @@
 })();
 </script>
 <script defer src="../../shared/read-aloud/read-aloud.js?target=es"></script>
+<!-- mywork -->
+<script src="../../my-work.js"></script>
+<script src="../../origen.js"></script>
+<script src="../../espana-geo.js"></script>
+<script src="../../espana.js"></script>
 </body>
 </html>
