@@ -69,177 +69,292 @@
     .flip-front .flip-hint { color:#6b7a99; }
     .flip-back .flip-hint { color:#9fb3d1; }
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ---- Siglo de Oro skin ---- */
+  :root { --ink:#2a1f16; --red:#8e1b2c; --red-dk:#6f1422; --gold:#b8892e; --gold-lt:#e9d39a; --blue:#1d4e8f; --wood:#3a2414;
+          --lime:#f7f1e3; --paper:#efe6d2; --rule:#ddcba4; --muted:#5f554a; --green:#2f6b4f; }
+  body { background: var(--paper) url(../../img/siglo/paper.jpg) repeat; }
+  .canvas-frame { background: #fffdf7; box-shadow: 0 6px 28px rgba(60,40,10,.18); }
+  .sg-fell, .sg-h3, .sg-title, .sg-tlabel, .v-es, .assess-title { font-family: 'IM Fell English', Garamond, Georgia, serif; }
+  /* ceiling + tiles */
+  .sg-ceiling { height: 40px; background: var(--wood) url(../../img/siglo/artesonado.svg) repeat-x; background-size: 67px 40px; }
+  .sg-tiles { height: 30px; background: #f4ecd8 url(../../img/siglo/azulejo.svg) repeat-x; background-size: 30px 30px; border-top: 3px solid var(--blue); border-bottom: 3px solid var(--blue); }
+  /* hero */
+  .sg-hero { position: relative; }
+  .sg-band { height: 340px; background: url(img/m6-hero.jpg) center 30% / cover; position: relative; }
+  .sg-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,15,8,.55) 0%, rgba(25,15,8,0) 40%, rgba(255,253,247,0) 70%, #fffdf7 100%); }
+  .sg-pend { position: absolute; top: -2px; z-index: 1; display: flex; gap: 8px; } .sg-pend img { width: 150px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .sg-pend.l { left: 22px; } .sg-pend.r { right: 22px; }
+  .sg-brand { position: absolute; z-index: 1; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; letter-spacing: .04em; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .sg-brand img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 3px; box-sizing: border-box; }
+  .sg-brand b { font-weight: 600; display: block; } .sg-brand small { display: block; font-size: 11.5px; letter-spacing: .06em; opacity: .92; }
+  .sg-titlecard { position: relative; z-index: 2; max-width: 700px; margin: -130px auto 0; padding: 7px; border-radius: 360px 360px 4px 4px / 150px 150px 4px 4px;
+      background: linear-gradient(135deg,#f3dc93 0%,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4 100%); box-shadow: 0 10px 26px rgba(40,20,5,.3); }
+  .sg-titlein { background: var(--lime) url(../../img/siglo/paper.jpg) repeat; border-radius: 354px 354px 2px 2px / 144px 144px 2px 2px; padding: 42px 30px 16px; text-align: center; }
+  .sg-kick { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-where { display: inline-block; margin: 8px 0 0; padding: 3px 14px; border: 1px solid var(--rule); border-radius: 999px; background: #fffdf7; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
+  .sg-title { font-family: 'IM Fell English SC', Garamond, Georgia, serif; font-size: 46px; line-height: 1.08; color: var(--red); margin: 8px 0 2px; font-weight: 400; }
+  .sg-title .sol { color: var(--gold); } .sg-title .dg { font-family: 'IM Fell English', Georgia, serif; }
+  .sg-sub { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 19px; color: var(--muted); }
+  .sg-flourish { display: block; margin: 10px auto 2px; width: 340px; max-width: 80%; height: auto; }
+  .sg-caption { text-align: center; font-size: 13px; color: var(--muted); padding: 10px 16px 0; font-style: italic; }
+  .sg-info { display: flex; flex-wrap: wrap; margin: 14px 34px 0; background: var(--lime); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--blue); border-radius: 4px; }
+  .sg-info > div { flex: 1 1 150px; padding: 10px 16px; border-right: 1px solid var(--rule); }
+  .sg-info > div:last-child { border-right: 0; }
+  .sg-il { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 3px; }
+  .sg-iv { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .sg-is { display: block; font-family: 'IM Fell English', Garamond, Georgia, serif; font-style: italic; font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) { .sg-info { margin: 12px 12px 0; } }
+  /* cards */
+  .sg-card { position: relative; background: #fffdf7; border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: 4px; padding: 22px 26px; margin: 0 0 36px; box-shadow: 0 1px 4px rgba(60,40,10,.07); }
+  .sg-card + .sg-card::before { content: ''; position: absolute; top: -32px; left: 50%; width: 22px; height: 26px; transform: translateX(-50%); background: url(../../img/siglo/campana.svg) center / contain no-repeat; }
+  .sg-kicker { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; font-weight: 700; }
+  .sg-part { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-num { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IM Fell English SC', Georgia, serif;
+      font-size: 21px; letter-spacing: 0; color: var(--red); background: radial-gradient(circle, #fffdf7 58%, transparent 60%), linear-gradient(135deg,#f3dc93,#c99a38 40%,#8a6119 60%,#f6e3a4); }
+  .sg-h3 { font-size: 29px !important; font-weight: 400; color: var(--ink) !important; margin: 4px 0 10px !important; line-height: 1.15; }
+  .pill-time { background: transparent; color: var(--red); border: 1px solid var(--red); letter-spacing: .05em; font-weight: 600; }
+  .vocab-item { background: var(--lime); border-color: var(--rule); border-left: 4px solid var(--blue); }
+  .v-es { color: var(--ink); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 23px; font-weight: 700; line-height: 1.25; min-width: 200px; } .v-en { color: #1a2340; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.35; }
+  .v-pic { flex: 0 0 auto; width: 240px; height: 180px; object-fit: cover; border-radius: 2px; border: 3px solid #c7922c; outline: 1px solid #e9d39a; outline-offset: -5px; background: #3b2a1a; box-shadow: 0 2px 6px rgba(0,0,0,.25); } .vocab-item:has(.v-pic) { gap: 16px; padding: 12px 16px; } @media (max-width: 640px) { .vocab-item:has(.v-pic) { flex-wrap: wrap; } .vocab-item .v-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
+  .say { background: var(--blue); border-radius: 50%; min-width: 40px; width: 40px; height: 40px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold-lt); }
+  .say:hover { background: #163d70; } .say.playing { background: var(--gold); }
+  .reveal-btn, .rep-btn, .rep-check, .go-btn { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; padding: 9px 20px !important; color: #fff !important; }
+  .reveal-btn:hover, .rep-btn:hover, .rep-check:hover { background: var(--red-dk) !important; }
+  .optima-widget { background: #fffdf7; border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 4px; }
+  .widget-kicker { color: var(--blue); letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; }
+  .widget-question { color: var(--ink); }
+  .widget-options button { border-color: var(--rule); border-radius: 999px; color: var(--ink); }
+  .widget-options button:hover { background: var(--lime); border-color: var(--gold); }
+  .widget-options button.correct, .widget-options button.correct:hover { background: #2A9D5C; color: #fff; border-color: #2A9D5C; }
+  .widget-options button.incorrect, .widget-options button.incorrect:hover { background: #C0392B; color: #fff; border-color: #C0392B; }
+  .widget-options button.selected:hover { background: var(--ink); color: #fff; }
+  .widget-options button.selected { background: var(--ink); border-color: var(--ink); }
+  .widget-feedback, .rep-fb { border-left-color: var(--gold); background: var(--lime); }
+  .widget-reset { border-color: var(--red); color: var(--red); border-radius: 999px; } .widget-reset:hover { background: #fbf3f2; }
+  .widget-feedback.fb-ok > strong:first-child { color: #1e8a3c; font-weight: 800; font-size: 16px; }
+  .widget-feedback.fb-ok > strong:first-child::before { content: "\2713 "; }
+  .rep-input { border-color: var(--rule); border-bottom: 2px solid var(--gold); border-radius: 4px; font-family: 'IM Fell English', Georgia, serif; font-size: 18px; color: var(--ink); }
+  .gtable th, .conj-table th { background: var(--red); color: #fff; font-family: 'IM Fell English SC', Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: .03em; }
+  .gtable td, .conj-table td { border-color: var(--rule); }
+  .gtable tr:nth-child(even) td { background: #fbf6ea; } .conj-table td.subj { background: var(--lime); }
+  .gtable.big th { font-size: 22px; letter-spacing: .02em; padding-top: 11px; padding-bottom: 11px; } .gtable.big td { font-size: 18px; padding-top: 12px; padding-bottom: 12px; } .gtable.big .pron { font-size: 19px; }
+  .pron { color: var(--red); }
+  .opt-strip { background: var(--lime); border: 1px dashed var(--gold); }
+  .culture-box { background: #fbf5e8; border-color: var(--rule); border-left: 5px solid var(--blue); }
+  .virtue-box { background: #fbf3f2; border-color: #e5c9c9; border-left: 5px solid var(--red); }
+  .markdone { background: #f1f7f3; border-color: var(--green); border-radius: 4px; }
+  .acc-bank { border-color: var(--gold); background: var(--lime); }
+  .flip-front { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 6px; }
+  .flip-back { background: var(--red) !important; border: 1px solid var(--red-dk) !important; border-radius: 6px; }
+  .flip-es { font-family: 'IM Fell English', Georgia, serif; font-weight: 400 !important; font-size: 25px !important; color: var(--ink) !important; }
+  .flip-en { font-family: 'Segoe UI', system-ui, sans-serif; font-style: normal; font-weight: 700 !important; font-size: 22px !important; line-height: 1.25; color: #fff !important; }
+  .flip-back .flip-hint { color: #f3dfd9 !important; }
+  /* flashcards with a painting on the back (Vocabulario) */
+  .flip-grid.has-art { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .flip-grid.has-art .flip-inner { min-height: 300px; }
+  .flip-grid.has-art .flip-back { justify-content: flex-start; gap: 6px; padding: 10px 10px 8px; }
+  .flip-grid.has-art .flip-back:not(:has(.flip-pic)) { justify-content: center; }
+  .flip-pic { position: relative; display: block; width: 100%; }
+  .flip-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 3px solid #d7ad4c; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .flip-arrow { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 26px; font-weight: 700;
+      line-height: 38px; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.4); }
+  .flip-credit { font-size: 11.5px; line-height: 1.3; color: #f3dfd9; font-style: italic; }
+  .flip-credit em { font-style: normal; }
+  .sg-credits { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--ink); } .flip-card:focus-visible .flip-front { box-shadow: 0 0 0 3px var(--gold) !important; }
+  .rep-block { background: var(--lime) !important; border-color: var(--rule) !important; border-left: 4px solid var(--blue) !important; border-radius: 4px !important; }
+  .mw-acc { background: var(--lime) !important; border: 1px dashed var(--gold) !important; }
+  .mw-acc button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; background: #fffdf7 !important; border-radius: 6px !important; }
+  .mw-acc button:hover { background: #fff !important; border-color: var(--gold) !important; }
+  .assess-card { background: #fffdf7; border: 1px solid var(--rule); border-top: 4px solid var(--red); border-radius: 4px; }
+  .assess-title { font-size: 27px !important; color: var(--ink); }
+  .mw-check { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* "All Your Work" card: same function, Siglo de Oro look (my-work.js sets inline styles, hence !important) */
+  .mw-save { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 4px !important;
+      outline: 1px solid var(--gold-lt); outline-offset: -7px; padding: 26px 30px 22px !important; box-shadow: 0 4px 16px rgba(60,40,10,.10) !important; }
+  .mw-save > div[style*="font-size:22px"] { font-family: 'IM Fell English SC', Georgia, serif; font-size: 30px !important; font-weight: 400 !important; color: var(--red) !important; }
+  .mw-save p { color: var(--muted) !important; }
+  .mw-save .mw-name { border: 1.5px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; border-radius: 4px !important; background: #fffdf7 !important; font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink); }
+  .mw-save .mw-copy { background: #fff !important; color: var(--red) !important; border: 1.5px solid var(--red) !important; border-radius: 999px !important; }
+  .mw-save .mw-pdf { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* En el cuadro */
+  .sg-cuadro { margin: 4px 0 6px; padding: 18px 20px 14px; background: linear-gradient(180deg, var(--lime), #fffdf7); border: 1px solid var(--rule); border-radius: 4px; text-align: center; }
+  .sg-tlabel { font-size: 27px; font-style: italic; color: var(--ink); }
+  .sg-cuadro p { font-size: 17px; color: var(--ink); line-height: 1.6; margin: 8px auto 12px; max-width: 640px; }
+  .sg-arch.wide, .sg-arch.wide > div, .sg-arch.wide img { border-radius: 50% 50% 0 0 / 18% 18% 0 0; } .sg-arch.wide { max-width: 560px; } .sg-arch.wide + .sg-tiles { max-width: 578px; }
+  .sg-arch { max-width: 340px; margin: 0 auto; padding: 8px 8px 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg,#e3d6b9,#cbb991); border: 1px solid #b9a67c; border-bottom: 0; }
+  .sg-arch > div { padding: 5px; border-radius: 999px 999px 0 0; background: linear-gradient(135deg,#f3dc93,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4); }
+  .sg-arch img { display: block; width: 100%; border-radius: 999px 999px 0 0; }
+  .sg-arch + .sg-tiles { max-width: 358px; margin: 0 auto 10px; height: 22px; background-size: 22px 22px; }
+  .sg-phrase { font-family: 'IM Fell English', Georgia, serif; font-size: 26px; color: var(--ink); margin-top: 6px; }
+  .sg-blank { display: inline-block; min-width: 120px; border-bottom: 2px dashed var(--gold); color: var(--muted); }
+  .sg-blank.filled { border-bottom-color: transparent; color: var(--red); }
+  .sg-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+  .sg-opts button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px; color: var(--ink); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 16px; cursor: pointer; }
+  .sg-opts button:hover { border-color: var(--gold); background: var(--lime); }
+  .sg-opts button.right { background: var(--green); color: #fff; border-color: var(--green); }
+  .sg-opts button.wrong { border-color: var(--red); color: var(--red); text-decoration: line-through; }
+  .sg-fb { min-height: 22px; font-size: 15px; line-height: 1.45; margin-top: 8px; }
+  .sg-fb.ok { color: #1e8a3c; font-weight: 700; } .sg-fb.no { color: var(--red); }
+  .sg-look { margin: 14px auto 2px; max-width: 620px; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 16px; font-size: 16px; color: var(--ink); text-align: left; }
+  .sg-look summary { cursor: pointer; color: var(--blue); font-weight: 600; } .sg-look summary::marker { color: var(--gold); }
+  .sg-foot { background: var(--wood) !important; border-top: 3px solid var(--gold) !important; }
+  .sg-plaza { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); }
+  @media (max-width: 640px) { .sg-pend { display: none; } .sg-brand { left: 22px; } }
+  @media (max-width: 640px) {
+    .sg-band { height: 200px; } .sg-titlecard { margin: -70px 12px 0; } .sg-titlein { padding: 30px 14px 12px; } .sg-title { font-size: 34px; }
+    .sg-card { padding: 18px 16px; } .sg-h3 { font-size: 24px !important; }
+  }
+</style>
 </head>
 <body>
 <div class="canvas-frame">
 
-<div data-ra-skip style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SPANISH 1 <span style="font-size:22px;">&#127758;</span></div>
+<div class="sg-hero" data-ra-skip>
+  <div class="sg-ceiling"></div>
+  <div class="sg-band"><div class="sg-brand"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt=""><span><b>Optima Academy Online</b><small>An Education Experience Company</small></span></div></div>
+  <div class="sg-titlecard"><div class="sg-titlein">
+    <div class="sg-kick">Spanish 1 &nbsp;&#10070;&nbsp; M&oacute;dulo 6 &middot; &iquest;Qu&eacute; hiciste?</div>
+    <div class="sg-where">Vocabulario &middot; M&oacute;dulo 6</div>
+    <h1 class="sg-title">Vocabulario &middot; M&oacute;dulo <span class="dg">6</span></h1>
+    <div class="sg-sub">Study cards &middot; tap a card to flip, tap &#128266; to hear it</div>
+    <svg class="sg-flourish" viewBox="0 0 340 30" fill="none" stroke="#b8892e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M150 15 C 120 15, 92 5, 66 12 C 50 17, 44 25, 34 23 C 25 21, 29 11, 38 13 C 45 15, 42 22, 35 21"/><path d="M190 15 C 220 15, 248 5, 274 12 C 290 17, 296 25, 306 23 C 315 21, 311 11, 302 13 C 295 15, 298 22, 305 21"/><path d="M170 6 L178 15 L170 24 L162 15 Z" fill="#b8892e" stroke="none"/><circle cx="154" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/><circle cx="186" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/></svg>
+  </div></div>
+  <div class="sg-caption">El cuadro del m&oacute;dulo: Diego Vel&aacute;zquez, <em>Las meninas</em> (<em>The Ladies-in-Waiting</em>), 1656</div>
+  <div class="sg-info"><div><span class="sg-il">Quarter / Module</span><span class="sg-iv">Q4 &middot; M&oacute;dulo 6</span><span class="sg-is">&iquest;Qu&eacute; hiciste?</span></div><div><span class="sg-il">Study companion</span><span class="sg-iv">Vocabulario &middot; Repaso</span></div><div><span class="sg-il">Topic</span><span class="sg-iv">18 palabras &middot; por el o&iacute;do</span></div><div><span class="sg-il">Module Theme</span><span class="sg-iv">The Recent Past</span></div></div>
 </div>
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-
-<div data-ra-skip style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q4 &middot; M&oacute;dulo 6</div>
-        <div style="font-size: 12px; color: #666;">&iquest;Qu&eacute; hiciste?</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Study companion</div>
-        <div style="font-size: 17px; color: #0e1c42;">Vocabulario &middot; Repaso</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">18 palabras &middot; por el o&iacute;do</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">The Recent Past</div>
-    </div>
-</div>
-
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">M&oacute;dulo 6 &middot; Vocabulario</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;"><span class="sol">&#9733;</span> Vocabulario &middot; M&oacute;dulo 6</div>
-        <div style="font-size: 16px; color: #666;">Study cards &middot; tap a card to flip, tap &#128266; to hear it</div>
-    </div>
-
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; HOW TO USE THIS PAGE</div>
+    <div class="sg-card">
+        <div class="sg-kicker">HOW TO USE THIS PAGE</div>
         <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">These are the <strong>18 words</strong> of M&oacute;dulo 6 &mdash; the same words you'll meet on the listening-based <em>Vocabulary Check</em> (Day 6). Each card shows the Spanish; <strong>tap the card</strong> to flip it and check the English. But your real goal is to know these <em>by ear</em>: tap the <strong>&#128266;</strong> button and say each word back out loud <em>before</em> you flip. If you can hear the word and picture its meaning without reading, you're ready.</div>
         <p style="font-size: 14px; color: #6b7a99; margin: 12px 0 0;">Tip: the verbs are all listed as <strong>infinitives</strong> (<em>viajar</em> = to travel). This module puts them into the <strong>preterite</strong> &mdash; <em>viaj&eacute;, viajaste, viaj&oacute;&hellip;</em> Learn the meaning here, then practice the past-tense forms in the lessons.</p>
     </div>
 
     <!-- SECTION A -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 6px;">&#128197; SECCI&Oacute;N A &middot; &iquest;CU&Aacute;NDO? Y EL VIAJE <span class="pill-time">Set A &middot; when &amp; travel</span></div>
+    <div class="sg-card">
+        <div class="sg-kicker">SECCI&Oacute;N A &middot; &iquest;CU&Aacute;NDO? Y EL VIAJE <span class="pill-time">Set A &middot; when &amp; travel</span></div>
         <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 4px 0;">Time words &amp; travel &mdash; the setting of the past</h3>
         <p style="font-size: 15px; color: #6b7a99; margin: 0;">The first five point backward in time &mdash; they flag the preterite. The last three are travel nouns; learn each with its article.</p>
-        <div class="flip-grid">
+        <div class="flip-grid has-art">
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: ayer, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-ayer.mp3" aria-label="Escuchar ayer">&#128266;</button><span class="flip-es">ayer</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">yesterday</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/ayer.jpg" alt="A calendar week: Tuesday the 16th is today (hoy, in green); Monday the 15th, the day before, is lit up in gold" loading="lazy"></span><span class="flip-en">yesterday</span><span class="flip-credit">Drawn for this course: a calendar week, today Tuesday the 16th</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: anoche, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-anoche.mp3" aria-label="Escuchar anoche">&#128266;</button><span class="flip-es">anoche</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">last night</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/anoche.jpg" alt="A calendar week: Tuesday is today; the night part of Monday, with a moon and stars, is lit up" loading="lazy"></span><span class="flip-en">last night</span><span class="flip-credit">Drawn for this course: a calendar week, today Tuesday the 16th</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: la semana pasada, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-la-semana-pasada.mp3" aria-label="Escuchar la semana pasada">&#128266;</button><span class="flip-es">la semana pasada</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">last week</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/la-semana-pasada.jpg" alt="A calendar month: today is Tuesday the 16th; the whole week before, Monday the 8th to Sunday the 14th, is lit up in gold" loading="lazy"></span><span class="flip-en">last week</span><span class="flip-credit">Drawn for this course: a calendar month, today Tuesday the 16th</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el ano pasado, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-ano-pasado.mp3" aria-label="Escuchar el a&ntilde;o pasado">&#128266;</button><span class="flip-es">el a&ntilde;o pasado</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">last year</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-ano-pasado.jpg" alt="Two years side by side: 2029, the year before, is lit up in gold; 2030 is this year, with today in December" loading="lazy"></span><span class="flip-en">last year</span><span class="flip-credit">Drawn for this course: two years of calendar months</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el fin de semana pasado, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-fin-de-semana-pasado.mp3" aria-label="Escuchar el fin de semana pasado">&#128266;</button><span class="flip-es">el fin de semana pasado</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">last weekend</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-fin-de-semana-pasado.jpg" alt="A calendar month: today is Tuesday the 16th; Saturday the 13th and Sunday the 14th, the weekend before, are lit up in gold" loading="lazy"></span><span class="flip-en">last weekend</span><span class="flip-credit">Drawn for this course: a calendar month, today Tuesday the 16th</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el viaje, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-viaje.mp3" aria-label="Escuchar el viaje">&#128266;</button><span class="flip-es">el viaje</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">the trip</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-viaje.jpg" alt="Steam trains in a big glass train station in Paris" loading="lazy"></span><span class="flip-en">the trip</span><span class="flip-credit">Claude Monet, <em>La Gare Saint-Lazare</em> (<em>The Saint-Lazare Station</em>), 1877</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el boleto, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-boleto.mp3" aria-label="Escuchar el boleto">&#128266;</button><span class="flip-es">el boleto</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">the ticket</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-boleto.jpg" alt="A Spanish train ticket printed with the stations, the date and the price" loading="lazy"></span><span class="flip-en">the ticket</span><span class="flip-credit">Zarateman, <em>Regional train ticket, Vitoria to Miranda</em>, photograph, 2009 (CC0)</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: la maleta, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-la-maleta.mp3" aria-label="Escuchar la maleta">&#128266;</button><span class="flip-es">la maleta</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">the suitcase</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/la-maleta.jpg" alt="Porters push carts piled high with suitcases" loading="lazy"></span><span class="flip-en">the suitcase</span><span class="flip-credit">Zoltan Kluger, <em>Porters with travelers&rsquo; luggage, Tel Aviv port</em>, photograph, 1938</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- SECTION B -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 6px;">&#127939; SECCI&Oacute;N B &middot; VERBOS REGULARES <span class="pill-time">Set B &middot; regular verbs</span></div>
+    <div class="sg-card">
+        <div class="sg-kicker">SECCI&Oacute;N B &middot; VERBOS REGULARES <span class="pill-time">Set B &middot; regular verbs</span></div>
         <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 4px 0;">Verbos regulares &mdash; the actions you'll put in the past</h3>
         <p style="font-size: 15px; color: #6b7a99; margin: 0;">All ten are regular <em>-ar</em> verbs. In the preterite: <em>-&eacute;, -aste, -&oacute;, -amos, -aron</em>.</p>
-        <div class="flip-grid">
+        <div class="flip-grid has-art">
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: viajar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-viajar.mp3" aria-label="Escuchar viajar">&#128266;</button><span class="flip-es">viajar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to travel</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/viajar.jpg" alt="A sailing boat with a big white sail on a blue sea" loading="lazy"></span><span class="flip-en">to travel</span><span class="flip-credit">Joaqu&iacute;n Sorolla, <em>Les voiles</em> (<em>The Sails</em>), 1915, Museo Sorolla (photo CC BY-SA 4.0)</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: visitar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-visitar.mp3" aria-label="Escuchar visitar">&#128266;</button><span class="flip-es">visitar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to visit</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/visitar.jpg" alt="Visitors walk through a great gallery of the Museo del Prado, its walls covered with paintings" loading="lazy"></span><span class="flip-en">to visit</span><span class="flip-credit">Francisco Aznar y Garc&iacute;a, <em>The Grand Salon, the Prado</em>, before 1911</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: caminar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-caminar.mp3" aria-label="Escuchar caminar">&#128266;</button><span class="flip-es">caminar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to walk</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/caminar.jpg" alt="Two women in long white dresses walk along a windy beach" loading="lazy"></span><span class="flip-en">to walk</span><span class="flip-credit">Joaqu&iacute;n Sorolla, <em>Paseo a orillas del mar</em> (<em>Strolling along the Seashore</em>), 1909</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: bailar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-bailar.mp3" aria-label="Escuchar bailar">&#128266;</button><span class="flip-es">bailar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to dance</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/bailar.jpg" alt="Young people dance in a circle beside the river in Madrid" loading="lazy"></span><span class="flip-en">to dance</span><span class="flip-credit">Francisco de Goya, <em>El baile a orillas del Manzanares</em> (<em>Dance on the Banks of the Manzanares</em>), Madrid, 1777</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: cantar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-cantar.mp3" aria-label="Escuchar cantar">&#128266;</button><span class="flip-es">cantar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to sing</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/cantar.jpg" alt="A man in a white headscarf sings as he plays the guitar" loading="lazy"></span><span class="flip-en">to sing</span><span class="flip-credit">&Eacute;douard Manet, <em>The Spanish Singer</em>, 1860 (Metropolitan Museum of Art, CC0)</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: nadar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-nadar.mp3" aria-label="Escuchar nadar">&#128266;</button><span class="flip-es">nadar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to swim</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/nadar.jpg" alt="A swimmer in a yellow cap swims freestyle in a pool" loading="lazy"></span><span class="flip-en">to swim</span><span class="flip-credit">U.S. Navy, <em>Swimming the 50-meter freestyle</em>, photograph, 2012 (public domain)</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: preparar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-preparar.mp3" aria-label="Escuchar preparar">&#128266;</button><span class="flip-es">preparar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to prepare</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/preparar.jpg" alt="A young woman peels vegetables to prepare a meal" loading="lazy"></span><span class="flip-en">to prepare</span><span class="flip-credit">Jean Sim&eacute;on Chardin, <em>The Kitchen Maid</em>, 1738 (National Gallery of Art, CC0)</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: terminar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-terminar.mp3" aria-label="Escuchar terminar">&#128266;</button><span class="flip-es">terminar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to finish</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/terminar.jpg" alt="A runner raises her arms as she breaks through the finish-line tape" loading="lazy"></span><span class="flip-en">to finish</span><span class="flip-credit">Governor&rsquo;s Press Office (Massachusetts), <em>Hellen Obiri wins the 2024 Boston Marathon</em>, photograph (public domain)</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: pasar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-pasar.mp3" aria-label="Escuchar pasar">&#128266;</button><span class="flip-es">pasar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to spend (time)<br>/ to pass</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/pasar.jpg" alt="A family spends a quiet afternoon resting in a shady garden" loading="lazy"></span><span class="flip-en">to spend (time)<br>/ to pass</span><span class="flip-credit">Joaqu&iacute;n Sorolla, <em>La siesta en el jard&iacute;n</em> (<em>The Siesta in the Garden</em>), 1904</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
             <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: ganar, tap to flip">
                 <div class="flip-inner">
                     <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-ganar.mp3" aria-label="Escuchar ganar">&#128266;</button><span class="flip-es">ganar</span><span class="flip-hint">tap to flip</span></div>
-                    <div class="flip-face flip-back"><span class="flip-en">to win / to earn</span><span class="flip-hint">tap to flip back</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/ganar.jpg" alt="A hand holds up an Olympic gold medal from London 2012" loading="lazy"></span><span class="flip-en">to win / to earn</span><span class="flip-credit">Carlinmack, <em>Olympic gold medal, London 2012</em>, photograph (CC0)</span><span class="flip-hint">tap to flip back</span></div>
                 </div>
             </div>
         </div>
@@ -249,6 +364,7 @@
         </div>
     </div>
 
+    <div class="sg-card"><div class="sg-kicker">Las pinturas &middot; The paintings on the cards</div><p style="font-size:15px;color:#5f554a;margin:0 0 8px">Each card shows its word in a painting. Flip a card, look at the picture, and say the word again: a word tied to a picture is easier to remember.</p><ul class="sg-credits"><li>Drawn for this course: a calendar week, today Tuesday the 16th</li><li>Drawn for this course: a calendar week, today Tuesday the 16th</li><li>Drawn for this course: a calendar month, today Tuesday the 16th</li><li>Drawn for this course: two years of calendar months</li><li>Drawn for this course: a calendar month, today Tuesday the 16th</li><li>Claude Monet, <em>La Gare Saint-Lazare</em> (<em>The Saint-Lazare Station</em>), 1877</li><li>Zarateman, <em>Regional train ticket, Vitoria to Miranda</em>, photograph, 2009 (CC0)</li><li>Zoltan Kluger, <em>Porters with travelers&rsquo; luggage, Tel Aviv port</em>, photograph, 1938</li><li>Joaqu&iacute;n Sorolla, <em>Les voiles</em> (<em>The Sails</em>), 1915, Museo Sorolla (photo CC BY-SA 4.0)</li><li>Francisco Aznar y Garc&iacute;a, <em>The Grand Salon, the Prado</em>, before 1911</li><li>Joaqu&iacute;n Sorolla, <em>Paseo a orillas del mar</em> (<em>Strolling along the Seashore</em>), 1909</li><li>Francisco de Goya, <em>El baile a orillas del Manzanares</em> (<em>Dance on the Banks of the Manzanares</em>), Madrid, 1777</li><li>&Eacute;douard Manet, <em>The Spanish Singer</em>, 1860 (Metropolitan Museum of Art, CC0)</li><li>U.S. Navy, <em>Swimming the 50-meter freestyle</em>, photograph, 2012 (public domain)</li><li>Jean Sim&eacute;on Chardin, <em>The Kitchen Maid</em>, 1738 (National Gallery of Art, CC0)</li><li>Governor&rsquo;s Press Office (Massachusetts), <em>Hellen Obiri wins the 2024 Boston Marathon</em>, photograph (public domain)</li><li>Joaqu&iacute;n Sorolla, <em>La siesta en el jard&iacute;n</em> (<em>The Siesta in the Garden</em>), 1904</li><li>Carlinmack, <em>Olympic gold medal, London 2012</em>, photograph (CC0)</li></ul><p style="font-size:12.5px;color:#857a68;margin:8px 0 0">All public domain, via Wikimedia Commons, except where a credit names a photo licence (CC BY-SA).</p></div>
     <div class="markdone">
         <div class="lbl">&#9989; BEFORE YOU LEAVE</div>
         <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then, with the English covered, play five &#128266; buttons and say each meaning out loud before flipping &mdash; if you got them by ear, you're ready for the Vocabulary Check.</div>
@@ -256,11 +372,12 @@
 
 </div>
 
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Study Page</div>
+<img class="sg-plaza" src="../../img/siglo/plaza-sevilla.jpg" alt="The Plaza de San Francisco in Seville around 1850">
+<div class="sg-tiles"></div>
+<div class="sg-foot" style="padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #e9d39a;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Study Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Vocabulario &middot; M&oacute;dulo 6 &middot; &iquest;Qu&eacute; hiciste?</div>
-    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company &middot; Plaza de San Francisco, Sevilla, c. 1850 (all public domain)</div>
 </div>
 
 </div>

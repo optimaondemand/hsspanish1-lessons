@@ -315,6 +315,17 @@
     '.dm-tk.x::after{content:"\\2717";position:absolute;right:-30px;top:-26px;font:700 34px "Segoe UI",sans-serif;color:#c0392b}',
     '.dm-tk.eq{font:700 40px "Segoe UI",sans-serif;color:#C7922C}',
     '.dm-tk.dim{opacity:.35}',
+    // verb endings (6.02 movie): stem + ending chip; blue = present, red = preterite
+    '.dm-tk.big{font-size:56px}',
+    '.dm-tk.sm{font-size:38px}',
+    '.dm-tk.tight{margin-left:-.14em;padding-left:0}',
+    '.dm-tk.stemhl{background:#fff1b8;border-radius:8px;box-shadow:0 0 0 3px #ffd24a}',
+    '.dm-tk.end{font:700 32px "Segoe UI",sans-serif;color:#fff;background:#2f68c2;border-radius:4px 20px 20px 4px;padding:2px 12px 3px 6px;margin-left:-.1em;align-self:center}',
+    '.dm-tk.end.big{font-size:44px}',
+    '.dm-tk.end.pret{background:#9b1b1b}',
+    '.dm-tk.subj{font:600 22px "Segoe UI",sans-serif;color:#5b4a33;min-width:250px;text-align:right;margin-right:.5em;align-self:center}',
+    '.dm-tk.time{color:#2e6b33;font-weight:700}',
+    '.dm-stage.many{gap:6px}.dm-stage.many .dm-row{min-height:54px;align-self:stretch;justify-content:flex-start;padding-left:calc(50% - 280px)}',
     '.dm-tk[data-id="d"],.dm-tk[data-id="d2"]{margin-left:-.08em}',
     '@keyframes dmshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}',
     '.dm-cap{min-height:60px;margin:0 18px 12px;padding:10px 16px;border-radius:10px;background:#0E1C42;color:#fff;font-size:20px;line-height:1.45;text-align:center;transition:opacity .3s}',
@@ -394,6 +405,7 @@
       stage.appendChild(g); requestAnimationFrame(function () { g.style.opacity = '0'; g.style.transform = 'scale(.4)'; }); setTimeout(function () { g.remove(); }, 500);
     });
     [].slice.call(stage.querySelectorAll('.dm-row')).forEach(function (r) { r.remove(); });
+    stage.classList.toggle('many', step.rows.length > 3);
     rows.forEach(function (r) { stage.appendChild(r); });
     // INVERT + PLAY: slide every word from where it was to where it is
     Object.keys(this.els).forEach(function (id) {

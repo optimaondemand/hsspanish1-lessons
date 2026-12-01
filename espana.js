@@ -2,7 +2,8 @@
  * Data per lesson in <script type="application/json" class="espana-data"> inside <div class="espana">.
  * Geography = window.ESPANA_GEO (espana-geo.js, Natural Earth 1:10m, public domain): the 17 comunidades
  * autónomas + Ceuta and Melilla, the Canary Islands in an inset. Train, compass and all art drawn here in code.
- * Step types: explore, find, choose, train, write, end. */
+ * Step types: explore, find, choose, train, write, europe, end.
+ * europe (David 2026-12-01, 6.01): the map zooms out to show Spain in Europe (needs europa-geo.js), then a question. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -172,7 +173,46 @@
     this.gPins = el('g', {}, svg);
     var cp = xy(d.compass || [3.2, 36.4]);
     compass(svg, cp[0], cp[1], 34, d.compassWords || ['norte', 'este', 'sur', 'oeste']);
+    if (window.EUROPA_GEO && d.steps.some(function (s) { return s.type === 'europe'; })) this.buildEurope();
     this.go(0);
+  };
+  // Europe locator: a second map on top of the first, framed to the same size; Spain gold, the Spain map's area boxed
+  Map.prototype.buildEurope = function () {
+    var E = window.EUROPA_GEO, ge = el('g', { 'pointer-events': 'none' }, this.svg);
+    ge.style.opacity = 0; ge.style.display = 'none';
+    el('rect', { width: E.w, height: E.h, fill: C.sea }, ge);
+    E.lands.forEach(function (l) {
+      el('path', { d: l.d, fill: l.k === 'es' ? '#f0c95a' : l.k === 'eu' ? C.land : C.ctx, stroke: l.k === 'es' ? C.red : '#a99b7c', 'stroke-width': l.k === 'es' ? 2.6 : .7, 'stroke-linejoin': 'round' }, ge);
+    });
+    var L = E.labels;
+    L.seas.forEach(function (t) { var x = el('text', { x: t.p[0], y: t.p[1], 'text-anchor': 'middle', 'font-size': 20, 'font-style': 'italic', fill: '#5d7f9c', 'font-family': 'IM Fell English, Georgia, serif' }, ge); x.textContent = t.t; });
+    L.continents.forEach(function (t) { var x = el('text', { x: t.p[0], y: t.p[1], 'text-anchor': 'middle', 'font-size': t.t === 'EUROPA' ? 46 : 34, 'letter-spacing': 8, 'font-weight': 700, fill: t.t === 'EUROPA' ? C.blue : '#8a7a5a', 'fill-opacity': .85, stroke: '#fbf5e4', 'stroke-width': 5, 'paint-order': 'stroke', 'font-family': 'IM Fell English SC, Georgia, serif' }, ge); x.textContent = t.t; });
+    L.countries.forEach(function (t) { var x = el('text', { x: t.p[0], y: t.p[1], 'text-anchor': 'middle', 'font-size': t.es ? 26 : 17, 'font-weight': 700, fill: t.es ? C.red : '#6b5a3e', stroke: '#fbf5e4', 'stroke-width': 4, 'paint-order': 'stroke', 'font-family': '"Segoe UI", system-ui, sans-serif' }, ge); x.textContent = t.t; });
+    var b = E.spainBox;
+    el('rect', { x: b[0][0], y: b[0][1], width: b[1][0] - b[0][0], height: b[1][1] - b[0][1], fill: 'none', stroke: C.red, 'stroke-width': 2.5, 'stroke-dasharray': '9 6' }, ge);
+    var cap = el('text', { x: b[0][0] + 4, y: b[0][1] - 8, 'font-size': 15, 'font-style': 'italic', fill: C.red, 'font-family': 'IM Fell English, Georgia, serif' }, ge); cap.textContent = 'el mapa de España';
+    var cr = this.root.querySelector('.esp-credit'); if (cr && E.credit) cr.textContent += ' ' + E.credit;
+    this.ge = ge; this.euOn = false;
+  };
+  // zoom out (on = true): Europe grows from the Spain box to the full frame while it fades in; zoom in = the reverse
+  Map.prototype.europe = function (on, done, instant) {
+    var ge = this.ge; if (!ge) return;
+    this.closeVisit(true); this.svg.setAttribute('viewBox', '0 0 ' + G.w + ' ' + G.h);
+    var b = window.EUROPA_GEO.spainBox, s0 = G.w / (b[1][0] - b[0][0]), self = this;
+    function at(k) {   // k = 0: Spain box fills the frame, k = 1: all of Europe
+      var sc = s0 + (1 - s0) * k, tx = -b[0][0] * s0 * (1 - k), ty = -b[0][1] * s0 * (1 - k);
+      ge.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',' + ty.toFixed(1) + ') scale(' + sc.toFixed(4) + ')');
+      ge.style.opacity = Math.min(1, k * 3);
+    }
+    this.euOn = on; ge.style.display = '';
+    if (instant || reduce || window.ESP_TEST) { at(on ? 1 : 0); if (!on) ge.style.display = 'none'; if (done) done(); return; }
+    var t0 = null, ms = 1600;
+    function f(t) {
+      if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      at(on ? e : 1 - e);
+      if (k < 1) requestAnimationFrame(f); else { if (!on) ge.style.display = 'none'; if (done) done(); }
+    }
+    requestAnimationFrame(f);
   };
   Map.prototype.showTip = function (e, txt) {
     if (!this.tipsOn) return;
@@ -228,6 +268,7 @@
     var self = this, s = this.data.steps[i]; this.i = i; this.tipsOn = false;
     [].forEach.call(this.dots.children, function (dt, k) { dt.className = 'esp-dot' + (k < i ? ' done' : k === i ? ' now' : ''); });
     var P = this.panel;
+    if (this.euOn) this.europe(false, null, true);
     this.closeVisit(true);
     if (this.ta && this.taHome && this.ta.parentNode !== this.taHome) { this.taHome.appendChild(this.ta); this.ta.hidden = true; }
     P.innerHTML = '';
@@ -300,6 +341,26 @@
       };
       if (s.facts) h('div', 'esp-small', s.facts, body);
       var rp = h('div', null, null, body); rp.appendChild(this.say(s.clip)); rp.insertAdjacentHTML('beforeend', '<span class="esp-small">' + s.esLine + '</span>');
+    } else if (s.type === 'europe') {
+      this.relabelFound();
+      var zb = h('button', 'esp-btn primary', s.button || '&#127757; Zoom out to Europe', body); zb.type = 'button';
+      var seen = false;
+      zb.onclick = function () {
+        zb.disabled = true;
+        if (!self.euOn) self.europe(true, function () { seen = true; zb.disabled = false; zb.innerHTML = s.back || '&#128269; Back to the map of Spain'; if (s.look) { self.fb.className = 'esp-fb info'; self.fb.innerHTML = s.look; } });
+        else self.europe(false, function () { zb.disabled = false; zb.innerHTML = s.button || '&#127757; Zoom out to Europe'; });
+      };
+      if (s.options) {
+        var eo = h('div', 'esp-opts', null, body); eo.style.marginTop = '10px';
+        s.options.forEach(function (o) {
+          var b = h('button', 'esp-btn', o, eo); b.type = 'button';
+          b.onclick = function () {
+            if (!seen) { no('First press <b>Zoom out to Europe</b> and look where Spain is.'); return; }
+            if (o === s.answer) { if (es) es.innerHTML = s.es.replace('___', '<b style="color:#9b1b1b">' + o + '</b>'); ok(s.ok, s.clip); }
+            else no((s.why && s.why[o]) || 'Look at the map again.');
+          };
+        });
+      }
     } else if (s.type === 'write') {
       this.relabelFound();
       this.writeStep(s, body, ok, no);
