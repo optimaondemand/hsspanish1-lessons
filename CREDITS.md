@@ -83,3 +83,30 @@ Módulo 7 · Lesson 7.01 "Mi viaje" 3D trip (viaje3d.js), added 2026-12-01:
 - lib/gltf-loader.js: three.js r158 GLTFLoader and BufferGeometryUtils (MIT, https://github.com/mrdoob/three.js), converted to a plain script.
 - peru-ecuador-geo.js and img/m7/mapa-relieve.jpg: relief from Terrain Tiles (AWS Open Data; SRTM, GMTED, ETOPO1, public domain) (https://registry.opendata.aws/terrain-tiles/); coast, borders and rivers from Natural Earth 1:10m, public domain (https://www.naturalearthdata.com/). Built by fourday/siglo/mapa/peru_ecuador_build.py.
 - Hotel sign font: Great Vibes by TypeSETit, SIL Open Font License (loaded from Google Fonts).
+
+Mapa del mundo hispano (mapa-del-mundo-hispano.html), rebuilt 2026-12-02:
+- mapa-hispano/geo.js: Natural Earth 1:10m countries, public domain (https://www.naturalearthdata.com/). Built by fourday/siglo/mapa/hispano_build.py.
+- mapa-hispano/flags/*.png: national flags from Wikimedia Commons ("Flag of ....svg"), public domain.
+- audio/mapa/*.mp3: course voice (Microsoft Sabina, es-MX).
+- mapa-hispano/photos (cropped and resized), all from Wikimedia Commons:
+  - es.jpg: "Patio de los Arrayanes detail Alhambra Granada Spain.jpg", Jebulon, CC0 (https://commons.wikimedia.org/wiki/File:Patio_de_los_Arrayanes_detail_Alhambra_Granada_Spain.jpg)
+  - mx.jpg: "El Castillo Stitch 2008 Edit 2.jpg", Fcb981, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:El_Castillo_Stitch_2008_Edit_2.jpg)
+  - gt.jpg: "Tikal Temple II.jpg", Mike Vondran, CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Tikal_Temple_II.jpg)
+  - sv.jpg: "Cratère du Volcan de Santa Ana, Salvador.jpg", Emberlifi, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Crat%C3%A8re_du_Volcan_de_Santa_Ana,_Salvador.jpg)
+  - hn.jpg: "Copan Ruins - panoramio.jpg", ogwen, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:Copan_Ruins_-_panoramio.jpg)
+  - ni.jpg: "Concepción (volcano). Conceptcion. Ometepe Island, Nicaragua 02.jpg", Ridiculopathy, CC0 (https://commons.wikimedia.org/wiki/File:Concepci%C3%B3n_(volcano)._Conceptcion._Ometepe_Island,_Nicaragua_02.jpg)
+  - cr.jpg: "Arenal volcano (70785p) (cropped).jpg", Rhododendrites, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Arenal_volcano_(70785p)_(cropped).jpg)
+  - pa.jpg: "Panama Canal Miraflores Locks.jpg", User:Stan Shebs, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:Panama_Canal_Miraflores_Locks.jpg)
+  - cu.jpg: "National-Capitol-and-classic-cars-in-Havana-Cuba-225-031-061A.jpg", Fraganda, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:National-Capitol-and-classic-cars-in-Havana-Cuba-225-031-061A.jpg)
+  - do.jpg: "DOM Santo Domingo, Ciudad Colonial, Catedral Primada de América 0015.jpg", -wuppertaler, CC BY 4.0 (https://commons.wikimedia.org/wiki/File:DOM_Santo_Domingo,_Ciudad_Colonial,_Catedral_Primada_de_Am%C3%A9rica_0015.jpg)
+  - pr.jpg: "El Morro - Walls 1.jpg", P. Hughes, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:El_Morro_-_Walls_1.jpg)
+  - co.jpg: "Bartizan in Baluarte de Santiago, Cartagena 01.jpg", Bernard Gagnon, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Bartizan_in_Baluarte_de_Santiago,_Cartagena_01.jpg)
+  - ve.jpg: "Salto del Angel-Canaima-Venezuela18.JPG", Diego Delso, CC BY 3.0 (https://commons.wikimedia.org/wiki/File:Salto_del_Angel-Canaima-Venezuela18.JPG)
+  - ec.jpg: "Quito as from panecillo Basilica.jpg", Cayambe, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:Quito_as_from_panecillo_Basilica.jpg)
+  - pe.jpg: "Machu Picchu, Perú, 2015-07-30, DD 47.JPG", Diego Delso, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG)
+  - bo.jpg: "Piles of Salt Salar de Uyuni Bolivia Luca Galuzzi 2006 a.jpg", Luca Galuzzi (Lucag), edit by Trialsanderrors, CC BY-SA 2.5 (https://commons.wikimedia.org/wiki/File:Piles_of_Salt_Salar_de_Uyuni_Bolivia_Luca_Galuzzi_2006_a.jpg)
+  - cl.jpg: "A view towards Torres Del Paine.jpg", Winky from Oxford, UK, CC BY 2.0 (https://commons.wikimedia.org/wiki/File:A_view_towards_Torres_Del_Paine.jpg)
+  - ar.jpg: "Iguazu-Falls-January-2013.jpg", Acediscovery, CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Iguazu-Falls-January-2013.jpg)
+  - uy.jpg: "Colonia del Sacramento1 - Uruguay.jpg", Diego Delso, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:Colonia_del_Sacramento1_-_Uruguay.jpg)
+  - py.jpg: "Main nave of the new church at La Santísima Trinidad de Paraná, Paraguay.jpg", Josep M. Gracia, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Main_nave_of_the_new_church_at_La_Sant%C3%ADsima_Trinidad_de_Paran%C3%A1,_Paraguay.jpg)
+  - gq.jpg: "Malabo (16513094965).jpg", Ben Sutherland from Crystal Palace, London, UK, CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Malabo_(16513094965).jpg)
