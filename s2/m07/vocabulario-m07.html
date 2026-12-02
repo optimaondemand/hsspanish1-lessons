@@ -60,103 +60,218 @@
     .sol { color:#C79A1E; font-style:normal; }
     .tablewrap { overflow-x:auto; }
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ---- Siglo de Oro skin ---- */
+  :root { --ink:#2a1f16; --red:#8e1b2c; --red-dk:#6f1422; --gold:#b8892e; --gold-lt:#e9d39a; --blue:#1d4e8f; --wood:#3a2414;
+          --lime:#f7f1e3; --paper:#efe6d2; --rule:#ddcba4; --muted:#5f554a; --green:#2f6b4f; }
+  body { background: var(--paper) url(../../img/siglo/paper.jpg) repeat; }
+  .canvas-frame { background: #fffdf7; box-shadow: 0 6px 28px rgba(60,40,10,.18); }
+  .sg-fell, .sg-h3, .sg-title, .sg-tlabel, .v-es, .assess-title { font-family: 'IM Fell English', Garamond, Georgia, serif; }
+  /* ceiling + tiles */
+  .sg-ceiling { height: 40px; background: var(--wood) url(../../img/siglo/artesonado.svg) repeat-x; background-size: 67px 40px; }
+  .sg-tiles { height: 30px; background: #f4ecd8 url(../../img/siglo/azulejo.svg) repeat-x; background-size: 30px 30px; border-top: 3px solid var(--blue); border-bottom: 3px solid var(--blue); }
+  /* hero */
+  .sg-hero { position: relative; }
+  .sg-band { height: 340px; background: url(img/m7-hero.jpg) center 50% / cover; position: relative; }
+  .sg-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,15,8,.55) 0%, rgba(25,15,8,0) 40%, rgba(255,253,247,0) 70%, #fffdf7 100%); }
+  .sg-pend { position: absolute; top: -2px; z-index: 1; display: flex; gap: 8px; } .sg-pend img { width: 150px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .sg-pend.l { left: 22px; } .sg-pend.r { right: 22px; }
+  .sg-brand { position: absolute; z-index: 1; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; letter-spacing: .04em; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .sg-brand img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 3px; box-sizing: border-box; }
+  .sg-brand b { font-weight: 600; display: block; } .sg-brand small { display: block; font-size: 11.5px; letter-spacing: .06em; opacity: .92; }
+  .sg-titlecard { position: relative; z-index: 2; max-width: 700px; margin: -130px auto 0; padding: 7px; border-radius: 360px 360px 4px 4px / 150px 150px 4px 4px;
+      background: linear-gradient(135deg,#f3dc93 0%,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4 100%); box-shadow: 0 10px 26px rgba(40,20,5,.3); }
+  .sg-titlein { background: var(--lime) url(../../img/siglo/paper.jpg) repeat; border-radius: 354px 354px 2px 2px / 144px 144px 2px 2px; padding: 42px 30px 16px; text-align: center; }
+  .sg-kick { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-where { display: inline-block; margin: 8px 0 0; padding: 3px 14px; border: 1px solid var(--rule); border-radius: 999px; background: #fffdf7; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
+  .sg-title { font-family: 'IM Fell English SC', Garamond, Georgia, serif; font-size: 46px; line-height: 1.08; color: var(--red); margin: 8px 0 2px; font-weight: 400; }
+  .sg-title .sol { color: var(--gold); } .sg-title .dg { font-family: 'IM Fell English', Georgia, serif; }
+  .sg-sub { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 19px; color: var(--muted); }
+  .sg-flourish { display: block; margin: 10px auto 2px; width: 340px; max-width: 80%; height: auto; }
+  .sg-caption { text-align: center; font-size: 13px; color: var(--muted); padding: 10px 16px 0; font-style: italic; }
+  .sg-info { display: flex; flex-wrap: wrap; margin: 14px 34px 0; background: var(--lime); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--blue); border-radius: 4px; }
+  .sg-info > div { flex: 1 1 150px; padding: 10px 16px; border-right: 1px solid var(--rule); }
+  .sg-info > div:last-child { border-right: 0; }
+  .sg-il { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 3px; }
+  .sg-iv { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .sg-is { display: block; font-family: 'IM Fell English', Garamond, Georgia, serif; font-style: italic; font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) { .sg-info { margin: 12px 12px 0; } }
+  /* cards */
+  .sg-card { position: relative; background: #fffdf7; border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: 4px; padding: 22px 26px; margin: 0 0 36px; box-shadow: 0 1px 4px rgba(60,40,10,.07); }
+  .sg-card + .sg-card::before { content: ''; position: absolute; top: -32px; left: 50%; width: 22px; height: 26px; transform: translateX(-50%); background: url(../../img/siglo/campana.svg) center / contain no-repeat; }
+  .sg-kicker { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; font-weight: 700; }
+  .sg-part { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-num { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IM Fell English SC', Georgia, serif;
+      font-size: 21px; letter-spacing: 0; color: var(--red); background: radial-gradient(circle, #fffdf7 58%, transparent 60%), linear-gradient(135deg,#f3dc93,#c99a38 40%,#8a6119 60%,#f6e3a4); }
+  .sg-h3 { font-size: 29px !important; font-weight: 400; color: var(--ink) !important; margin: 4px 0 10px !important; line-height: 1.15; }
+  .pill-time { background: transparent; color: var(--red); border: 1px solid var(--red); letter-spacing: .05em; font-weight: 600; }
+  .vocab-item { background: var(--lime); border-color: var(--rule); border-left: 4px solid var(--blue); }
+  .v-es { color: var(--ink); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 23px; font-weight: 700; line-height: 1.25; min-width: 200px; } .v-en { color: #1a2340; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.35; }
+  .v-pic { flex: 0 0 auto; width: 240px; height: 180px; object-fit: cover; border-radius: 2px; border: 3px solid #c7922c; outline: 1px solid #e9d39a; outline-offset: -5px; background: #3b2a1a; box-shadow: 0 2px 6px rgba(0,0,0,.25); } .vocab-item:has(.v-pic) { gap: 16px; padding: 12px 16px; } @media (max-width: 640px) { .vocab-item:has(.v-pic) { flex-wrap: wrap; } .vocab-item .v-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
+  .say { background: var(--blue); border-radius: 50%; min-width: 40px; width: 40px; height: 40px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold-lt); }
+  .say:hover { background: #163d70; } .say.playing { background: var(--gold); }
+  .reveal-btn, .rep-btn, .rep-check, .go-btn { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; padding: 9px 20px !important; color: #fff !important; }
+  .reveal-btn:hover, .rep-btn:hover, .rep-check:hover { background: var(--red-dk) !important; }
+  .optima-widget { background: #fffdf7; border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 4px; }
+  .widget-kicker { color: var(--blue); letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; }
+  .widget-question { color: var(--ink); }
+  .widget-options button { border-color: var(--rule); border-radius: 999px; color: var(--ink); }
+  .widget-options button:hover { background: var(--lime); border-color: var(--gold); }
+  .widget-options button.correct, .widget-options button.correct:hover { background: #2A9D5C; color: #fff; border-color: #2A9D5C; }
+  .widget-options button.incorrect, .widget-options button.incorrect:hover { background: #C0392B; color: #fff; border-color: #C0392B; }
+  .widget-options button.selected:hover { background: var(--ink); color: #fff; }
+  .widget-options button.selected { background: var(--ink); border-color: var(--ink); }
+  .widget-feedback, .rep-fb { border-left-color: var(--gold); background: var(--lime); }
+  .widget-reset { border-color: var(--red); color: var(--red); border-radius: 999px; } .widget-reset:hover { background: #fbf3f2; }
+  .widget-feedback.fb-ok > strong:first-child { color: #1e8a3c; font-weight: 800; font-size: 16px; }
+  .widget-feedback.fb-ok > strong:first-child::before { content: "\2713 "; }
+  .rep-input { border-color: var(--rule); border-bottom: 2px solid var(--gold); border-radius: 4px; font-family: 'IM Fell English', Georgia, serif; font-size: 18px; color: var(--ink); }
+  .gtable th, .conj-table th { background: var(--red); color: #fff; font-family: 'IM Fell English SC', Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: .03em; }
+  .gtable td, .conj-table td { border-color: var(--rule); }
+  .gtable tr:nth-child(even) td { background: #fbf6ea; } .conj-table td.subj { background: var(--lime); }
+  .gtable.big th { font-size: 22px; letter-spacing: .02em; padding-top: 11px; padding-bottom: 11px; } .gtable.big td { font-size: 18px; padding-top: 12px; padding-bottom: 12px; } .gtable.big .pron { font-size: 19px; }
+  .pron { color: var(--red); }
+  .opt-strip { background: var(--lime); border: 1px dashed var(--gold); }
+  .culture-box { background: #fbf5e8; border-color: var(--rule); border-left: 5px solid var(--blue); }
+  .virtue-box { background: #fbf3f2; border-color: #e5c9c9; border-left: 5px solid var(--red); }
+  .markdone { background: #f1f7f3; border-color: var(--green); border-radius: 4px; }
+  .acc-bank { border-color: var(--gold); background: var(--lime); }
+  .flip-front { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 6px; }
+  .flip-back { background: var(--red) !important; border: 1px solid var(--red-dk) !important; border-radius: 6px; }
+  .flip-es { font-family: 'IM Fell English', Georgia, serif; font-weight: 400 !important; font-size: 25px !important; color: var(--ink) !important; }
+  .flip-en { font-family: 'Segoe UI', system-ui, sans-serif; font-style: normal; font-weight: 700 !important; font-size: 22px !important; line-height: 1.25; color: #fff !important; }
+  .flip-back .flip-hint { color: #f3dfd9 !important; }
+  /* flashcards with a painting on the back (Vocabulario) */
+  .flip-grid.has-art { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .flip-grid.has-art .flip-inner { min-height: 300px; }
+  .flip-grid.has-art .flip-back { justify-content: flex-start; gap: 6px; padding: 10px 10px 8px; }
+  .flip-grid.has-art .flip-back:not(:has(.flip-pic)) { justify-content: center; }
+  .flip-pic { position: relative; display: block; width: 100%; }
+  .flip-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 3px solid #d7ad4c; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .flip-arrow { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 26px; font-weight: 700;
+      line-height: 38px; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.4); }
+  .flip-credit { font-size: 11.5px; line-height: 1.3; color: #f3dfd9; font-style: italic; }
+  .flip-credit em { font-style: normal; }
+  .sg-credits { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--ink); } .flip-card:focus-visible .flip-front { box-shadow: 0 0 0 3px var(--gold) !important; }
+  .rep-block { background: var(--lime) !important; border-color: var(--rule) !important; border-left: 4px solid var(--blue) !important; border-radius: 4px !important; }
+  .mw-acc { background: var(--lime) !important; border: 1px dashed var(--gold) !important; }
+  .mw-acc button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; background: #fffdf7 !important; border-radius: 6px !important; }
+  .mw-acc button:hover { background: #fff !important; border-color: var(--gold) !important; }
+  .assess-card { background: #fffdf7; border: 1px solid var(--rule); border-top: 4px solid var(--red); border-radius: 4px; }
+  .assess-title { font-size: 27px !important; color: var(--ink); }
+  .mw-check { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* "All Your Work" card: same function, Siglo de Oro look (my-work.js sets inline styles, hence !important) */
+  .mw-save { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 4px !important;
+      outline: 1px solid var(--gold-lt); outline-offset: -7px; padding: 26px 30px 22px !important; box-shadow: 0 4px 16px rgba(60,40,10,.10) !important; }
+  .mw-save > div[style*="font-size:22px"] { font-family: 'IM Fell English SC', Georgia, serif; font-size: 30px !important; font-weight: 400 !important; color: var(--red) !important; }
+  .mw-save p { color: var(--muted) !important; }
+  .mw-save .mw-name { border: 1.5px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; border-radius: 4px !important; background: #fffdf7 !important; font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink); }
+  .mw-save .mw-copy { background: #fff !important; color: var(--red) !important; border: 1.5px solid var(--red) !important; border-radius: 999px !important; }
+  .mw-save .mw-pdf { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* En el cuadro */
+  .sg-cuadro { margin: 4px 0 6px; padding: 18px 20px 14px; background: linear-gradient(180deg, var(--lime), #fffdf7); border: 1px solid var(--rule); border-radius: 4px; text-align: center; }
+  .sg-tlabel { font-size: 27px; font-style: italic; color: var(--ink); }
+  .sg-cuadro p { font-size: 17px; color: var(--ink); line-height: 1.6; margin: 8px auto 12px; max-width: 640px; }
+  .sg-arch.wide, .sg-arch.wide > div, .sg-arch.wide img { border-radius: 50% 50% 0 0 / 18% 18% 0 0; } .sg-arch.wide { max-width: 560px; } .sg-arch.wide + .sg-tiles { max-width: 578px; }
+  .sg-arch { max-width: 340px; margin: 0 auto; padding: 8px 8px 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg,#e3d6b9,#cbb991); border: 1px solid #b9a67c; border-bottom: 0; }
+  .sg-arch > div { padding: 5px; border-radius: 999px 999px 0 0; background: linear-gradient(135deg,#f3dc93,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4); }
+  .sg-arch img { display: block; width: 100%; border-radius: 999px 999px 0 0; }
+  .sg-arch + .sg-tiles { max-width: 358px; margin: 0 auto 10px; height: 22px; background-size: 22px 22px; }
+  .sg-phrase { font-family: 'IM Fell English', Georgia, serif; font-size: 26px; color: var(--ink); margin-top: 6px; }
+  .sg-blank { display: inline-block; min-width: 120px; border-bottom: 2px dashed var(--gold); color: var(--muted); }
+  .sg-blank.filled { border-bottom-color: transparent; color: var(--red); }
+  .sg-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+  .sg-opts button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px; color: var(--ink); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 16px; cursor: pointer; }
+  .sg-opts button:hover { border-color: var(--gold); background: var(--lime); }
+  .sg-opts button.right { background: var(--green); color: #fff; border-color: var(--green); }
+  .sg-opts button.wrong { border-color: var(--red); color: var(--red); text-decoration: line-through; }
+  .sg-fb { min-height: 22px; font-size: 15px; line-height: 1.45; margin-top: 8px; }
+  .sg-fb.ok { color: #1e8a3c; font-weight: 700; } .sg-fb.no { color: var(--red); }
+  .sg-look { margin: 14px auto 2px; max-width: 620px; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 16px; font-size: 16px; color: var(--ink); text-align: left; }
+  .sg-look summary { cursor: pointer; color: var(--blue); font-weight: 600; } .sg-look summary::marker { color: var(--gold); }
+  .sg-foot { background: var(--wood) !important; border-top: 3px solid var(--gold) !important; }
+  .sg-plaza { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); }
+  @media (max-width: 640px) { .sg-pend { display: none; } .sg-brand { left: 22px; } }
+  @media (max-width: 640px) {
+    .sg-band { height: 200px; } .sg-titlecard { margin: -70px 12px 0; } .sg-titlein { padding: 30px 14px 12px; } .sg-title { font-size: 34px; }
+    .sg-card { padding: 18px 16px; } .sg-h3 { font-size: 24px !important; }
+  }
+</style>
 </head>
 <body>
 <div class="canvas-frame">
 
-<div data-ra-skip style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SPANISH 1 <span style="font-size:22px;">&#127758;</span></div>
+<div class="sg-hero" data-ra-skip>
+  <div class="sg-ceiling"></div>
+  <div class="sg-band"><div class="sg-brand"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt=""><span><b>Optima Academy Online</b><small>An Education Experience Company</small></span></div></div>
+  <div class="sg-titlecard"><div class="sg-titlein">
+    <div class="sg-kick">Spanish 1 &nbsp;&#10070;&nbsp; M&oacute;dulo 7 &middot; De viaje</div>
+    <div class="sg-where">Vocabulario &middot; M&oacute;dulo 7</div>
+    <h1 class="sg-title">Vocabulario &middot; M&oacute;dulo <span class="dg">7</span> <em>De viaje</em></h1>
+    <div class="sg-sub">Glossary &middot; tap &#128266; to hear each word, then say it back out loud</div>
+    <svg class="sg-flourish" viewBox="0 0 340 30" fill="none" stroke="#b8892e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M150 15 C 120 15, 92 5, 66 12 C 50 17, 44 25, 34 23 C 25 21, 29 11, 38 13 C 45 15, 42 22, 35 21"/><path d="M190 15 C 220 15, 248 5, 274 12 C 290 17, 296 25, 306 23 C 315 21, 311 11, 302 13 C 295 15, 298 22, 305 21"/><path d="M170 6 L178 15 L170 24 L162 15 Z" fill="#b8892e" stroke="none"/><circle cx="154" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/><circle cx="186" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/></svg>
+  </div></div>
+  <div class="sg-caption">El cuadro del m&oacute;dulo: Escuela cuzque&ntilde;a, <em>Procesi&oacute;n del Corpus Christi en el Cuzco</em> (<em>Corpus Christi Procession in Cusco</em>), between 1750 and 1770</div>
+  <div class="sg-info"><div><span class="sg-il">Quarter / Module</span><span class="sg-iv">Q4 &middot; M&oacute;dulo 7</span><span class="sg-is">De viaje</span></div><div><span class="sg-il">Study companion</span><span class="sg-iv">Vocabulario &middot; Glosario</span></div><div><span class="sg-il">Topic</span><span class="sg-iv">18 palabras &middot; por el o&iacute;do</span></div><div><span class="sg-il">Module Theme</span><span class="sg-iv">Travel &amp; Past Experiences</span></div></div>
 </div>
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-
-<div data-ra-skip style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q4 &middot; M&oacute;dulo 7</div>
-        <div style="font-size: 12px; color: #666;">De viaje</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Study companion</div>
-        <div style="font-size: 17px; color: #0e1c42;">Vocabulario &middot; Glosario</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">18 palabras &middot; por el o&iacute;do</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Travel &amp; Past Experiences</div>
-    </div>
-</div>
-
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">M&oacute;dulo 7 &middot; Vocabulario</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;"><span class="sol">&#9733;</span> Vocabulario &middot; M&oacute;dulo 7 <em>De viaje</em></div>
-        <div style="font-size: 16px; color: #666;">Glossary &middot; tap &#128266; to hear each word, then say it back out loud</div>
-    </div>
-
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; HOW TO USE THIS PAGE</div>
+    <div class="sg-card">
+        <div class="sg-kicker">HOW TO USE THIS PAGE</div>
         <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">These are the <strong>18 travel words</strong> of M&oacute;dulo 7 &mdash; the same words you'll meet on the listening-based <em>Vocabulary Check</em> (Day 6). <strong>Set A</strong> (the places and things of a trip) came on Day 1; <strong>Set B</strong> (experience words) came on Day 2. Tap the <strong>&#128266;</strong> button, listen, and say each word back out loud <em>before</em> you check the English &mdash; your real goal is to know these <em>by ear</em>. Learn each noun glued to its article (<em>el, la</em>): that's the gender you've tracked since M&oacute;dulo 0.</div>
         <p style="font-size: 14px; color: #6b7a99; margin: 12px 0 0;">Two friendly surprises: <em>el mapa</em> ends in <em>-a</em> but is masculine (a Greek-root word), and <em>el/la turista</em> and <em>el/la gu&iacute;a</em> keep the same form for a man or a woman &mdash; only the article changes.</p>
     </div>
 
     <!-- SET A -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 6px;">&#9992;&#65039; SET A &middot; PALABRAS DE VIAJE <span class="pill-time">places &amp; things &middot; Day 1</span></div>
+    <div class="sg-card">
+        <div class="sg-kicker">SET A &middot; PALABRAS DE VIAJE <span class="pill-time">places &amp; things &middot; Day 1</span></div>
         <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 4px 0;">Set A &mdash; the places and things of a trip</h3>
         <p style="font-size: 15px; color: #6b7a99; margin: 0 0 6px;">The nouns you pack, pass through, and travel toward. Learn each one with its article.</p>
         <div class="tablewrap">
         <table class="gtable">
-            <thead><tr><th style="width:52px;">&#128266;</th><th>Espa&ntilde;ol</th><th>English</th><th>Example / note</th></tr></thead>
+            <thead><tr><th style="width:52px;">&#128266;</th><th>Picture</th><th>Espa&ntilde;ol</th><th>English</th><th>Example / note</th></tr></thead>
             <tbody>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-avion.mp3" aria-label="Escuchar el avi&oacute;n">&#128266;</button></td><td class="es">el avi&oacute;n</td><td class="en">the plane / airplane</td><td class="note">Volamos en <em>avi&oacute;n</em> a Lima. Plural <em>los aviones</em> drops the accent.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-aeropuerto.mp3" aria-label="Escuchar el aeropuerto">&#128266;</button></td><td class="es">el aeropuerto</td><td class="en">the airport</td><td class="note">Llegamos al <em>aeropuerto</em> temprano.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-hotel.mp3" aria-label="Escuchar el hotel">&#128266;</button></td><td class="es">el hotel</td><td class="en">the hotel</td><td class="note">Nuestro <em>hotel</em> estaba en el centro de Cusco.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-pasaporte.mp3" aria-label="Escuchar el pasaporte">&#128266;</button></td><td class="es">el pasaporte</td><td class="en">the passport</td><td class="note">Necesitas el <em>pasaporte</em> para cruzar la frontera.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-montana.mp3" aria-label="Escuchar la monta&ntilde;a">&#128266;</button></td><td class="es">la monta&ntilde;a</td><td class="en">the mountain</td><td class="note">Los Andes son <em>monta&ntilde;as</em> muy altas.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-mar.mp3" aria-label="Escuchar el mar">&#128266;</button></td><td class="es">el mar</td><td class="en">the sea</td><td class="note">Per&uacute; tiene costa junto al <em>mar</em>.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-turista.mp3" aria-label="Escuchar el turista">&#128266;</button></td><td class="es">el/la turista</td><td class="en">the tourist</td><td class="note">Same form for a man or a woman &mdash; only the article changes.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-mapa.mp3" aria-label="Escuchar el mapa">&#128266;</button></td><td class="es">el mapa</td><td class="en">the map</td><td class="note">Ends in <em>-a</em> but is masculine (a Greek-root word): <em>el mapa</em>.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-frontera.mp3" aria-label="Escuchar la frontera">&#128266;</button></td><td class="es">la frontera</td><td class="en">the border</td><td class="note">Cruzamos la <em>frontera</em> entre Per&uacute; y Bolivia.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-pueblo.mp3" aria-label="Escuchar el pueblo">&#128266;</button></td><td class="es">el pueblo</td><td class="en">the town / village</td><td class="note">Visitamos un <em>pueblo</em> peque&ntilde;o en los Andes.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-ruina.mp3" aria-label="Escuchar la ruina">&#128266;</button></td><td class="es">la ruina</td><td class="en">the ruin (often <em>las ruinas</em>)</td><td class="note">Machu Picchu es una <em>ruina</em> inca famosa.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-guia.mp3" aria-label="Escuchar el gu&iacute;a">&#128266;</button></td><td class="es">el/la gu&iacute;a</td><td class="en">the (tour) guide</td><td class="note">El <em>gu&iacute;a</em> nos mostr&oacute; las ruinas. Same form m/f; only the article changes.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-avion.mp3" aria-label="Escuchar el avi&oacute;n">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-avion.jpg" alt="An early airplane lifting off the sand while a man runs beside it" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">John T. Daniels, <em>First flight of the Wright Flyer</em>, photograph, 1903</div></td><td class="es">el avi&oacute;n</td><td class="en">the plane / airplane</td><td class="note">Volamos en <em>avi&oacute;n</em> a Lima. Plural <em>los aviones</em> drops the accent.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-aeropuerto.mp3" aria-label="Escuchar el aeropuerto">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-aeropuerto.jpg" alt="The airport building and control tower in Lima" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">TomasVial, <em>Aeropuerto Internacional Jorge Ch&aacute;vez</em>, Lima, photograph, 2024 (CC0)</div></td><td class="es">el aeropuerto</td><td class="en">the airport</td><td class="note">Llegamos al <em>aeropuerto</em> temprano.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-hotel.mp3" aria-label="Escuchar el hotel">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-hotel.jpg" alt="A white hotel with arches on the ground floor, on a street in Cusco" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Rudyard Tarco Palomino, <em>Antiguo Hotel Cusco</em>, photograph, 2023 (CC BY-SA 4.0)</div></td><td class="es">el hotel</td><td class="en">the hotel</td><td class="note">Nuestro <em>hotel</em> estaba en el centro de Cusco. <span class="gloss" style="font-style:italic;color:#5f554a">(estaba = was; a past form you will learn later)</span></td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-pasaporte.mp3" aria-label="Escuchar el pasaporte">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-pasaporte.jpg" alt="The dark blue cover of a Mexican passport with a gold eagle and the word PASAPORTE" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Diegoromch, <em>Portada del pasaporte mexicano</em>, photograph, 2025 (CC0)</div></td><td class="es">el pasaporte</td><td class="en">the passport</td><td class="note">Necesitas el <em>pasaporte</em> para cruzar la frontera.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-montana.mp3" aria-label="Escuchar la monta&ntilde;a">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/la-montana.jpg" alt="Green valleys and a snowy mountain peak in the Andes" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Frederic Edwin Church, <em>The Heart of the Andes</em>, 1859</div></td><td class="es">la monta&ntilde;a</td><td class="en">the mountain</td><td class="note">Los Andes son <em>monta&ntilde;as</em> muy altas.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-mar.mp3" aria-label="Escuchar el mar">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-mar.jpg" alt="Two women in long white dresses walk by the sea in the wind" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Joaqu&iacute;n Sorolla, <em>Paseo a orillas del mar</em> (<em>Strolling along the Seashore</em>), 1909</div></td><td class="es">el mar</td><td class="en">the sea</td><td class="note">Per&uacute; tiene costa junto al <em>mar</em>.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-turista.mp3" aria-label="Escuchar el turista">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-turista.jpg" alt="Tourists climbing stone steps among the ruins of Machu Picchu" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Brian Jeffery Beggerly, <em>Tourists at Machu Picchu</em>, photograph, 2019 (CC BY 2.0)</div></td><td class="es">el/la turista</td><td class="en">the tourist</td><td class="note">Same form for a man or a woman &mdash; only the article changes.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-mapa.mp3" aria-label="Escuchar el mapa">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-mapa.jpg" alt="An old colored map of Peru" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">John Pinkerton, <em>Map of Peru</em>, 1818</div></td><td class="es">el mapa</td><td class="en">the map</td><td class="note">Ends in <em>-a</em> but is masculine (a Greek-root word): <em>el mapa</em>.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-frontera.mp3" aria-label="Escuchar la frontera">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/la-frontera.jpg" alt="The border crossing between Peru and Bolivia at Desaguadero, with people and buildings" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Pitxiquin, <em>Frontera peruana en Desaguadero</em>, photograph, 2017 (CC BY-SA 4.0)</div></td><td class="es">la frontera</td><td class="en">the border</td><td class="note">Cruzamos la <em>frontera</em> entre Per&uacute; y Bolivia.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-pueblo.mp3" aria-label="Escuchar el pueblo">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-pueblo.jpg" alt="A small town in a green valley between high mountains" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Tetraigofotos, <em>Pueblo de Ollantaytambo</em>, photograph, 2013 (CC BY-SA 2.0)</div></td><td class="es">el pueblo</td><td class="en">the town / village</td><td class="note">Visitamos un <em>pueblo</em> peque&ntilde;o en los Andes.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-ruina.mp3" aria-label="Escuchar la ruina">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/la-ruina.jpg" alt="The stone ruins of Machu Picchu below a tall green peak" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Martin St-Amant, <em>Machu Picchu</em>, photograph, 2009 (CC BY-SA 3.0)</div></td><td class="es">la ruina</td><td class="en">the ruin (often <em>las ruinas</em>)</td><td class="note">Machu Picchu es una <em>ruina</em> inca famosa.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-guia.mp3" aria-label="Escuchar el gu&iacute;a">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-guia.jpg" alt="A road sign: a guide points toward a pyramid" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Mexican tourist road sign <em>Gu&iacute;a de turistas</em> (public domain)</div></td><td class="es">el/la gu&iacute;a</td><td class="en">the (tour) guide</td><td class="note">El <em>gu&iacute;a</em> nos mostr&oacute; las ruinas. <span class="gloss" style="font-style:italic;color:#5f554a">(nos mostr&oacute; = showed us)</span> Same form m/f; only the article changes.</td></tr>
             </tbody>
         </table>
         </div>
     </div>
 
     <!-- SET B -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 6px;">&#128248; SET B &middot; LA EXPERIENCIA <span class="pill-time">experience words &middot; Day 2</span></div>
+    <div class="sg-card">
+        <div class="sg-kicker">SET B &middot; LA EXPERIENCIA <span class="pill-time">experience words &middot; Day 2</span></div>
         <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 4px 0;">Set B &mdash; what you do and bring back</h3>
         <p style="font-size: 15px; color: #6b7a99; margin: 0 0 6px;">The experience of the trip &mdash; two verbs (<em>explorar, quedarse</em>) and four nouns.</p>
         <div class="tablewrap">
         <table class="gtable">
-            <thead><tr><th style="width:52px;">&#128266;</th><th>Espa&ntilde;ol</th><th>English</th><th>Example / note</th></tr></thead>
+            <thead><tr><th style="width:52px;">&#128266;</th><th>Picture</th><th>Espa&ntilde;ol</th><th>English</th><th>Example / note</th></tr></thead>
             <tbody>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-foto.mp3" aria-label="Escuchar la foto">&#128266;</button></td><td class="es">la foto</td><td class="en">the photo</td><td class="note">Short for <em>la fotograf&iacute;a</em> &mdash; feminine even though it ends in <em>-o</em>. Saqu&eacute; muchas <em>fotos</em>.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-recuerdo.mp3" aria-label="Escuchar el recuerdo">&#128266;</button></td><td class="es">el recuerdo</td><td class="en">the souvenir / memory</td><td class="note">Compr&eacute; un <em>recuerdo</em> en el mercado. Also means a <em>memory</em>.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-excursion.mp3" aria-label="Escuchar la excursi&oacute;n">&#128266;</button></td><td class="es">la excursi&oacute;n</td><td class="en">the excursion / day trip</td><td class="note">Hicimos una <em>excursi&oacute;n</em> a Machu Picchu.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-explorar.mp3" aria-label="Escuchar explorar">&#128266;</button></td><td class="es">explorar</td><td class="en">to explore</td><td class="note">Verb (<em>-ar</em>). <em>Exploramos</em> las ruinas todo el d&iacute;a.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-quedarse.mp3" aria-label="Escuchar quedarse">&#128266;</button></td><td class="es">quedarse</td><td class="en">to stay</td><td class="note">Reflexive verb. Nos <em>quedamos</em> tres noches en Cusco.</td></tr>
-                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-aventura.mp3" aria-label="Escuchar la aventura">&#128266;</button></td><td class="es">la aventura</td><td class="en">the adventure</td><td class="note">El viaje fue una gran <em>aventura</em>.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-foto.mp3" aria-label="Escuchar la foto">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/la-foto.jpg" alt="A very old photograph in a gilt frame showing a domed building" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">John Plumbe Jr., <em>The United States Capitol</em>, daguerreotype, 1846 (J. Paul Getty Museum, CC BY 4.0)</div></td><td class="es">la foto</td><td class="en">the photo</td><td class="note">Short for <em>la fotograf&iacute;a</em> &mdash; feminine even though it ends in <em>-o</em>. Saqu&eacute; muchas <em>fotos</em>. <span class="gloss" style="font-style:italic;color:#5f554a">(saqu&eacute; = I took; you can also say <em>hice muchas fotos</em>)</span></td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-el-recuerdo.mp3" aria-label="Escuchar el recuerdo">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/el-recuerdo.jpg" alt="Market stalls full of woven bags, hats and other souvenirs" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">H.dav.are, <em>Souvenirs at the Mercado Artesanal de Pisac</em>, photograph (CC BY-SA 4.0)</div></td><td class="es">el recuerdo</td><td class="en">the souvenir / memory</td><td class="note">Compr&eacute; un <em>recuerdo</em> en el mercado. Also means a <em>memory</em>.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-excursion.mp3" aria-label="Escuchar la excursi&oacute;n">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/la-excursion.jpg" alt="A stone path through the mountains on the Inca Trail" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Aurimaz, <em>Inca Trail</em>, photograph, 2018 (CC BY-SA 4.0)</div></td><td class="es">la excursi&oacute;n</td><td class="en">the excursion / day trip</td><td class="note">Hicimos una <em>excursi&oacute;n</em> a Machu Picchu.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-explorar.mp3" aria-label="Escuchar explorar">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/explorar.jpg" alt="A man in a hat stands beside stone ruins half hidden by the jungle, during an expedition in Peru" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Harry Ward Foote, <em>At the ruins of Espiritu Pampa</em>, Hiram Bingham&rsquo;s expedition, photograph, 1911</div></td><td class="es">explorar</td><td class="en">to explore</td><td class="note">Verb (<em>-ar</em>). <em>Exploramos</em> las ruinas todo el d&iacute;a.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-quedarse.mp3" aria-label="Escuchar quedarse">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/quedarse.jpg" alt="A hotel room with a big bed and two lamps" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">Kurt Kaiser, <em>Bed in hotel room</em>, photograph, 2017 (CC0)</div></td><td class="es">quedarse</td><td class="en">to stay</td><td class="note">Reflexive verb. Nos <em>quedamos</em> tres noches en Cusco.</td></tr>
+                <tr><td class="playcell"><button class="say" data-audio="vocab/s2-la-aventura.mp3" aria-label="Escuchar la aventura">&#128266;</button></td><td class="vt-pic" style="width:252px;padding:8px"><img src="img/vocab/la-aventura.jpg" alt="A rope bridge hanging across a deep mountain gorge" loading="lazy" style="display:block;width:240px;height:180px;object-fit:cover;border:3px solid #c7922c;border-radius:2px"><div style="font-size:11.5px;line-height:1.3;color:#5f554a;font-style:italic;margin-top:4px">E. George Squier, <em>Bridge over the Apur&iacute;mac</em>, engraving, 1877</div></td><td class="es">la aventura</td><td class="en">the adventure</td><td class="note">El viaje fue una gran <em>aventura</em>.</td></tr>
             </tbody>
         </table>
         </div>
         <div class="opt-strip">
             <div class="lbl">&#11088; PARA IR M&Aacute;S LEJOS &middot; optional</div>
-            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;">Cover the English column. Play ten <strong>&#128266;</strong> buttons in random order and say each meaning out loud <em>before</em> you look &mdash; that's exactly what the listening Vocabulary Check asks. Then build one short sentence per word about a trip to Per&uacute;: <em>Saqu&eacute; una foto en las ruinas. Nos quedamos en un hotel en Cusco. El gu&iacute;a nos mostr&oacute; la monta&ntilde;a.</em></div>
+            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;">Cover the English column. Play ten <strong>&#128266;</strong> buttons in random order and say each meaning out loud <em>before</em> you look &mdash; that's exactly what the listening Vocabulary Check asks. Then build one short sentence per word about a trip to Per&uacute;: <em>Saqu&eacute; una foto en las ruinas.</em> <span class="gloss" style="font-style:italic;color:#5f554a">(saqu&eacute; = I took)</span><em> Nos quedamos en un hotel en Cusco. El gu&iacute;a nos mostr&oacute; la monta&ntilde;a.</em> <span class="gloss" style="font-style:italic;color:#5f554a">(nos mostr&oacute; = showed us)</span></div>
         </div>
     </div>
 
@@ -167,11 +282,12 @@
 
 </div>
 
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Study Page</div>
+<img class="sg-plaza" src="../../img/siglo/plaza-sevilla.jpg" alt="The Plaza de San Francisco in Seville around 1850">
+<div class="sg-tiles"></div>
+<div class="sg-foot" style="padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #e9d39a;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Study Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Vocabulario &middot; M&oacute;dulo 7 &middot; De viaje</div>
-    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company &middot; Plaza de San Francisco, Sevilla, c. 1850 (all public domain)</div>
 </div>
 
 </div>

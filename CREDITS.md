@@ -77,3 +77,9 @@ Módulo 5 · word pictures replaced 2026-12-01 (credits also on each card back):
 - s2/m05/img/vocab/pagar.jpg: epSos.de, "Exchange Money Conversion to Foreign Currency.jpg", CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Exchange_Money_Conversion_to_Foreign_Currency.jpg), cropped.
 - s2/m06/img/vocab/terminar.jpg: Governor's Press Office (Massachusetts), "Hellen Obiri 2024 Boston Marathon 53686492587 o (2).jpg", public domain (https://commons.wikimedia.org/wiki/File:Hellen_Obiri_2024_Boston_Marathon_53686492587_o_(2).jpg), cropped, 2026-12-01.
 - s2/m06/img/vocab/ganar.jpg: Carlinmack, "2012 Olympic Gold Medal.jpg", CC0 (https://commons.wikimedia.org/wiki/File:2012_Olympic_Gold_Medal.jpg), cropped, 2026-12-01.
+
+Módulo 7 · Lesson 7.01 "Mi viaje" 3D trip (viaje3d.js), added 2026-12-01:
+- lib/people/qt-woman-suit.glb, qt-man-adventurer.glb, qt-man-casual.glb, qt-man-business.glb, qt-woman-casual.glb: Quaternius, "Ultimate Modular Women Pack" and "Ultimate Modular Men Pack", public domain (CC0) (https://poly.pizza/bundle/Ultimate-Modular-Women-Pack-aCBDXDdTNN, https://poly.pizza/bundle/Ultimate-Modular-Men-Pack-ZiH8muWqwQ); colors changed, hair and hat added in code.
+- lib/gltf-loader.js: three.js r158 GLTFLoader and BufferGeometryUtils (MIT, https://github.com/mrdoob/three.js), converted to a plain script.
+- peru-ecuador-geo.js and img/m7/mapa-relieve.jpg: relief from Terrain Tiles (AWS Open Data; SRTM, GMTED, ETOPO1, public domain) (https://registry.opendata.aws/terrain-tiles/); coast, borders and rivers from Natural Earth 1:10m, public domain (https://www.naturalearthdata.com/). Built by fourday/siglo/mapa/peru_ecuador_build.py.
+- Hotel sign font: Great Vibes by TypeSETit, SIL Open Font License (loaded from Google Fonts).

@@ -74,58 +74,173 @@
     .conj-table td.subj { background: #FAFCFF; width: 34%; }
     .acc-bank { background: #FFF; border: 1.5px dashed #0E1C42; border-radius: 8px; padding: 12px 14px; margin: 10px 0; font-size: 26px; line-height: 2.1; letter-spacing: .10em; word-spacing: .55em; color: #0E1C42; text-align: center; user-select: text; -webkit-user-select: text; }
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ---- Siglo de Oro skin ---- */
+  :root { --ink:#2a1f16; --red:#8e1b2c; --red-dk:#6f1422; --gold:#b8892e; --gold-lt:#e9d39a; --blue:#1d4e8f; --wood:#3a2414;
+          --lime:#f7f1e3; --paper:#efe6d2; --rule:#ddcba4; --muted:#5f554a; --green:#2f6b4f; }
+  body { background: var(--paper) url(../../img/siglo/paper.jpg) repeat; }
+  .canvas-frame { background: #fffdf7; box-shadow: 0 6px 28px rgba(60,40,10,.18); }
+  .sg-fell, .sg-h3, .sg-title, .sg-tlabel, .v-es, .assess-title { font-family: 'IM Fell English', Garamond, Georgia, serif; }
+  /* ceiling + tiles */
+  .sg-ceiling { height: 40px; background: var(--wood) url(../../img/siglo/artesonado.svg) repeat-x; background-size: 67px 40px; }
+  .sg-tiles { height: 30px; background: #f4ecd8 url(../../img/siglo/azulejo.svg) repeat-x; background-size: 30px 30px; border-top: 3px solid var(--blue); border-bottom: 3px solid var(--blue); }
+  /* hero */
+  .sg-hero { position: relative; }
+  .sg-band { height: 340px; background: url(img/m7-hero.jpg) center 50% / cover; position: relative; }
+  .sg-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,15,8,.55) 0%, rgba(25,15,8,0) 40%, rgba(255,253,247,0) 70%, #fffdf7 100%); }
+  .sg-pend { position: absolute; top: -2px; z-index: 1; display: flex; gap: 8px; } .sg-pend img { width: 150px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .sg-pend.l { left: 22px; } .sg-pend.r { right: 22px; }
+  .sg-brand { position: absolute; z-index: 1; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; letter-spacing: .04em; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .sg-brand img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 3px; box-sizing: border-box; }
+  .sg-brand b { font-weight: 600; display: block; } .sg-brand small { display: block; font-size: 11.5px; letter-spacing: .06em; opacity: .92; }
+  .sg-titlecard { position: relative; z-index: 2; max-width: 700px; margin: -130px auto 0; padding: 7px; border-radius: 360px 360px 4px 4px / 150px 150px 4px 4px;
+      background: linear-gradient(135deg,#f3dc93 0%,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4 100%); box-shadow: 0 10px 26px rgba(40,20,5,.3); }
+  .sg-titlein { background: var(--lime) url(../../img/siglo/paper.jpg) repeat; border-radius: 354px 354px 2px 2px / 144px 144px 2px 2px; padding: 42px 30px 16px; text-align: center; }
+  .sg-kick { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-where { display: inline-block; margin: 8px 0 0; padding: 3px 14px; border: 1px solid var(--rule); border-radius: 999px; background: #fffdf7; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
+  .sg-title { font-family: 'IM Fell English SC', Garamond, Georgia, serif; font-size: 46px; line-height: 1.08; color: var(--red); margin: 8px 0 2px; font-weight: 400; }
+  .sg-title .sol { color: var(--gold); } .sg-title .dg { font-family: 'IM Fell English', Georgia, serif; }
+  .sg-sub { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 19px; color: var(--muted); }
+  .sg-flourish { display: block; margin: 10px auto 2px; width: 340px; max-width: 80%; height: auto; }
+  .sg-caption { text-align: center; font-size: 13px; color: var(--muted); padding: 10px 16px 0; font-style: italic; }
+  .sg-info { display: flex; flex-wrap: wrap; margin: 14px 34px 0; background: var(--lime); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--blue); border-radius: 4px; }
+  .sg-info > div { flex: 1 1 150px; padding: 10px 16px; border-right: 1px solid var(--rule); }
+  .sg-info > div:last-child { border-right: 0; }
+  .sg-il { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 3px; }
+  .sg-iv { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .sg-is { display: block; font-family: 'IM Fell English', Garamond, Georgia, serif; font-style: italic; font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) { .sg-info { margin: 12px 12px 0; } }
+  /* cards */
+  .sg-card { position: relative; background: #fffdf7; border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: 4px; padding: 22px 26px; margin: 0 0 36px; box-shadow: 0 1px 4px rgba(60,40,10,.07); }
+  .sg-card + .sg-card::before { content: ''; position: absolute; top: -32px; left: 50%; width: 22px; height: 26px; transform: translateX(-50%); background: url(../../img/siglo/campana.svg) center / contain no-repeat; }
+  .sg-kicker { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; font-weight: 700; }
+  .sg-part { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-num { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IM Fell English SC', Georgia, serif;
+      font-size: 21px; letter-spacing: 0; color: var(--red); background: radial-gradient(circle, #fffdf7 58%, transparent 60%), linear-gradient(135deg,#f3dc93,#c99a38 40%,#8a6119 60%,#f6e3a4); }
+  .sg-h3 { font-size: 29px !important; font-weight: 400; color: var(--ink) !important; margin: 4px 0 10px !important; line-height: 1.15; }
+  .pill-time { background: transparent; color: var(--red); border: 1px solid var(--red); letter-spacing: .05em; font-weight: 600; }
+  .vocab-item { background: var(--lime); border-color: var(--rule); border-left: 4px solid var(--blue); }
+  .v-es { color: var(--ink); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 23px; font-weight: 700; line-height: 1.25; min-width: 200px; } .v-en { color: #1a2340; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.35; }
+  .v-pic { flex: 0 0 auto; width: 240px; height: 180px; object-fit: cover; border-radius: 2px; border: 3px solid #c7922c; outline: 1px solid #e9d39a; outline-offset: -5px; background: #3b2a1a; box-shadow: 0 2px 6px rgba(0,0,0,.25); } .vocab-item:has(.v-pic) { gap: 16px; padding: 12px 16px; } @media (max-width: 640px) { .vocab-item:has(.v-pic) { flex-wrap: wrap; } .vocab-item .v-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
+  .say { background: var(--blue); border-radius: 50%; min-width: 40px; width: 40px; height: 40px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold-lt); }
+  .say:hover { background: #163d70; } .say.playing { background: var(--gold); }
+  .reveal-btn, .rep-btn, .rep-check, .go-btn { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; padding: 9px 20px !important; color: #fff !important; }
+  .reveal-btn:hover, .rep-btn:hover, .rep-check:hover { background: var(--red-dk) !important; }
+  .optima-widget { background: #fffdf7; border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 4px; }
+  .widget-kicker { color: var(--blue); letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; }
+  .widget-question { color: var(--ink); }
+  .widget-options button { border-color: var(--rule); border-radius: 999px; color: var(--ink); }
+  .widget-options button:hover { background: var(--lime); border-color: var(--gold); }
+  .widget-options button.correct, .widget-options button.correct:hover { background: #2A9D5C; color: #fff; border-color: #2A9D5C; }
+  .widget-options button.incorrect, .widget-options button.incorrect:hover { background: #C0392B; color: #fff; border-color: #C0392B; }
+  .widget-options button.selected:hover { background: var(--ink); color: #fff; }
+  .widget-options button.selected { background: var(--ink); border-color: var(--ink); }
+  .widget-feedback, .rep-fb { border-left-color: var(--gold); background: var(--lime); }
+  .widget-reset { border-color: var(--red); color: var(--red); border-radius: 999px; } .widget-reset:hover { background: #fbf3f2; }
+  .widget-feedback.fb-ok > strong:first-child { color: #1e8a3c; font-weight: 800; font-size: 16px; }
+  .widget-feedback.fb-ok > strong:first-child::before { content: "\2713 "; }
+  .rep-input { border-color: var(--rule); border-bottom: 2px solid var(--gold); border-radius: 4px; font-family: 'IM Fell English', Georgia, serif; font-size: 18px; color: var(--ink); }
+  .gtable th, .conj-table th { background: var(--red); color: #fff; font-family: 'IM Fell English SC', Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: .03em; }
+  .gtable td, .conj-table td { border-color: var(--rule); }
+  .gtable tr:nth-child(even) td { background: #fbf6ea; } .conj-table td.subj { background: var(--lime); }
+  .gtable.big th { font-size: 22px; letter-spacing: .02em; padding-top: 11px; padding-bottom: 11px; } .gtable.big td { font-size: 18px; padding-top: 12px; padding-bottom: 12px; } .gtable.big .pron { font-size: 19px; }
+  .pron { color: var(--red); }
+  .opt-strip { background: var(--lime); border: 1px dashed var(--gold); }
+  .culture-box { background: #fbf5e8; border-color: var(--rule); border-left: 5px solid var(--blue); }
+  .virtue-box { background: #fbf3f2; border-color: #e5c9c9; border-left: 5px solid var(--red); }
+  .markdone { background: #f1f7f3; border-color: var(--green); border-radius: 4px; }
+  .acc-bank { border-color: var(--gold); background: var(--lime); }
+  .flip-front { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 6px; }
+  .flip-back { background: var(--red) !important; border: 1px solid var(--red-dk) !important; border-radius: 6px; }
+  .flip-es { font-family: 'IM Fell English', Georgia, serif; font-weight: 400 !important; font-size: 25px !important; color: var(--ink) !important; }
+  .flip-en { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-weight: 400 !important; font-size: 22px !important; color: #fff !important; }
+  .flip-back .flip-hint { color: #f3dfd9 !important; }
+  /* flashcards with a painting on the back (Vocabulario) */
+  .flip-grid.has-art { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .flip-grid.has-art .flip-inner { min-height: 300px; }
+  .flip-grid.has-art .flip-back { justify-content: flex-start; gap: 6px; padding: 10px 10px 8px; }
+  .flip-grid.has-art .flip-back:not(:has(.flip-pic)) { justify-content: center; }
+  .flip-pic { position: relative; display: block; width: 100%; }
+  .flip-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 3px solid #d7ad4c; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .flip-arrow { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 26px; font-weight: 700;
+      line-height: 38px; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.4); }
+  .flip-credit { font-size: 11.5px; line-height: 1.3; color: #f3dfd9; font-style: italic; }
+  .flip-credit em { font-style: normal; }
+  .sg-credits { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--ink); } .flip-card:focus-visible .flip-front { box-shadow: 0 0 0 3px var(--gold) !important; }
+  .rep-block { background: var(--lime) !important; border-color: var(--rule) !important; border-left: 4px solid var(--blue) !important; border-radius: 4px !important; }
+  .mw-acc { background: var(--lime) !important; border: 1px dashed var(--gold) !important; }
+  .mw-acc button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; background: #fffdf7 !important; border-radius: 6px !important; }
+  .mw-acc button:hover { background: #fff !important; border-color: var(--gold) !important; }
+  .assess-card { background: #fffdf7; border: 1px solid var(--rule); border-top: 4px solid var(--red); border-radius: 4px; }
+  .assess-title { font-size: 27px !important; color: var(--ink); }
+  .mw-check { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* "All Your Work" card: same function, Siglo de Oro look (my-work.js sets inline styles, hence !important) */
+  .mw-save { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 4px !important;
+      outline: 1px solid var(--gold-lt); outline-offset: -7px; padding: 26px 30px 22px !important; box-shadow: 0 4px 16px rgba(60,40,10,.10) !important; }
+  .mw-save > div[style*="font-size:22px"] { font-family: 'IM Fell English SC', Georgia, serif; font-size: 30px !important; font-weight: 400 !important; color: var(--red) !important; }
+  .mw-save p { color: var(--muted) !important; }
+  .mw-save .mw-name { border: 1.5px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; border-radius: 4px !important; background: #fffdf7 !important; font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink); }
+  .mw-save .mw-copy { background: #fff !important; color: var(--red) !important; border: 1.5px solid var(--red) !important; border-radius: 999px !important; }
+  .mw-save .mw-pdf { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* En el cuadro */
+  .sg-cuadro { margin: 4px 0 6px; padding: 18px 20px 14px; background: linear-gradient(180deg, var(--lime), #fffdf7); border: 1px solid var(--rule); border-radius: 4px; text-align: center; }
+  .sg-tlabel { font-size: 27px; font-style: italic; color: var(--ink); }
+  .sg-cuadro p { font-size: 17px; color: var(--ink); line-height: 1.6; margin: 8px auto 12px; max-width: 640px; }
+  .sg-arch.wide, .sg-arch.wide > div, .sg-arch.wide img { border-radius: 50% 50% 0 0 / 18% 18% 0 0; } .sg-arch.wide { max-width: 560px; } .sg-arch.wide + .sg-tiles { max-width: 578px; }
+  .sg-arch { max-width: 340px; margin: 0 auto; padding: 8px 8px 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg,#e3d6b9,#cbb991); border: 1px solid #b9a67c; border-bottom: 0; }
+  .sg-arch > div { padding: 5px; border-radius: 999px 999px 0 0; background: linear-gradient(135deg,#f3dc93,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4); }
+  .sg-arch img { display: block; width: 100%; border-radius: 999px 999px 0 0; }
+  .sg-arch + .sg-tiles { max-width: 358px; margin: 0 auto 10px; height: 22px; background-size: 22px 22px; }
+  .sg-phrase { font-family: 'IM Fell English', Georgia, serif; font-size: 26px; color: var(--ink); margin-top: 6px; }
+  .sg-blank { display: inline-block; min-width: 120px; border-bottom: 2px dashed var(--gold); color: var(--muted); }
+  .sg-blank.filled { border-bottom-color: transparent; color: var(--red); }
+  .sg-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+  .sg-opts button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px; color: var(--ink); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 16px; cursor: pointer; }
+  .sg-opts button:hover { border-color: var(--gold); background: var(--lime); }
+  .sg-opts button.right { background: var(--green); color: #fff; border-color: var(--green); }
+  .sg-opts button.wrong { border-color: var(--red); color: var(--red); text-decoration: line-through; }
+  .sg-fb { min-height: 22px; font-size: 15px; line-height: 1.45; margin-top: 8px; }
+  .sg-fb.ok { color: #1e8a3c; font-weight: 700; } .sg-fb.no { color: var(--red); }
+  .sg-look { margin: 14px auto 2px; max-width: 620px; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 16px; font-size: 16px; color: var(--ink); text-align: left; }
+  .sg-look summary { cursor: pointer; color: var(--blue); font-weight: 600; } .sg-look summary::marker { color: var(--gold); }
+  .sg-foot { background: var(--wood) !important; border-top: 3px solid var(--gold) !important; }
+  .sg-plaza { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); }
+  @media (max-width: 640px) { .sg-pend { display: none; } .sg-brand { left: 22px; } }
+  @media (max-width: 640px) {
+    .sg-band { height: 200px; } .sg-titlecard { margin: -70px 12px 0; } .sg-titlein { padding: 30px 14px 12px; } .sg-title { font-size: 34px; }
+    .sg-card { padding: 18px 16px; } .sg-h3 { font-size: 24px !important; }
+  }
+</style>
 </head>
 <body>
 <div class="canvas-frame">
 
-<div data-ra-skip style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SPANISH 1 <span style="font-size:22px;">&#127758;</span></div>
+<div class="sg-hero" data-ra-skip>
+  <div class="sg-ceiling"></div>
+  <div class="sg-band"><div class="sg-brand"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt=""><span><b>Optima Academy Online</b><small>An Education Experience Company</small></span></div></div>
+  <div class="sg-titlecard"><div class="sg-titlein">
+    <div class="sg-kick">Spanish 1 &nbsp;&#10070;&nbsp; M&oacute;dulo 7 &middot; De viaje</div>
+    <div class="sg-where">Lesson 7.05 &middot; Day 5 of 8</div>
+    <h1 class="sg-title">El viaje de Andrea</h1>
+    <div class="sg-sub">A Trip Through los Andes &middot; about 50 minutes</div>
+    <svg class="sg-flourish" viewBox="0 0 340 30" fill="none" stroke="#b8892e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M150 15 C 120 15, 92 5, 66 12 C 50 17, 44 25, 34 23 C 25 21, 29 11, 38 13 C 45 15, 42 22, 35 21"/><path d="M190 15 C 220 15, 248 5, 274 12 C 290 17, 296 25, 306 23 C 315 21, 311 11, 302 13 C 295 15, 298 22, 305 21"/><path d="M170 6 L178 15 L170 24 L162 15 Z" fill="#b8892e" stroke="none"/><circle cx="154" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/><circle cx="186" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/></svg>
+  </div></div>
+  <div class="sg-caption">El cuadro del m&oacute;dulo: Escuela cuzque&ntilde;a, <em>Procesi&oacute;n del Corpus Christi en el Cuzco</em> (<em>Corpus Christi Procession in Cusco</em>), between 1750 and 1770</div>
+  <div class="sg-info"><div><span class="sg-il">Quarter / Module</span><span class="sg-iv">Q4 &middot; M&oacute;dulo 7</span><span class="sg-is">De viaje</span></div><div><span class="sg-il">Lesson</span><span class="sg-iv">Lesson 7.05 &middot; Day 5 of 8</span></div><div><span class="sg-il">Topic</span><span class="sg-iv">Lectura: el viaje de Andrea</span></div><div><span class="sg-il">Module Theme</span><span class="sg-iv">Travel &amp; Past Experiences</span></div></div>
 </div>
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-
-<div data-ra-skip style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q4 &middot; M&oacute;dulo 7</div>
-        <div style="font-size: 12px; color: #666;">De viaje</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 7.05 &middot; Day 5 of 8</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Lectura: el viaje de Andrea</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Travel &amp; Past Experiences</div>
-    </div>
-</div>
-
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 7.05 &middot; Week 2 begins</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;"><span class="sol">&#9733;</span> El viaje de Andrea &mdash; A Trip Through los Andes</div>
-        <div style="font-size: 16px; color: #666;">Lesson &middot; about 50 minutes</div>
-    </div>
-
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+    <div class="sg-card">
+        <div class="sg-kicker">TODAY'S FOCUS</div>
         <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Your third encounter with the irregular preterite &mdash; this time inside a real story.</div>
         <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Grammar sticks best when it's carrying meaning. Today you'll read (and hear) <strong>Andrea</strong> tell the story of her family's trip to <strong>Per&uacute;</strong> &mdash; the airport, the flight to Cusco, the excursion to Machu Picchu. Every past-tense verb you've learned in this module is in there, doing its job. Then you'll tell a trip of your own in a few past-tense sentences, and a culture spotlight takes you deeper into Per&uacute; and its food. <strong>No new grammar</strong> &mdash; just the forms alive in a paragraph.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div class="sg-card">
+        <div class="sg-kicker">BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
             <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
             <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> read a short first-person travel story and understand the main events.</div>
@@ -141,9 +256,9 @@
     </div>
 
     <!-- PART 1 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9200; PART 1 &middot; PARA EMPEZAR <span class="pill-time">5 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Before you read</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">I</span><span>PARA EMPEZAR</span><span class="pill-time">5 min</span></div>
+        <h3 class="sg-h3">Before you read</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">You're about to read a whole trip in the past tense. As you read, do one thing: every time you see a verb, ask <em>&ldquo;who did this, and when?&rdquo;</em> The <em>-e</em> and <em>-o</em> endings with no accent are your signal that it already happened.</p>
         <div class="optima-widget ow-reflect">
             <div class="widget-kicker">&#128173; QUICK CHECK-IN &middot; no wrong answer</div>
@@ -159,24 +274,22 @@
     </div>
 
     <!-- PART 2 · Reading -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128214; PART 2 &middot; A LEER Y ESCUCHAR <span class="pill-time">14 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">El viaje de Andrea</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">II</span><span>A LEER Y ESCUCHAR</span><span class="pill-time">14 min</span></div>
+        <h3 class="sg-h3">El viaje de Andrea</h3>
         <p style="font-size: 16px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0;">Press play, follow along, then read it again on your own. The irregular preterite verbs are in <strong>bold</strong>.</p>
         <p style="margin: 0 0 10px 0;"><button class="say" data-audio="passage/s2m7-andes.mp3" aria-label="Escuchar la lectura">&#128266;</button> <span style="font-size:14px;color:#6b7a99;vertical-align:middle;">Play the reading</span></p>
         <p style="font-size:15px;color:#1a2340;line-height:1.6;margin:0 0 12px;"><strong>Glosario:</strong> <em>antigua</em> (old / ancient) &middot; <em>impresionantes</em> (impressive) &middot; <em>diferente</em> (different) &middot; <em>peque&ntilde;o</em> (small) &middot; <em>un problema</em> (a problem) &middot; <em>la altura</em> (the altitude) &middot; <em>inolvidable</em> (unforgettable)</p>
         <p style="font-size:17px;color:#1a2340;line-height:1.75;">
         &laquo;Hola, me llamo Andrea. El verano pasado <strong>fui</strong> a Per&uacute; con mi familia. Primero, llegamos al aeropuerto de Lima con nuestros pasaportes. Despu&eacute;s, tomamos un avi&oacute;n a Cusco, una ciudad antigua en las monta&ntilde;as. Con un gu&iacute;a, <strong>hice</strong> una excursi&oacute;n a Machu Picchu. &iexcl;Las ruinas <strong>fueron</strong> impresionantes! <strong>Estuve</strong> en los Andes una semana. Cada d&iacute;a <strong>hice</strong> muchas fotos y explor&eacute; un pueblo diferente. Mi hermana <strong>tuvo</strong> un peque&ntilde;o problema con la altura, pero <strong>estuvo</strong> bien. Compr&eacute; un recuerdo &mdash; un <em>gorro de lana</em> (a wool hat) &mdash; y <strong>tuve</strong> una aventura inolvidable. El viaje <strong>fue</strong> incre&iacute;ble.&raquo;</p>
-        <div class="opt-strip">
-            <div class="lbl">&#11088; COMPRUEBA &middot; optional</div>
-            <div style="font-size:16px;color:#1a2340;line-height:1.6;">Point to each bold verb and say its infinitive and meaning: <em>fui</em> (ir &mdash; I went), <em>hice</em> (hacer &mdash; I did/made), <em>fueron</em> (ser &mdash; they were), <em>estuve</em> (estar &mdash; I was), <em>tuvo</em> (tener &mdash; she had), <em>estuvo</em> (estar &mdash; she was), <em>tuve</em> (tener &mdash; I had), <em>fue</em> (ser &mdash; it was). (<em>Hice</em> appears twice.) Notice not one of them carries an accent mark.</div>
-        </div>
+        <!-- ¿De dónde viene? (origen.js; replaces "point to each bold verb and say its infinitive", 2026-11-24) -->
+        <div class="origen" data-origen='{"verbs": [{"form": "fui", "inf": "ir", "hint": "Andrea went to Per&uacute;: fui = I went. Which infinitive means to go?"}, {"form": "hice", "inf": "hacer", "hint": "hic-e: the stem hic- comes from the verb that means to do or make."}, {"form": "fueron", "inf": "ser", "hint": "Las ruinas fueron impresionantes: they WERE impressive. Which verb means to be (what something is like)?"}, {"form": "Estuve", "inf": "estar", "hint": "estuv-e: Andrea was in los Andes for a week. The stem estuv- comes from the other verb for to be."}, {"form": "tuve", "inf": "tener", "hint": "tuv-e: I had an adventure. The stem tuv- comes from the verb that means to have."}], "retell": [{"pre": "Andrea", "post": "a Per&uacute; con su familia.", "yo": "fui", "ella": "fue", "why": "Andrea = ella: <strong>fue</strong>. Still no accent."}, {"pre": "Con un gu&iacute;a, Andrea", "post": "una excursi&oacute;n.", "yo": "hice", "ella": "hizo", "why": "Andrea = ella: <strong>hizo</strong>, with a z."}, {"pre": "Andrea", "post": "en los Andes una semana.", "yo": "estuve", "ella": "estuvo", "why": "Andrea = ella: <strong>estuvo</strong>, ending <em>-o</em>, no accent."}, {"pre": "Andrea", "post": "una aventura inolvidable.", "yo": "tuve", "ella": "tuvo", "why": "Andrea = ella: <strong>tuvo</strong>, ending <em>-o</em>, no accent."}], "matchText": "Match all five.", "allDone": "&#10003; All five matched, and not one of them carries an accent mark: that is the strong preterite.", "retellHead": "Ahora, Andrea &middot; Tell it about her", "retellIntro": "Now tell Andrea&rsquo;s trip about her: <em>ella</em>. Choose the right form for each one.", "wrongYo": "that is the <em>yo</em> form, the way Andrea says it herself. About her (<em>ella</em>), the ending changes to <em>-o</em> (<em>fue</em> for ir).", "finish": "&iexcl;Muy bien! Five strong verbs traced to their infinitives, and Andrea&rsquo;s trip retold with <em>ella</em>.", "name": "¿De dónde viene? (7.05)", "summary": "five strong preterites matched, Andrea&#39;s trip retold with ella"}'></div>
     </div>
 
     <!-- PART 3 · Comprehension -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9989; PART 3 &middot; &iquest;COMPRENDISTE&#63; <span class="pill-time">10 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Check your understanding</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">III</span><span>&iquest;COMPRENDISTE&#63;</span><span class="pill-time">10 min</span></div>
+        <h3 class="sg-h3">Check your understanding</h3>
 
         <div class="optima-widget ow-eval">
             <div class="widget-kicker">&#9989; COMPREHENSION &middot; from the reading</div>
@@ -215,16 +328,17 @@
         </div>
 
         <div style="margin-top:16px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">In your own words (in Spanish, out loud): how long was Andrea in the Andes? Say it, then reveal.</p>
-            <button class="reveal-btn">Reveal answer</button>
+            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">In your own words, in Spanish: how long was Andrea in the Andes? Tell it about her (<em>ella</em>). Type it, then press <strong>Check</strong>.</p>
+            <div data-mw-added class="mw-box" style="margin:6px 0"><span class="mw-prompt" style="display:inline-block;min-width:150px;margin-right:8px;font-size:16px;color:#1a2340">How long was Andrea in the Andes?</span><textarea class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l7-05-r1" data-hints="[[&quot;\\bestuve\\b&quot;, &quot;Tell it about her (ella): estuve becomes estuvo.&quot;], [&quot;\\bestaba\\b|\\besta\\b&quot;, &quot;In the preterite: estuvo.&quot;], [&quot;\\bfue\\b&quot;, &quot;Being somewhere for a week is estar here: estuvo.&quot;], [&quot;^(?!.*\\bsemana\\b)&quot;, &quot;How long? una semana.&quot;]]" data-hint-else="Almost. Estuvo + en los Andes + una semana." data-answer="Estuvo en los Andes una semana || Andrea estuvo en los Andes una semana || Ella estuvo en los Andes una semana || Estuvo una semana en los Andes || Andrea estuvo una semana en los Andes || Ella estuvo una semana en los Andes || Estuvo una semana" aria-label="How long was Andrea in the Andes?" placeholder="Type it, then press Check" style="width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;vertical-align:middle;resize:vertical"></textarea></div><div data-mw-added class="mw-acc" data-ra-skip style="margin:6px 0 4px;background:#FFFFFF;border:1px dashed #9FB3CC;border-radius:8px;padding:5px 12px 8px;max-width:560px"><span style="display:block;font-size:12.5px;color:#41506b;font-style:italic">Accents are part of the word. Click in a box, then click a letter to add it.</span><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uuml;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iquest;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iexcl;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uuml;</button></div>
+            <button class="reveal-btn" data-mw-gate="l7-05-r1">Reveal answer</button>
             <div class="reveal-body"><strong>Estuvo en los Andes una semana.</strong> (She was in the Andes for a week.) The text says <em>&laquo;Estuve en los Andes una semana&raquo;</em> &mdash; from Andrea's <em>yo</em> to your <em>ella</em>, <em>estuve</em> becomes <em>estuvo</em>.</div>
         </div>
     </div>
 
     <!-- PART 1 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9200; PART 4 &middot; TU VIAJE <span class="pill-time">6 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Where in the world?</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">IV</span><span>TU VIAJE</span><span class="pill-time">6 min</span></div>
+        <h3 class="sg-h3">Where in the world?</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Andrea said <em>&laquo;Fui a Per&uacute;&raquo;</em> and <em>&laquo;Estuve en los Andes.&raquo;</em> You found that country on the map on Day 1. Warm up your ear with a past-tense line before you tell a trip of your own.</p>
         <div class="optima-widget ow-reflect">
             <div class="widget-kicker">&#128173; QUICK CHECK-IN &middot; no wrong answer</div>
@@ -240,28 +354,44 @@
     </div>
 
     <!-- PART 4 · Production -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9997;&#65039; PART 5 &middot; A PRODUCIR <span class="pill-time">8 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Build it yourself, then check</h3>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">For each prompt, <strong>say the full Spanish sentence out loud first</strong> &mdash; commit before you peek. Then reveal to check your verb choice and spelling.</p>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">V</span><span>A PRODUCIR</span><span class="pill-time">8 min</span></div>
+        <h3 class="sg-h3">Build it yourself, then check</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">For each prompt, <strong>type the full Spanish sentence</strong>, then press <strong>Check</strong> &mdash; commit before you peek. Then reveal to check your verb choice and spelling.</p>
+        <p style="font-size:16px;color:#1a2340;margin:0 0 10px">The <strong>word key</strong> on the right has every word you need: click a word to type it into your box. If something is off, the checker tells you what to fix.</p>
+        <div class="jt-grid"><div class="jt-items">
 
         <div style="margin-top:14px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">1. Say: <em>&ldquo;Last summer I traveled to Peru and I went to the ruins.&rdquo;</em></p>
-            <button class="reveal-btn">Reveal answer</button>
+            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">1. Write: <em>&ldquo;Last summer I traveled to Peru and I went to the ruins.&rdquo;</em></p>
+            <div data-mw-added class="mw-box" style="margin:6px 0"><textarea class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l7-05-r2" data-hints="[[&quot;\\bfue a las\\b&quot;, &quot;I went = fui.&quot;], [&quot;\\bviajo\\b&quot;, &quot;viajar with yo in the preterite: viajé.&quot;], [&quot;^(?!el verano pasado)&quot;, &quot;Start with \&quot;last summer\&quot;: el verano pasado.&quot;], [&quot;^(?!.*\\bfui\\b)&quot;, &quot;\&quot;I went\&quot; = fui.&quot;], [&quot;^(?!.*\\ba las ruinas\\b)&quot;, &quot;\&quot;to the ruins\&quot; = a las ruinas.&quot;]]" data-hint-else="Almost. El verano pasado + viajé a Perú + y fui a las ruinas." data-answer="El verano pasado viajé a Perú y fui a las ruinas || El verano pasado, viajé a Perú y fui a las ruinas || El verano pasado yo viajé a Perú y fui a las ruinas" aria-label="“Last summer I traveled to Peru and I went to the ruins.”" placeholder="Type it, then press Check" style="width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;vertical-align:middle;resize:vertical"></textarea></div><div data-mw-added class="mw-acc" data-ra-skip style="margin:6px 0 4px;background:#FFFFFF;border:1px dashed #9FB3CC;border-radius:8px;padding:5px 12px 8px;max-width:560px"><span style="display:block;font-size:12.5px;color:#41506b;font-style:italic">Accents are part of the word. Click in a box, then click a letter to add it.</span><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uuml;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iquest;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iexcl;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uuml;</button></div>
+            <button class="reveal-btn" data-mw-gate="l7-05-r2">Reveal answer</button>
             <div class="reveal-body"><strong>El verano pasado viaj&eacute; a Per&uacute; y fui a las ruinas.</strong> <em>viaj&eacute;</em> = regular (keeps accent); <em>fui</em> = irregular (no accent).</div>
         </div>
 
         <div style="margin-top:16px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">2. Say: <em>&ldquo;We took a lot of photos and we had an adventure.&rdquo;</em></p>
-            <button class="reveal-btn">Reveal answer</button>
+            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">2. Write: <em>&ldquo;We took a lot of photos and we had an adventure.&rdquo;</em></p>
+            <div data-mw-added class="mw-box" style="margin:6px 0"><textarea class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l7-05-r3" data-hints="[[&quot;\\bhacimos\\b&quot;, &quot;hacer: stem hic- + -imos = hicimos.&quot;], [&quot;\\btenimos\\b|\\btuvemos\\b&quot;, &quot;tener: stem tuv- + -imos = tuvimos.&quot;], [&quot;\\bhice\\b|\\btuve\\b&quot;, &quot;\&quot;We\&quot; = nosotros: hicimos, tuvimos.&quot;], [&quot;^(?!.*\\bmuchas fotos\\b)&quot;, &quot;\&quot;a lot of photos\&quot; = muchas fotos.&quot;], [&quot;^(?!.*\\buna aventura\\b)&quot;, &quot;\&quot;an adventure\&quot; = una aventura.&quot;]]" data-hint-else="Almost. Hicimos muchas fotos + y tuvimos una aventura." data-answer="Hicimos muchas fotos y tuvimos una aventura || Nosotros hicimos muchas fotos y tuvimos una aventura" aria-label="“We took a lot of photos and we had an adventure.”" placeholder="Type it, then press Check" style="width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;vertical-align:middle;resize:vertical"></textarea></div>
+            <button class="reveal-btn" data-mw-gate="l7-05-r3">Reveal answer</button>
             <div class="reveal-body"><strong>Hicimos muchas fotos y tuvimos una aventura.</strong> Both irregular: <em>hic- + -imos</em>, <em>tuv- + -imos</em>.</div>
         </div>
 
         <div style="margin-top:16px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">3. Say: <em>&ldquo;I explored a town and I was in the mountains.&rdquo;</em></p>
-            <button class="reveal-btn">Reveal answer</button>
+            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">3. Write: <em>&ldquo;I explored a town and I was in the mountains.&rdquo;</em></p>
+            <div data-mw-added class="mw-box" style="margin:6px 0"><textarea class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l7-05-r4" data-hints="[[&quot;\\bexploro\\b&quot;, &quot;explorar with yo in the preterite: exploré.&quot;], [&quot;\\bestuvo\\b&quot;, &quot;The subject is yo: estuve.&quot;], [&quot;\\bfui en\\b&quot;, &quot;\&quot;I was in\&quot; = estuve en.&quot;], [&quot;^(?!.*\\bun pueblo\\b)&quot;, &quot;\&quot;a town\&quot; = un pueblo.&quot;], [&quot;^(?!.*\\ben las montanas\\b)&quot;, &quot;\&quot;in the mountains\&quot; = en las montañas.&quot;]]" data-hint-else="Almost. Exploré un pueblo + y estuve en las montañas." data-answer="Exploré un pueblo y estuve en las montañas || Yo exploré un pueblo y estuve en las montañas" aria-label="“I explored a town and I was in the mountains.”" placeholder="Type it, then press Check" style="width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;vertical-align:middle;resize:vertical"></textarea></div>
+            <button class="reveal-btn" data-mw-gate="l7-05-r4">Reveal answer</button>
             <div class="reveal-body"><strong>Explor&eacute; un pueblo y estuve en las monta&ntilde;as.</strong> <em>explor&eacute;</em> = regular (accent); <em>estuve</em> = irregular (no accent).</div>
         </div>
+        </div>
+<style id="jt-key-css">
+.jt-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+.jt-key{position:sticky;top:12px;background:#fbf6e9;border:1px solid #c9b58a;border-top:4px solid #8e1b2c;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;color:#1a2340}
+.jt-key h4{margin:0 0 6px;font-size:15px;color:#8e1b2c;letter-spacing:.3px}
+.jt-key h5{margin:10px 0 3px;font-size:13px;color:#0e1c42;text-transform:uppercase;letter-spacing:.4px}
+.jt-key ul{margin:0;padding:0;list-style:none}
+.jt-key li{padding:1px 0}
+.jt-key .boot{margin-top:8px;padding:6px 8px;background:#f3e2b3;border-radius:6px;font-size:14px}
+@media (max-width:720px){.jt-grid{grid-template-columns:1fr}.jt-key{position:static}}
+</style><aside class="jt-key" aria-label="Word key"><h4>&#128273; WORD KEY</h4><h5>Regular past (accent!)</h5><ul><li><b>viaj&eacute;</b> &mdash; I traveled</li><li><b>explor&eacute;</b> &mdash; I explored</li></ul><h5>Strong past (no accent)</h5><ul><li><b>fui</b> &mdash; I went</li><li><b>estuve</b> &mdash; I was</li><li><b>hicimos</b> &mdash; we made, we took</li><li><b>tuvimos</b> &mdash; we had</li></ul><div class="boot">Regular verbs keep the accent on <em>yo</em> (<em>viaj&eacute;</em>); the strong ones never do (<em>fui, estuve</em>).</div><h5>Places and things</h5><ul><li><b>Per&uacute;</b></li><li><b>las ruinas</b> &mdash; the ruins</li><li><b>un pueblo</b> &mdash; a town</li><li><b>las monta&ntilde;as</b> &mdash; the mountains</li><li><b>muchas fotos</b> &mdash; a lot of photos</li><li><b>una aventura</b> &mdash; an adventure</li></ul><h5>Little words</h5><ul><li><b>el verano pasado</b> &mdash; last summer</li><li><b>a</b> &mdash; to</li><li><b>a las</b> &mdash; to the</li><li><b>en</b> &mdash; in</li><li><b>y</b> &mdash; and</li></ul></aside></div>
     </div>
 
     <div class="culture-box">
@@ -282,13 +412,29 @@
         <p style="font-size:16px;color:#1a2340;line-height:1.6;margin:0;">Remember the <em>recuerdo</em> Andrea bought &mdash; <em>un gorro de lana</em>, a wool hat? Andean weaving is thousands of years old. The wool comes from the <strong>alpaca</strong> and <strong>llama</strong>, animals the Inca raised high in the mountains, and the bright geometric patterns often encode a weaver's home village. Buying a handwoven <em>recuerdo</em> in a Peruvian <em>mercado</em> supports families keeping that craft alive.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+
+    <!-- VIRTUD · El Inca Garcilaso de la Vega -->
+    <div class="virtue-box" data-virtud="m07" style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;">
+        <figure style="margin:0;flex:0 0 190px;text-align:center;">
+            <img src="img/virtud/garcilaso.jpg" alt="Bronze bust of El Inca Garcilaso de la Vega on a stone pedestal" style="width:190px;height:auto;display:block;border:4px solid #C79A1E;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.25);">
+            <figcaption style="font-size:12px;color:#5a5a5a;line-height:1.35;margin-top:6px;">Bust of El Inca Garcilaso de la Vega in Lima, Peru, made long after his death; no portrait from his lifetime survives. Photograph by Miguel Angel Chong (CC BY 4.0).</figcaption>
+        </figure>
+        <div style="flex:1 1 280px;">
+            <div style="font-size:13px;color:#AA1E2D;letter-spacing:.4px;margin-bottom:6px;font-weight:700;">&#9733; LA VIRTUD &middot; HONESTY</div>
+            <div style="font-size:20px;color:#0e1c42;margin-bottom:8px;"><strong>El Inca Garcilaso de la Vega</strong> (Per&uacute;, 1539&ndash;1616)</div>
+            <p style="font-size:17px;color:#1a2340;line-height:1.6;margin:0 0 10px;">Garcilaso was born in Cusco, the city Andrea visits, just a few years after the Spanish arrived. His father was a Spanish captain; his mother was an Inca princess. His first language was Quechua, the language of the Andes, and he learned Spanish as a boy. As a child he listened to his mother&rsquo;s family tell the history of the Incas.</p>
+            <p style="font-size:17px;color:#1a2340;line-height:1.6;margin:0 0 10px;">At 21 he sailed to Spain and never came back. In Spain he did not hide where he came from: he made <em>Inca</em> part of his own name. In 1609 he published the <em>Comentarios reales de los incas</em>, the story of his mother&rsquo;s people as his family had told it to him. It was the first book by a writer born in the Americas to be read all over Europe. That is <strong>honesty</strong>: being true about who you are and where you come from.</p>
+            <p style="font-size:18px;color:#1a2340;line-height:1.6;margin:0;"><em>El Inca Garcilaso <strong>es</strong> de Cusco. <strong>Fue</strong> a Espa&ntilde;a y <strong>es</strong> muy honesto.</em><br><span style="font-size:16px;color:#3a4560;">(El Inca Garcilaso is from Cusco. He went to Spain, and he is very honest.)</span></p>
+        </div>
+    </div>
+
+    <div class="sg-card">
+        <div class="sg-kicker">WHAT YOU'LL DO NEXT</div>
         <div style="display: flex; align-items: flex-start; gap: 14px;">
             <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">6</div>
             <div>
                 <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Continue to Lesson 7.06</strong></div>
-                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Graded work begins tomorrow: the <strong>Vocabulary Check (25 pts)</strong> and <strong>Lengua en acci&oacute;n (20 pts)</strong>. Everything you've practiced &mdash; the travel words and the regular + irregular spiral &mdash; is exactly what those items draw on.</div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Tomorrow's lesson gives you time for two of the module's graded items: the <strong>Vocabulary Check (25 pts)</strong> and <strong>Lengua en acci&oacute;n (20 pts)</strong>. Both have been assigned since M&oacute;dulo 7 started; you should complete them while the module is open. Everything you've practiced &mdash; the travel words and the regular + irregular spiral &mdash; is exactly what those items draw on.</div>
             </div>
         </div>
     </div>
@@ -298,18 +444,19 @@
         <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then retell one part of Andrea's trip out loud, from memory, in your own words &mdash; use at least one irregular preterite verb.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; &iexcl;BUENA LECTURA&#33; (Good reading!)</div>
+    <div class="sg-card">
+        <div class="sg-kicker">&iexcl;BUENA LECTURA&#33; (Good reading!)</div>
         <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You just read a whole trip in the past tense and understood it. That's the grammar working for you, not against you. <em>&iexcl;Hasta ma&ntilde;ana!</em> (See you tomorrow!)</p>
     </div>
 
 </div>
 
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Lesson Page</div>
+<img class="sg-plaza" src="../../img/siglo/plaza-sevilla.jpg" alt="The Plaza de San Francisco in Seville around 1850">
+<div class="sg-tiles"></div>
+<div class="sg-foot" style="padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #e9d39a;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 7.05 &middot; Lectura: el viaje de Andrea</div>
-    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company &middot; Plaza de San Francisco, Sevilla, c. 1850 (all public domain)</div>
 </div>
 
 </div>
@@ -418,5 +565,9 @@
 })();
 </script>
 <script defer src="../../shared/read-aloud/read-aloud.js?target=es"></script>
+<!-- mywork -->
+<script src="../../my-work.js"></script>
+<script src="../../clave.js"></script>
+<script src="../../origen.js"></script>
 </body>
 </html>
