@@ -94,6 +94,36 @@
    "t": "después",
    "en": "after / afterward",
    "audio": "vocab/s2-despues.mp3"
+  },
+  {
+   "t": "la cara",
+   "en": "the face",
+   "audio": "vocab/s2-la-cara.mp3"
+  },
+  {
+   "t": "los dientes",
+   "en": "the teeth",
+   "audio": "vocab/s2-los-dientes.mp3"
+  },
+  {
+   "t": "la mano",
+   "en": "the hand",
+   "audio": "vocab/s2-la-mano.mp3"
+  },
+  {
+   "t": "por la mañana",
+   "en": "in the morning",
+   "audio": "vocab/s2-por-la-manana.mp3"
+  },
+  {
+   "t": "por la tarde",
+   "en": "in the afternoon",
+   "audio": "vocab/s2-por-la-tarde.mp3"
+  },
+  {
+   "t": "por la noche",
+   "en": "at night",
+   "audio": "vocab/s2-por-la-noche.mp3"
   }
  ],
  "verbs": [
