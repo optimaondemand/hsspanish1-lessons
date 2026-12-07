@@ -77,58 +77,173 @@
     .conj-table td.subj { background: #FAFCFF; width: 34%; }
     .acc-bank { background: #FFF; border: 1.5px dashed #0E1C42; border-radius: 8px; padding: 12px 14px; margin: 10px 0; font-size: 26px; line-height: 2.1; letter-spacing: .10em; word-spacing: .55em; color: #0E1C42; text-align: center; user-select: text; -webkit-user-select: text; }
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ---- Siglo de Oro skin ---- */
+  :root { --ink:#2a1f16; --red:#8e1b2c; --red-dk:#6f1422; --gold:#b8892e; --gold-lt:#e9d39a; --blue:#1d4e8f; --wood:#3a2414;
+          --lime:#f7f1e3; --paper:#efe6d2; --rule:#ddcba4; --muted:#5f554a; --green:#2f6b4f; }
+  body { background: var(--paper) url(../../img/siglo/paper.jpg) repeat; }
+  .canvas-frame { background: #fffdf7; box-shadow: 0 6px 28px rgba(60,40,10,.18); }
+  .sg-fell, .sg-h3, .sg-title, .sg-tlabel, .v-es, .assess-title { font-family: 'IM Fell English', Garamond, Georgia, serif; }
+  /* ceiling + tiles */
+  .sg-ceiling { height: 40px; background: var(--wood) url(../../img/siglo/artesonado.svg) repeat-x; background-size: 67px 40px; }
+  .sg-tiles { height: 30px; background: #f4ecd8 url(../../img/siglo/azulejo.svg) repeat-x; background-size: 30px 30px; border-top: 3px solid var(--blue); border-bottom: 3px solid var(--blue); }
+  /* hero */
+  .sg-hero { position: relative; }
+  .sg-band { height: 340px; background: url(img/m8-hero.jpg) center 20% / cover; position: relative; }
+  .sg-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,15,8,.55) 0%, rgba(25,15,8,0) 40%, rgba(255,253,247,0) 70%, #fffdf7 100%); }
+  .sg-pend { position: absolute; top: -2px; z-index: 1; display: flex; gap: 8px; } .sg-pend img { width: 150px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .sg-pend.l { left: 22px; } .sg-pend.r { right: 22px; }
+  .sg-brand { position: absolute; z-index: 1; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; letter-spacing: .04em; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .sg-brand img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 3px; box-sizing: border-box; }
+  .sg-brand b { font-weight: 600; display: block; } .sg-brand small { display: block; font-size: 11.5px; letter-spacing: .06em; opacity: .92; }
+  .sg-titlecard { position: relative; z-index: 2; max-width: 700px; margin: -130px auto 0; padding: 7px; border-radius: 360px 360px 4px 4px / 150px 150px 4px 4px;
+      background: linear-gradient(135deg,#f3dc93 0%,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4 100%); box-shadow: 0 10px 26px rgba(40,20,5,.3); }
+  .sg-titlein { background: var(--lime) url(../../img/siglo/paper.jpg) repeat; border-radius: 354px 354px 2px 2px / 144px 144px 2px 2px; padding: 42px 30px 16px; text-align: center; }
+  .sg-kick { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-where { display: inline-block; margin: 8px 0 0; padding: 3px 14px; border: 1px solid var(--rule); border-radius: 999px; background: #fffdf7; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
+  .sg-title { font-family: 'IM Fell English SC', Garamond, Georgia, serif; font-size: 46px; line-height: 1.08; color: var(--red); margin: 8px 0 2px; font-weight: 400; }
+  .sg-title .sol { color: var(--gold); } .sg-title .dg { font-family: 'IM Fell English', Georgia, serif; }
+  .sg-sub { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 19px; color: var(--muted); }
+  .sg-flourish { display: block; margin: 10px auto 2px; width: 340px; max-width: 80%; height: auto; }
+  .sg-caption { text-align: center; font-size: 13px; color: var(--muted); padding: 10px 16px 0; font-style: italic; }
+  .sg-info { display: flex; flex-wrap: wrap; margin: 14px 34px 0; background: var(--lime); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--blue); border-radius: 4px; }
+  .sg-info > div { flex: 1 1 150px; padding: 10px 16px; border-right: 1px solid var(--rule); }
+  .sg-info > div:last-child { border-right: 0; }
+  .sg-il { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 3px; }
+  .sg-iv { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .sg-is { display: block; font-family: 'IM Fell English', Garamond, Georgia, serif; font-style: italic; font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) { .sg-info { margin: 12px 12px 0; } }
+  /* cards */
+  .sg-card { position: relative; background: #fffdf7; border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: 4px; padding: 22px 26px; margin: 0 0 36px; box-shadow: 0 1px 4px rgba(60,40,10,.07); }
+  .sg-card + .sg-card::before { content: ''; position: absolute; top: -32px; left: 50%; width: 22px; height: 26px; transform: translateX(-50%); background: url(../../img/siglo/campana.svg) center / contain no-repeat; }
+  .sg-kicker { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; font-weight: 700; }
+  .sg-part { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-num { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IM Fell English SC', Georgia, serif;
+      font-size: 21px; letter-spacing: 0; color: var(--red); background: radial-gradient(circle, #fffdf7 58%, transparent 60%), linear-gradient(135deg,#f3dc93,#c99a38 40%,#8a6119 60%,#f6e3a4); }
+  .sg-h3 { font-size: 29px !important; font-weight: 400; color: var(--ink) !important; margin: 4px 0 10px !important; line-height: 1.15; }
+  .pill-time { background: transparent; color: var(--red); border: 1px solid var(--red); letter-spacing: .05em; font-weight: 600; }
+  .vocab-item { background: var(--lime); border-color: var(--rule); border-left: 4px solid var(--blue); }
+  .v-es { color: var(--ink); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 23px; font-weight: 700; line-height: 1.25; min-width: 200px; } .v-en { color: #1a2340; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.35; }
+  .v-sign { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fffdf7 !important; color: #0e1c42; font-family: Georgia, "Times New Roman", serif; } .v-sign .sg-big { font-size: 110px; line-height: 1; font-weight: bold; } .v-sign .sg-emo { font-size: 96px; font-family: "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif; } .v-sign .sg-cap { font-family: Lato, Arial, sans-serif; font-size: 16px; font-weight: 600; color: #3b4a66; margin-top: 10px; } .v-pic { flex: 0 0 auto; width: 240px; height: 180px; object-fit: cover; border-radius: 2px; border: 3px solid #c7922c; outline: 1px solid #e9d39a; outline-offset: -5px; background: #3b2a1a; box-shadow: 0 2px 6px rgba(0,0,0,.25); } .vocab-item:has(.v-pic) { gap: 16px; padding: 12px 16px; } @media (max-width: 640px) { .vocab-item:has(.v-pic) { flex-wrap: wrap; } .vocab-item .v-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
+  .say { background: var(--blue); border-radius: 50%; min-width: 40px; width: 40px; height: 40px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold-lt); }
+  .say:hover { background: #163d70; } .say.playing { background: var(--gold); }
+  .reveal-btn, .rep-btn, .rep-check, .go-btn { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; padding: 9px 20px !important; color: #fff !important; }
+  .reveal-btn:hover, .rep-btn:hover, .rep-check:hover { background: var(--red-dk) !important; }
+  .optima-widget { background: #fffdf7; border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 4px; }
+  .widget-kicker { color: var(--blue); letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; }
+  .widget-question { color: var(--ink); }
+  .widget-options button { border-color: var(--rule); border-radius: 999px; color: var(--ink); }
+  .widget-options button:hover { background: var(--lime); border-color: var(--gold); }
+  .widget-options button.correct, .widget-options button.correct:hover { background: #2A9D5C; color: #fff; border-color: #2A9D5C; }
+  .widget-options button.incorrect, .widget-options button.incorrect:hover { background: #C0392B; color: #fff; border-color: #C0392B; }
+  .widget-options button.selected:hover { background: var(--ink); color: #fff; }
+  .widget-options button.selected { background: var(--ink); border-color: var(--ink); }
+  .widget-feedback, .rep-fb { border-left-color: var(--gold); background: var(--lime); }
+  .widget-reset { border-color: var(--red); color: var(--red); border-radius: 999px; } .widget-reset:hover { background: #fbf3f2; }
+  .widget-feedback.fb-ok > strong:first-child { color: #1e8a3c; font-weight: 800; font-size: 16px; }
+  .widget-feedback.fb-ok > strong:first-child::before { content: "\2713 "; }
+  .rep-input { border-color: var(--rule); border-bottom: 2px solid var(--gold); border-radius: 4px; font-family: 'IM Fell English', Georgia, serif; font-size: 18px; color: var(--ink); }
+  .gtable th, .conj-table th { background: var(--red); color: #fff; font-family: 'IM Fell English SC', Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: .03em; }
+  .gtable td, .conj-table td { border-color: var(--rule); }
+  .gtable tr:nth-child(even) td { background: #fbf6ea; } .conj-table td.subj { background: var(--lime); }
+  .gtable.big th { font-size: 22px; letter-spacing: .02em; padding-top: 11px; padding-bottom: 11px; } .gtable.big td { font-size: 18px; padding-top: 12px; padding-bottom: 12px; } .gtable.big .pron { font-size: 19px; }
+  .pron { color: var(--red); }
+  .opt-strip { background: var(--lime); border: 1px dashed var(--gold); }
+  .culture-box { background: #fbf5e8; border-color: var(--rule); border-left: 5px solid var(--blue); }
+  .virtue-box { background: #fbf3f2; border-color: #e5c9c9; border-left: 5px solid var(--red); }
+  .markdone { background: #f1f7f3; border-color: var(--green); border-radius: 4px; }
+  .acc-bank { border-color: var(--gold); background: var(--lime); }
+  .flip-front { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 6px; }
+  .flip-back { background: var(--red) !important; border: 1px solid var(--red-dk) !important; border-radius: 6px; }
+  .flip-es { font-family: 'IM Fell English', Georgia, serif; font-weight: 400 !important; font-size: 25px !important; color: var(--ink) !important; }
+  .flip-en { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-weight: 400 !important; font-size: 22px !important; color: #fff !important; }
+  .flip-back .flip-hint { color: #f3dfd9 !important; }
+  /* flashcards with a painting on the back (Vocabulario) */
+  .flip-grid.has-art { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .flip-grid.has-art .flip-inner { min-height: 300px; }
+  .flip-grid.has-art .flip-back { justify-content: flex-start; gap: 6px; padding: 10px 10px 8px; }
+  .flip-grid.has-art .flip-back:not(:has(.flip-pic)) { justify-content: center; }
+  .flip-pic { position: relative; display: block; width: 100%; }
+  .flip-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 3px solid #d7ad4c; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .flip-arrow { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 26px; font-weight: 700;
+      line-height: 38px; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.4); }
+  .flip-credit { font-size: 11.5px; line-height: 1.3; color: #f3dfd9; font-style: italic; }
+  .flip-credit em { font-style: normal; }
+  .sg-credits { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--ink); } .flip-card:focus-visible .flip-front { box-shadow: 0 0 0 3px var(--gold) !important; }
+  .rep-block { background: var(--lime) !important; border-color: var(--rule) !important; border-left: 4px solid var(--blue) !important; border-radius: 4px !important; }
+  .mw-acc { background: var(--lime) !important; border: 1px dashed var(--gold) !important; }
+  .mw-acc button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; background: #fffdf7 !important; border-radius: 6px !important; }
+  .mw-acc button:hover { background: #fff !important; border-color: var(--gold) !important; }
+  .assess-card { background: #fffdf7; border: 1px solid var(--rule); border-top: 4px solid var(--red); border-radius: 4px; }
+  .assess-title { font-size: 27px !important; color: var(--ink); }
+  .mw-check { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* "All Your Work" card: same function, Siglo de Oro look (my-work.js sets inline styles, hence !important) */
+  .mw-save { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 4px !important;
+      outline: 1px solid var(--gold-lt); outline-offset: -7px; padding: 26px 30px 22px !important; box-shadow: 0 4px 16px rgba(60,40,10,.10) !important; }
+  .mw-save > div[style*="font-size:22px"] { font-family: 'IM Fell English SC', Georgia, serif; font-size: 30px !important; font-weight: 400 !important; color: var(--red) !important; }
+  .mw-save p { color: var(--muted) !important; }
+  .mw-save .mw-name { border: 1.5px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; border-radius: 4px !important; background: #fffdf7 !important; font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink); }
+  .mw-save .mw-copy { background: #fff !important; color: var(--red) !important; border: 1.5px solid var(--red) !important; border-radius: 999px !important; }
+  .mw-save .mw-pdf { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* En el cuadro */
+  .sg-cuadro { margin: 4px 0 6px; padding: 18px 20px 14px; background: linear-gradient(180deg, var(--lime), #fffdf7); border: 1px solid var(--rule); border-radius: 4px; text-align: center; }
+  .sg-tlabel { font-size: 27px; font-style: italic; color: var(--ink); }
+  .sg-cuadro p { font-size: 17px; color: var(--ink); line-height: 1.6; margin: 8px auto 12px; max-width: 640px; }
+  .sg-arch.wide, .sg-arch.wide > div, .sg-arch.wide img { border-radius: 50% 50% 0 0 / 18% 18% 0 0; } .sg-arch.wide { max-width: 560px; } .sg-arch.wide + .sg-tiles { max-width: 578px; }
+  .sg-arch { max-width: 340px; margin: 0 auto; padding: 8px 8px 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg,#e3d6b9,#cbb991); border: 1px solid #b9a67c; border-bottom: 0; }
+  .sg-arch > div { padding: 5px; border-radius: 999px 999px 0 0; background: linear-gradient(135deg,#f3dc93,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4); }
+  .sg-arch img { display: block; width: 100%; border-radius: 999px 999px 0 0; }
+  .sg-arch + .sg-tiles { max-width: 358px; margin: 0 auto 10px; height: 22px; background-size: 22px 22px; }
+  .sg-phrase { font-family: 'IM Fell English', Georgia, serif; font-size: 26px; color: var(--ink); margin-top: 6px; }
+  .sg-blank { display: inline-block; min-width: 120px; border-bottom: 2px dashed var(--gold); color: var(--muted); }
+  .sg-blank.filled { border-bottom-color: transparent; color: var(--red); }
+  .sg-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+  .sg-opts button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px; color: var(--ink); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 16px; cursor: pointer; }
+  .sg-opts button:hover { border-color: var(--gold); background: var(--lime); }
+  .sg-opts button.right { background: var(--green); color: #fff; border-color: var(--green); }
+  .sg-opts button.wrong { border-color: var(--red); color: var(--red); text-decoration: line-through; }
+  .sg-fb { min-height: 22px; font-size: 15px; line-height: 1.45; margin-top: 8px; }
+  .sg-fb.ok { color: #1e8a3c; font-weight: 700; } .sg-fb.no { color: var(--red); }
+  .sg-look { margin: 14px auto 2px; max-width: 620px; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 16px; font-size: 16px; color: var(--ink); text-align: left; }
+  .sg-look summary { cursor: pointer; color: var(--blue); font-weight: 600; } .sg-look summary::marker { color: var(--gold); }
+  .sg-foot { background: var(--wood) !important; border-top: 3px solid var(--gold) !important; }
+  .sg-plaza { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); }
+  @media (max-width: 640px) { .sg-pend { display: none; } .sg-brand { left: 22px; } }
+  @media (max-width: 640px) {
+    .sg-band { height: 200px; } .sg-titlecard { margin: -70px 12px 0; } .sg-titlein { padding: 30px 14px 12px; } .sg-title { font-size: 34px; }
+    .sg-card { padding: 18px 16px; } .sg-h3 { font-size: 24px !important; }
+  }
+</style>
 </head>
 <body>
 <div class="canvas-frame">
 
-<div data-ra-skip style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SPANISH 1 <span style="font-size:22px;">&#127758;</span></div>
+<div class="sg-hero" data-ra-skip>
+  <div class="sg-ceiling"></div>
+  <div class="sg-band"><div class="sg-brand"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt=""><span><b>Optima Academy Online</b><small>An Education Experience Company</small></span></div></div>
+  <div class="sg-titlecard"><div class="sg-titlein">
+    <div class="sg-kick">Spanish 1 &nbsp;&#10070;&nbsp; M&oacute;dulo 8 &middot; La m&uacute;sica y las fiestas</div>
+    <div class="sg-where">Lesson 8.02 &middot; Day 2 of 8</div>
+    <h1 class="sg-title">&iquest;Qu&eacute; est&aacute; pasando?</h1>
+    <div class="sg-sub">What's Happening Right Now &middot; about 50 minutes</div>
+    <svg class="sg-flourish" viewBox="0 0 340 30" fill="none" stroke="#b8892e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M150 15 C 120 15, 92 5, 66 12 C 50 17, 44 25, 34 23 C 25 21, 29 11, 38 13 C 45 15, 42 22, 35 21"/><path d="M190 15 C 220 15, 248 5, 274 12 C 290 17, 296 25, 306 23 C 315 21, 311 11, 302 13 C 295 15, 298 22, 305 21"/><path d="M170 6 L178 15 L170 24 L162 15 Z" fill="#b8892e" stroke="none"/><circle cx="154" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/><circle cx="186" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/></svg>
+  </div></div>
+  <div class="sg-caption">El cuadro del m&oacute;dulo: Diego Vel&aacute;zquez, <em>Los tres m&uacute;sicos</em> (<em>The Three Musicians</em>), about 1618</div>
+  <div class="sg-info"><div><span class="sg-il">Quarter / Module</span><span class="sg-iv">Q4 &middot; M&oacute;dulo 8</span><span class="sg-is">La m&uacute;sica y las fiestas</span></div><div><span class="sg-il">Lesson</span><span class="sg-iv">Lesson 8.02 &middot; Day 2 of 8</span></div><div><span class="sg-il">Topic</span><span class="sg-iv">Verbos + progresivo (Set B)</span></div><div><span class="sg-il">Module Theme</span><span class="sg-iv">Music &amp; Celebration</span></div></div>
 </div>
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-
-<div data-ra-skip style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q4 &middot; M&oacute;dulo 8</div>
-        <div style="font-size: 12px; color: #666;">La m&uacute;sica y las fiestas</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 8.02 &middot; Day 2 of 8</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Verbos + progresivo (Set B)</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Music &amp; Celebration</div>
-    </div>
-</div>
-
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 8.02</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;"><span class="sol">&#9733;</span> &iquest;Qu&eacute; est&aacute; pasando? &mdash; What's Happening Right Now</div>
-        <div style="font-size: 16px; color: #666;">Lesson &middot; about 50 minutes</div>
-    </div>
-
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+    <div class="sg-card">
+        <div class="sg-kicker">TODAY'S FOCUS</div>
         <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">A few new verbs and comparison words &mdash; then your first new grammar: saying what's happening <em>this very second</em>.</div>
         <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">First you'll add <strong>Set B</strong>: two action verbs, <em>celebrar</em> (to celebrate) and <em>tocar</em> (to play), and the little words that compare: <em>m&aacute;s</em> (more), <em>menos</em> (less), <em>mejor</em> (better), <em>peor</em> (worse). Then you meet the <strong>present progressive</strong> &mdash; Spanish's way of saying &ldquo;I am <em>-ing</em>&rdquo; right now: <em>estar</em> + a verb ending in <strong>-ando</strong> or <strong>-iendo</strong>. <em>Estoy bailando</em> = &ldquo;I am dancing.&rdquo; You already own <em>estar</em> from earlier in the year &mdash; today you learn what to hang on the end of it. To finish, an <strong>ear-quiz</strong> on yesterday's music words &mdash; with your first progressive sentences as the bonus round.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div class="sg-card">
+        <div class="sg-kicker">BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
             <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
             <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> use <em>celebrar</em> (to celebrate) and <em>tocar</em> (to play), and the comparison words <em>m&aacute;s</em> (more), <em>menos</em> (less), <em>mejor</em> (better), <em>peor</em> (worse).</div>
@@ -144,9 +259,9 @@
     </div>
 
     <!-- PART 1 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9200; PART 1 &middot; PARA EMPEZAR <span class="pill-time">5 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Right this second&hellip;</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">I</span><span>PARA EMPEZAR</span><span class="pill-time">5 min</span></div>
+        <h3 class="sg-h3">Right this second&hellip;</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In English you say &ldquo;I <em>am reading</em> this lesson&rdquo; &mdash; not just &ldquo;I read.&rdquo; That &ldquo;am + -ing&rdquo; means it's happening <em>now</em>. Spanish does the same thing, and by the end of this page you'll build it yourself. Let's warm up.</p>
         <div class="optima-widget ow-reflect">
             <div class="widget-kicker">&#128173; QUICK CHECK-IN &middot; no wrong answer</div>
@@ -162,25 +277,25 @@
     </div>
 
     <!-- PART 2 · Set B -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; SET B &middot; VERBOS Y COMPARACIONES <span class="pill-time">11 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Two verbs, four comparison words</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">II</span><span>SET B &middot; VERBOS Y COMPARACIONES</span><span class="pill-time">11 min</span></div>
+        <h3 class="sg-h3">Two verbs, four comparison words</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Click <strong>&#128266;</strong> and say each one back. The two verbs are given in the infinitive (the &ldquo;to&hellip;&rdquo; form); the last four are comparison words you'll use tomorrow.</p>
         <ul class="vocab-list">
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-celebrar.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">celebrar</span><span class="v-en">to celebrate</span></li>
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-tocar.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">tocar</span><span class="v-en">to play (an instrument) / to touch</span></li>
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-mas.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">m&aacute;s</span><span class="v-en">more</span></li>
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-menos.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">menos</span><span class="v-en">less</span></li>
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-mejor.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">mejor</span><span class="v-en">better</span></li>
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-peor.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">peor</span><span class="v-en">worse</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-celebrar.mp3" aria-label="Escuchar">&#128266;</button><img class="v-pic" src="img/vocab/celebrar.jpg" alt="" loading="lazy"><span class="v-es">celebrar</span><span class="v-en">to celebrate</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-tocar.mp3" aria-label="Escuchar">&#128266;</button><img class="v-pic" src="img/vocab/tocar.jpg" alt="" loading="lazy"><span class="v-es">tocar</span><span class="v-en">to play (an instrument) / to touch</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-mas.mp3" aria-label="Escuchar">&#128266;</button><div class="v-pic v-sign" aria-hidden="true"><span class="sg-big">+</span><span class="sg-cap">plus</span></div><span class="v-es">m&aacute;s</span><span class="v-en">more</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-menos.mp3" aria-label="Escuchar">&#128266;</button><div class="v-pic v-sign" aria-hidden="true"><span class="sg-big">&minus;</span><span class="sg-cap">minus</span></div><span class="v-es">menos</span><span class="v-en">less</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-mejor.mp3" aria-label="Escuchar">&#128266;</button><div class="v-pic v-sign" aria-hidden="true"><span class="sg-big sg-emo">&#128077;</span></div><span class="v-es">mejor</span><span class="v-en">better</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-peor.mp3" aria-label="Escuchar">&#128266;</button><div class="v-pic v-sign" aria-hidden="true"><span class="sg-big sg-emo">&#128078;</span></div><span class="v-es">peor</span><span class="v-en">worse</span></li>
         </ul>
         <p style="font-size:14px;color:#6b7a99;margin:4px 0 0;">Note: <em>tocar</em> means &ldquo;to play&rdquo; only for instruments and music (<em>tocar la guitarra</em>). To play a sport or game you'll use <em>jugar</em>, which you met earlier this semester.</p>
     </div>
 
     <!-- PART 3 · The grammar, alone -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#129504; PART 3 &middot; EL PRESENTE PROGRESIVO <span class="pill-time">16 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">The recipe: <em>estar</em> + <em>-ando / -iendo</em></h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">III</span><span>EL PRESENTE PROGRESIVO</span><span class="pill-time">16 min</span></div>
+        <h3 class="sg-h3">The recipe: <em>estar</em> + <em>-ando / -iendo</em></h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The present progressive has two parts. Part one is <strong>estar</strong>, which you already conjugate. Part two is the <strong>present participle</strong> &mdash; take the verb, drop the ending, and add <strong>-ando</strong> (for <em>-ar</em> verbs) or <strong>-iendo</strong> (for <em>-er / -ir</em> verbs).</p>
         <table class="gtable">
             <thead><tr><th>Verb</th><th>Drop &amp; add</th><th>Participle</th><th>With estar</th></tr></thead>
@@ -189,6 +304,7 @@
                 <tr><td>cant<strong>ar</strong> (to sing)</td><td>&rarr; cant- + <span class="pron">ando</span></td><td>cantando</td><td>Est&aacute;n <strong>cantando</strong>.</td></tr>
                 <tr><td>com<strong>er</strong> (to eat)</td><td>&rarr; com- + <span class="pron">iendo</span></td><td>comiendo</td><td>Estamos <strong>comiendo</strong>.</td></tr>
                 <tr><td>escrib<strong>ir</strong> (to write)</td><td>&rarr; escrib- + <span class="pron">iendo</span></td><td>escribiendo</td><td>Est&aacute; <strong>escribiendo</strong>.</td></tr>
+                <tr><td>hac<strong>er</strong> (to do, to make)</td><td>&rarr; hac- + <span class="pron">iendo</span></td><td>haciendo</td><td>&iquest;Qu&eacute; est&aacute;s <strong>haciendo</strong>?</td></tr>
             </tbody>
         </table>
         <h3 style="font-size: 18px; color: #0e1c42; margin: 18px 0 8px 0;">Listen to it living in a sentence</h3>
@@ -218,9 +334,15 @@
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
+        <!-- ARMA LA FRASE (progresivo.js, 2026-12-02; voice = Valentina, Colombian, ElevenLabs) -->
+        <h3 style="font-size: 18px; color: #0e1c42; margin: 22px 0 8px 0;">&iexcl;Arma la frase! &middot; build it in two steps</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Ten sentences from the fiesta. For each one, first drag the form of <strong>estar</strong> that matches who is doing it into the gold box. Then drag in the ending: <strong>-ando</strong> for <em>-ar</em> verbs, <strong>-iendo</strong> for <em>-er / -ir</em> verbs. When the sentence is built, you&rsquo;ll hear it. Turn your sound on.</p>
+        <div class="progresivo" data-pg='{"audioBase":"../../audio/"}'></div>
         <div style="margin-top:16px;">
-            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">Your turn: how would you say <em>&ldquo;I am celebrating&rdquo;</em>? (Use <em>celebrar</em>.) Say it out loud, then reveal.</p>
-            <button class="reveal-btn">Reveal answer</button>
+            <p style="font-size:16px;color:#1a2340;margin-bottom:8px;">Your turn: how would you say <em>&ldquo;I am celebrating&rdquo;</em>? (Use <em>celebrar</em>.) Type it, then press <strong>Check</strong>.</p>
+            <p style="font-size:15px;color:#5f554a;margin:-4px 0 8px;">Words you need: <em>estoy</em> = I am (right now) &middot; <em>celebrar</em> &rarr; <em>celebrando</em></p>
+            <div data-mw-added class="mw-box" style="margin:6px 0"><span class="mw-prompt" style="display:inline-block;min-width:150px;margin-right:8px;font-size:16px;color:#1a2340">“I am celebrating.”</span><textarea class="mw-answer" rows="1" lang="es" spellcheck="false" autocapitalize="off" data-mw-gate="l8-02-r1" data-hints="[[&quot;\\bcelebr(e|ie)ndo\\b&quot;, &quot;celebrar is an -ar verb: celebr + ando.&quot;], [&quot;\\bcelebro\\b&quot;, &quot;Happening right now: estoy + celebrando.&quot;], [&quot;\\b(estas|esta|estamos|estan)\\b&quot;, &quot;\&quot;I am\&quot; = estoy.&quot;], [&quot;\\bsoy\\b&quot;, &quot;Happening now uses estar, not ser: estoy.&quot;], [&quot;^(?!.*\\bestoy\\b)&quot;, &quot;Start with \&quot;I am\&quot;: estoy.&quot;], [&quot;^(?!.*\\bcelebrando\\b)&quot;, &quot;celebrar becomes celebrando.&quot;]]" data-hint-else="Almost. Estoy + celebrando." data-answer="Estoy celebrando || Yo estoy celebrando" aria-label="“I am celebrating.”" placeholder="Type it, then press Check" style="width:100%;max-width:520px;font-size:16px;padding:6px 8px;border:1px solid #9aa6b2;border-radius:4px;font-family:inherit;vertical-align:middle;resize:vertical"></textarea></div><div data-mw-added class="mw-acc" data-ra-skip style="margin:6px 0 4px;background:#FFFFFF;border:1px dashed #9FB3CC;border-radius:8px;padding:5px 12px 8px;max-width:560px"><span style="display:block;font-size:12.5px;color:#41506b;font-style:italic">Accents are part of the word. Click in a box, then click a letter to add it.</span><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&uuml;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iquest;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&iexcl;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Aacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Eacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Iacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Ntilde;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Oacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uacute;</button><button type="button" style="min-width:34px;font-size:18px;padding:3px 8px;margin:3px 4px 0 0;border:1px solid #b9c4d8;background:#fff;border-radius:5px;cursor:pointer;color:#0E1C42">&Uuml;</button></div>
+            <button class="reveal-btn" data-mw-gate="l8-02-r1">Reveal answer</button>
             <div class="reveal-body"><strong>Estoy celebrando.</strong> <em>Celebrar</em> is an <em>-ar</em> verb &rarr; drop <em>-ar</em>, add <em>-ando</em>; pair it with <em>estoy</em> for &ldquo;I.&rdquo;</div>
         </div>
         <div class="opt-strip">
@@ -230,15 +352,15 @@
     </div>
 
     <!-- PART 1 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9200; PART 4 &middot; REPASO DE O&Iacute;DO <span class="pill-time">5 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Warm up your ear</h3>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">IV</span><span>REPASO DE O&Iacute;DO</span><span class="pill-time">5 min</span></div>
+        <h3 class="sg-h3">Warm up your ear</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Before the ear-quiz, remind your brain what these sound like. Click each <strong>&#128266;</strong>, say it back, and picture its meaning &mdash; no reading the English until you've guessed.</p>
         <ul class="vocab-list">
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-la-cumbia.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">la cumbia</span><span class="v-en">cumbia (music &amp; dance)</span></li>
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-el-tambor.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">el tambor</span><span class="v-en">drum</span></li>
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-el-concierto.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">el concierto</span><span class="v-en">concert</span></li>
-            <li class="vocab-item"><button class="say" data-audio="vocab/s2-el-disfraz.mp3" aria-label="Escuchar">&#128266;</button><span class="v-es">el disfraz</span><span class="v-en">costume</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-la-cumbia.mp3" aria-label="Escuchar">&#128266;</button><img class="v-pic" src="img/vocab/la-cumbia.jpg" alt="" loading="lazy"><span class="v-es">la cumbia</span><span class="v-en">cumbia (music &amp; dance)</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-el-tambor.mp3" aria-label="Escuchar">&#128266;</button><img class="v-pic" src="img/vocab/el-tambor.jpg" alt="" loading="lazy"><span class="v-es">el tambor</span><span class="v-en">drum</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-el-concierto.mp3" aria-label="Escuchar">&#128266;</button><img class="v-pic" src="img/vocab/el-concierto.jpg" alt="" loading="lazy"><span class="v-es">el concierto</span><span class="v-en">concert</span></li>
+            <li class="vocab-item"><button class="say" data-audio="vocab/s2-el-disfraz.mp3" aria-label="Escuchar">&#128266;</button><img class="v-pic" src="img/vocab/el-disfraz.jpg" alt="" loading="lazy"><span class="v-es">el disfraz</span><span class="v-en">costume</span></li>
         </ul>
         <div class="optima-widget ow-reflect">
             <div class="widget-kicker">&#128173; QUICK CHECK-IN &middot; no wrong answer</div>
@@ -246,7 +368,7 @@
             <div class="widget-options">
                 <button data-response="Good to name it. The music words all show up in the ear-quiz below &mdash; give them an extra listen.">The music &amp; fiesta words</button>
                 <button data-response="Makes sense &mdash; you only met the progressive today. Tomorrow's spiral lines up preterite and progressive side by side &mdash; that's your fix.">Past vs. happening-now</button>
-                <button data-response="Fair &mdash; the comparison frames are tomorrow's lesson, and the Day 5 production task brings them back. Watch for m&aacute;s&hellip;que and tan&hellip;como there.">The comparatives</button>
+                <button data-response="Fair &mdash; the comparison frames are tomorrow's lesson, and the Lesson 8.05 writing task brings them back. Watch for m&aacute;s&hellip;que and tan&hellip;como there.">The comparatives</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
@@ -254,10 +376,10 @@
     </div>
 
     <!-- PART 2 · Ear-quiz -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127911; PART 5 &middot; PRUEBA DE O&Iacute;DO <span class="pill-time">11 min</span></div>
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 8px 0;">Ear-quiz: what did you hear?</h3>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Press <strong>&#128266;</strong> to hear a word (replay as often as you like), then pick its meaning. This is the interpretive-listening skill the Day-8 quiz will test.</p>
+    <div class="sg-card">
+        <div class="sg-part"><span class="sg-num">V</span><span>PRUEBA DE O&Iacute;DO</span><span class="pill-time">11 min</span></div>
+        <h3 class="sg-h3">Ear-quiz: what did you hear?</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Press <strong>&#128266;</strong> to hear a word (replay as often as you like), then pick its meaning. This is the listening skill the module's Grammar Quiz will test.</p>
 
         <div class="optima-widget ow-eval" data-fb-pre="¡Correcto! (Correct!) " data-fb-suf=" — that’s the one." data-fb-no="Not quite — try the other option and think about the English meaning.">
             <div class="widget-kicker">&#127911; LISTEN &middot; then choose the meaning</div>
@@ -327,40 +449,59 @@
 
     <div class="culture-box">
         <div style="font-size:11px;color:#9a7b1e;letter-spacing:.4px;margin-bottom:6px;">&#127925; CULTURA &middot; EL MARIACHI</div>
-        <div style="font-size:18px;color:#0e1c42;margin-bottom:6px;"><strong>La m&uacute;sica que representa a M&eacute;xico</strong></div>
-        <p style="font-size:16px;color:#1a2340;line-height:1.6;margin:0;">El <strong>mariachi</strong> naci&oacute; en el estado de <strong>Jalisco</strong> y hoy es un s&iacute;mbolo de M&eacute;xico en todo el mundo. Un grupo de mariachi lleva <em>guitarras</em>, violines, trompetas y el <em>guitarr&oacute;n</em> (un bajo grande). En 2011 la UNESCO lo declar&oacute; Patrimonio de la Humanidad. En una fiesta mexicana, cuando el mariachi <em>est&aacute; tocando</em>, todos cantan.</p>
-        <p style="font-size:14px;color:#1a2340;line-height:1.6;margin:8px 0 0;"><strong>Glosario:</strong> <em>naci&oacute;</em> (was born) &middot; <em>estado</em> (state) &middot; <em>s&iacute;mbolo</em> (symbol) &middot; <em>representa</em> (represents) &middot; <em>grupo</em> (group) &middot; <em>lleva</em> (has, carries) &middot; <em>violines</em> (violins) &middot; <em>trompetas</em> (trumpets) &middot; <em>bajo</em> (bass) &middot; <em>lo declar&oacute;</em> (declared it) &middot; <em>Patrimonio de la Humanidad</em> (World Heritage)</p>
+        <div style="font-size:18px;color:#0e1c42;margin-bottom:6px;"><strong>The music that stands for Mexico</strong></div>
+        <p style="font-size:16px;color:#1a2340;line-height:1.6;margin:0;">The <strong>mariachi</strong> was born in the state of <strong>Jalisco</strong>, and today it is a symbol of Mexico all over the world. A mariachi band plays <em>guitarras</em>, violins, trumpets and the <em>guitarr&oacute;n</em> (a big bass guitar). In 2011 UNESCO named it part of humanity&rsquo;s cultural heritage. At a Mexican fiesta, when the mariachi <em>est&aacute; tocando</em> (is playing), everyone sings along.</p>
     </div>
 
     <!-- Look ahead -->
-    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+    <div class="sg-card">
+        <div class="sg-kicker">WHAT YOU'LL DO NEXT</div>
         <div style="display: flex; align-items: flex-start; gap: 14px;">
             <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
             <div>
                 <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Continue to Lesson 8.03</strong></div>
-                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Tomorrow is the core grammar day: you'll firm up the present progressive and add <strong>comparatives</strong> &mdash; <em>m&aacute;s / menos&hellip; que</em>, the irregulars <em>mejor / peor</em>, and <em>tan&hellip; como</em> (as&hellip;as). Graded work begins on Day 6; this week is for building the habit.</div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Tomorrow is the core grammar day: you'll firm up the present progressive and add <strong>comparatives</strong> &mdash; <em>m&aacute;s / menos&hellip; que</em>, the irregulars <em>mejor / peor</em>, and <em>tan&hellip; como</em> (as&hellip;as). This module's graded work is assigned in Canvas when the module starts; you should complete it while M&oacute;dulo 8 is open. This first week of M&oacute;dulo 8 is for building the habit.</div>
             </div>
         </div>
     </div>
 
-    <div class="markdone">
-        <div class="lbl">&#9989; BEFORE YOU LEAVE</div>
-        <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then say two sentences out loud about what's happening around you right now, each built as <em>estar</em> + a verb ending in <em>-ando</em> or <em>-iendo</em>.</div>
+    <style id="leave-box">/* big Before-you-leave box, David 2026-12-07 */
+      .leave { background:#EAF6EE; border:3px solid #2A9D5C; border-radius:12px; padding:22px 26px 24px; margin:28px 0 24px; box-shadow:0 4px 14px rgba(26,107,61,.15); }
+      .leave h3 { font-size:28px; color:#1A6B3D; margin:0 0 14px; letter-spacing:.02em; }
+      .leave .step { display:flex; gap:14px; align-items:flex-start; margin:0 0 16px; }
+      .leave .num { flex:0 0 40px; height:40px; border-radius:50%; background:#2A9D5C; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+      .leave .txt { font-size:19px; line-height:1.55; color:#1a2340; }
+      .leave .txt b.big { font-size:22px; }
+      .leave .foot { font-size:18px; line-height:1.55; color:#1a2340; margin:4px 0 6px 54px; }
+      .leave .shot { margin:12px 0 4px; display:inline-block; position:relative; padding:10px 14px; background:#fff; border:2px dashed #2A9D5C; border-radius:10px; }
+      .leave .shot img { display:block; width:440px; max-width:100%; height:auto; }
+      .leave .ring { position:absolute; left:calc(14px + 1%); top:6px; width:calc(62% - 6px); height:calc(100% - 12px); border:4px solid #d62828; border-radius:12px; animation:leavepulse 1.4s ease-in-out infinite; }
+      @keyframes leavepulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.45; transform:scale(1.04); } }
+      .leave .down { font-size:34px; line-height:1; color:#d62828; text-align:center; margin-top:6px; animation:leavebob 1.2s ease-in-out infinite; }
+      @keyframes leavebob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(7px); } }
+    </style>
+    <div class="markdone leave" role="region" aria-label="Before you leave">
+        <h3>&#9989; Before you leave</h3>
+        <div class="step"><div class="num">1</div><div class="txt"><b>Say it with the speaker.</b> Play the &#128266; sentences on this page one at a time and repeat each one out loud right after the voice.</div></div>
+        <div class="step"><div class="num">2</div><div class="txt"><b class="big">Click &ldquo;Mark as done&rdquo; in Canvas.</b> It is <b>not</b> on this lesson: scroll down <b>below this lesson</b>. At the <b>bottom right</b>, next to <b>Next</b>, click this button:<br>
+            <span class="shot"><img src="../../img/canvas-mark-as-done.png" alt="Canvas's Mark as done button, a grey button with an empty circle, just to the left of the Next button"><span class="ring" aria-hidden="true"></span></span><br>
+            When the circle turns into a <b>check mark (&#10003; Done)</b>, Canvas has recorded this lesson. If it doesn&rsquo;t, your lesson does not count as finished.</div></div>
+        <div class="down" aria-hidden="true">&#9660; &#9660; &#9660;</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; &iexcl;LO EST&Aacute;S LOGRANDO&#33; (You're getting it!)</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You just built your first &ldquo;happening-now&rdquo; sentences in Spanish. Notice the title of this box &mdash; <em>logrando</em> is the very grammar you learned today. <em>&iexcl;Hasta ma&ntilde;ana!</em> (See you tomorrow!)</p>
+    <div class="sg-card">
+        <div class="sg-kicker">&iexcl;EST&Aacute;S APRENDIENDO&#33; (You're learning!)</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You just built your first &ldquo;happening-now&rdquo; sentences in Spanish. Notice the title of this box &mdash; <em>est&aacute;s aprendiendo</em> is the very grammar you learned today. <em>&iexcl;Hasta ma&ntilde;ana!</em> (See you tomorrow!)</p>
     </div>
 
 </div>
 
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Lesson Page</div>
+<img class="sg-plaza" src="../../img/siglo/plaza-sevilla.jpg" alt="The Plaza de San Francisco in Seville around 1850">
+<div class="sg-tiles"></div>
+<div class="sg-foot" style="padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #e9d39a;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 8.02 &middot; Verbos + presente progresivo</div>
-    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company &middot; Plaza de San Francisco, Sevilla, c. 1850 (all public domain)</div>
 </div>
 
 </div>
@@ -469,6 +610,9 @@
 })();
 </script>
 <script defer src="../../shared/read-aloud/read-aloud.js?target=es"></script>
+<!-- mywork -->
+<script src="../../my-work.js"></script>
+<script src="../../progresivo.js"></script>
 <style id="big-tables">/* bigger tables for visibility, 2026-11-10 */
 .gtable, .conj-table, .exam-map { font-size:18px; }
 .gtable th, .conj-table th, .exam-map th { font-size:18px; padding:11px 14px; }

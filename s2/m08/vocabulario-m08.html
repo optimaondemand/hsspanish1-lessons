@@ -59,100 +59,318 @@
     .gualda .g { flex:2; background:#C79A1E; }
     .sol { color:#C79A1E; font-style:normal; }
     .tablewrap { overflow-x:auto; }
+    /* --- flip-card study widget (M8 vocabulario, converted from the glossary table 2026-11-24 to match M1-M6) --- */
+    .flip-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin:16px 0 4px; }
+    .flip-card { perspective:1000px; cursor:pointer; outline:none; }
+    .flip-card:focus-visible .flip-front { box-shadow:0 0 0 3px #55C8E8; }
+    .flip-inner { position:relative; width:100%; min-height:130px; transition:transform .5s; transform-style:preserve-3d; }
+    .flip-card.flipped .flip-inner { transform:rotateY(180deg); }
+    .flip-face { position:absolute; inset:0; -webkit-backface-visibility:hidden; backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border-radius:10px; padding:16px; text-align:center; }
+    .flip-front { background:linear-gradient(135deg,#E8F6FB 0%,#F4F9FC 100%); border:1px solid #C5DCE5; border-top:3px solid #2196D0; }
+    .flip-back { background:#0E1C42; border:1px solid #0E1C42; transform:rotateY(180deg); }
+    .flip-es { font-size:21px; font-weight:600; color:#0E1C42; line-height:1.25; }
+    .flip-en { font-size:20px; font-weight:600; color:#ffffff; line-height:1.3; }
+    .flip-hint { font-size:11px; letter-spacing:.3px; }
+    .flip-front .flip-hint { color:#6b7a99; }
+    .flip-back .flip-hint { color:#9fb3d1; }
+    .flip-note { font-size:13px; line-height:1.35; color:#f3dfd9; }
+    .canvas-frame .flip-grid.has-art .flip-inner { min-height:400px; }
+    .flip-back .pron { color:#f6e3a4 !important; font-weight:700; }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ---- Siglo de Oro skin ---- */
+  :root { --ink:#2a1f16; --red:#8e1b2c; --red-dk:#6f1422; --gold:#b8892e; --gold-lt:#e9d39a; --blue:#1d4e8f; --wood:#3a2414;
+          --lime:#f7f1e3; --paper:#efe6d2; --rule:#ddcba4; --muted:#5f554a; --green:#2f6b4f; }
+  body { background: var(--paper) url(../../img/siglo/paper.jpg) repeat; }
+  .canvas-frame { background: #fffdf7; box-shadow: 0 6px 28px rgba(60,40,10,.18); }
+  .sg-fell, .sg-h3, .sg-title, .sg-tlabel, .v-es, .assess-title { font-family: 'IM Fell English', Garamond, Georgia, serif; }
+  /* ceiling + tiles */
+  .sg-ceiling { height: 40px; background: var(--wood) url(../../img/siglo/artesonado.svg) repeat-x; background-size: 67px 40px; }
+  .sg-tiles { height: 30px; background: #f4ecd8 url(../../img/siglo/azulejo.svg) repeat-x; background-size: 30px 30px; border-top: 3px solid var(--blue); border-bottom: 3px solid var(--blue); }
+  /* hero */
+  .sg-hero { position: relative; }
+  .sg-band { height: 340px; background: url(img/m8-hero.jpg) center 20% / cover; position: relative; }
+  .sg-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,15,8,.55) 0%, rgba(25,15,8,0) 40%, rgba(255,253,247,0) 70%, #fffdf7 100%); }
+  .sg-pend { position: absolute; top: -2px; z-index: 1; display: flex; gap: 8px; } .sg-pend img { width: 150px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .sg-pend.l { left: 22px; } .sg-pend.r { right: 22px; }
+  .sg-brand { position: absolute; z-index: 1; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; letter-spacing: .04em; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .sg-brand img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 3px; box-sizing: border-box; }
+  .sg-brand b { font-weight: 600; display: block; } .sg-brand small { display: block; font-size: 11.5px; letter-spacing: .06em; opacity: .92; }
+  .sg-titlecard { position: relative; z-index: 2; max-width: 700px; margin: -130px auto 0; padding: 7px; border-radius: 360px 360px 4px 4px / 150px 150px 4px 4px;
+      background: linear-gradient(135deg,#f3dc93 0%,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4 100%); box-shadow: 0 10px 26px rgba(40,20,5,.3); }
+  .sg-titlein { background: var(--lime) url(../../img/siglo/paper.jpg) repeat; border-radius: 354px 354px 2px 2px / 144px 144px 2px 2px; padding: 42px 30px 16px; text-align: center; }
+  .sg-kick { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-where { display: inline-block; margin: 8px 0 0; padding: 3px 14px; border: 1px solid var(--rule); border-radius: 999px; background: #fffdf7; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
+  .sg-title { font-family: 'IM Fell English SC', Garamond, Georgia, serif; font-size: 46px; line-height: 1.08; color: var(--red); margin: 8px 0 2px; font-weight: 400; }
+  .sg-title .sol { color: var(--gold); } .sg-title .dg { font-family: 'IM Fell English', Georgia, serif; }
+  .sg-sub { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 19px; color: var(--muted); }
+  .sg-flourish { display: block; margin: 10px auto 2px; width: 340px; max-width: 80%; height: auto; }
+  .sg-caption { text-align: center; font-size: 13px; color: var(--muted); padding: 10px 16px 0; font-style: italic; }
+  .sg-info { display: flex; flex-wrap: wrap; margin: 14px 34px 0; background: var(--lime); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--blue); border-radius: 4px; }
+  .sg-info > div { flex: 1 1 150px; padding: 10px 16px; border-right: 1px solid var(--rule); }
+  .sg-info > div:last-child { border-right: 0; }
+  .sg-il { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 3px; }
+  .sg-iv { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .sg-is { display: block; font-family: 'IM Fell English', Garamond, Georgia, serif; font-style: italic; font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) { .sg-info { margin: 12px 12px 0; } }
+  /* cards */
+  .sg-card { position: relative; background: #fffdf7; border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: 4px; padding: 22px 26px; margin: 0 0 36px; box-shadow: 0 1px 4px rgba(60,40,10,.07); }
+  .sg-card + .sg-card::before { content: ''; position: absolute; top: -32px; left: 50%; width: 22px; height: 26px; transform: translateX(-50%); background: url(../../img/siglo/campana.svg) center / contain no-repeat; }
+  .sg-kicker { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; font-weight: 700; }
+  .sg-part { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .sg-num { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IM Fell English SC', Georgia, serif;
+      font-size: 21px; letter-spacing: 0; color: var(--red); background: radial-gradient(circle, #fffdf7 58%, transparent 60%), linear-gradient(135deg,#f3dc93,#c99a38 40%,#8a6119 60%,#f6e3a4); }
+  .sg-h3 { font-size: 29px !important; font-weight: 400; color: var(--ink) !important; margin: 4px 0 10px !important; line-height: 1.15; }
+  .pill-time { background: transparent; color: var(--red); border: 1px solid var(--red); letter-spacing: .05em; font-weight: 600; }
+  .vocab-item { background: var(--lime); border-color: var(--rule); border-left: 4px solid var(--blue); }
+  .v-es { color: var(--ink); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 23px; font-weight: 700; line-height: 1.25; min-width: 200px; } .v-en { color: #1a2340; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.35; }
+  .v-pic { flex: 0 0 auto; width: 240px; height: 180px; object-fit: cover; border-radius: 2px; border: 3px solid #c7922c; outline: 1px solid #e9d39a; outline-offset: -5px; background: #3b2a1a; box-shadow: 0 2px 6px rgba(0,0,0,.25); } .vocab-item:has(.v-pic) { gap: 16px; padding: 12px 16px; } @media (max-width: 640px) { .vocab-item:has(.v-pic) { flex-wrap: wrap; } .vocab-item .v-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
+  .say { background: var(--blue); border-radius: 50%; min-width: 40px; width: 40px; height: 40px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold-lt); }
+  .say:hover { background: #163d70; } .say.playing { background: var(--gold); }
+  .reveal-btn, .rep-btn, .rep-check, .go-btn { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; padding: 9px 20px !important; color: #fff !important; }
+  .reveal-btn:hover, .rep-btn:hover, .rep-check:hover { background: var(--red-dk) !important; }
+  .optima-widget { background: #fffdf7; border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 4px; }
+  .widget-kicker { color: var(--blue); letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; }
+  .widget-question { color: var(--ink); }
+  .widget-options button { border-color: var(--rule); border-radius: 999px; color: var(--ink); }
+  .widget-options button:hover { background: var(--lime); border-color: var(--gold); }
+  .widget-options button.correct, .widget-options button.correct:hover { background: #2A9D5C; color: #fff; border-color: #2A9D5C; }
+  .widget-options button.incorrect, .widget-options button.incorrect:hover { background: #C0392B; color: #fff; border-color: #C0392B; }
+  .widget-options button.selected:hover { background: var(--ink); color: #fff; }
+  .widget-options button.selected { background: var(--ink); border-color: var(--ink); }
+  .widget-feedback, .rep-fb { border-left-color: var(--gold); background: var(--lime); }
+  .widget-reset { border-color: var(--red); color: var(--red); border-radius: 999px; } .widget-reset:hover { background: #fbf3f2; }
+  .widget-feedback.fb-ok > strong:first-child { color: #1e8a3c; font-weight: 800; font-size: 16px; }
+  .widget-feedback.fb-ok > strong:first-child::before { content: "\2713 "; }
+  .rep-input { border-color: var(--rule); border-bottom: 2px solid var(--gold); border-radius: 4px; font-family: 'IM Fell English', Georgia, serif; font-size: 18px; color: var(--ink); }
+  .gtable th, .conj-table th { background: var(--red); color: #fff; font-family: 'IM Fell English SC', Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: .03em; }
+  .gtable td, .conj-table td { border-color: var(--rule); }
+  .gtable tr:nth-child(even) td { background: #fbf6ea; } .conj-table td.subj { background: var(--lime); }
+  .gtable.big th { font-size: 22px; letter-spacing: .02em; padding-top: 11px; padding-bottom: 11px; } .gtable.big td { font-size: 18px; padding-top: 12px; padding-bottom: 12px; } .gtable.big .pron { font-size: 19px; }
+  .pron { color: var(--red); }
+  .opt-strip { background: var(--lime); border: 1px dashed var(--gold); }
+  .culture-box { background: #fbf5e8; border-color: var(--rule); border-left: 5px solid var(--blue); }
+  .virtue-box { background: #fbf3f2; border-color: #e5c9c9; border-left: 5px solid var(--red); }
+  .markdone { background: #f1f7f3; border-color: var(--green); border-radius: 4px; }
+  .acc-bank { border-color: var(--gold); background: var(--lime); }
+  .flip-front { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 6px; }
+  .flip-back { background: var(--red) !important; border: 1px solid var(--red-dk) !important; border-radius: 6px; }
+  .flip-es { font-family: 'IM Fell English', Georgia, serif; font-weight: 400 !important; font-size: 25px !important; color: var(--ink) !important; }
+  .flip-en { font-family: 'Segoe UI', system-ui, sans-serif; font-style: normal; font-weight: 700 !important; font-size: 22px !important; line-height: 1.25; color: #fff !important; }
+  .flip-back .flip-hint { color: #f3dfd9 !important; }
+  /* flashcards with a painting on the back (Vocabulario) */
+  .flip-grid.has-art { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .flip-grid.has-art .flip-inner { min-height: 300px; }
+  .flip-grid.has-art .flip-back { justify-content: flex-start; gap: 6px; padding: 10px 10px 8px; }
+  .flip-grid.has-art .flip-back:not(:has(.flip-pic)) { justify-content: center; }
+  .flip-pic { position: relative; display: block; width: 100%; }
+  .flip-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 3px solid #d7ad4c; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .flip-sign { display: flex; align-items: center; justify-content: center; background: #fffdf7; color: #0e1c42; font: bold 96px/1 Georgia, serif; }
+  .flip-sign.emo { font-family: "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif; font-size: 84px; }
+  .flip-arrow { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 26px; font-weight: 700;
+      line-height: 38px; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.4); }
+  .flip-credit { font-size: 11.5px; line-height: 1.3; color: #f3dfd9; font-style: italic; }
+  .flip-credit em { font-style: normal; }
+  .sg-credits { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--ink); } .flip-card:focus-visible .flip-front { box-shadow: 0 0 0 3px var(--gold) !important; }
+  .rep-block { background: var(--lime) !important; border-color: var(--rule) !important; border-left: 4px solid var(--blue) !important; border-radius: 4px !important; }
+  .mw-acc { background: var(--lime) !important; border: 1px dashed var(--gold) !important; }
+  .mw-acc button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; background: #fffdf7 !important; border-radius: 6px !important; }
+  .mw-acc button:hover { background: #fff !important; border-color: var(--gold) !important; }
+  .assess-card { background: #fffdf7; border: 1px solid var(--rule); border-top: 4px solid var(--red); border-radius: 4px; }
+  .assess-title { font-size: 27px !important; color: var(--ink); }
+  .mw-check { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* "All Your Work" card: same function, Siglo de Oro look (my-work.js sets inline styles, hence !important) */
+  .mw-save { background: var(--lime) !important; border: 1px solid var(--rule) !important; border-top: 3px solid var(--gold) !important; border-radius: 4px !important;
+      outline: 1px solid var(--gold-lt); outline-offset: -7px; padding: 26px 30px 22px !important; box-shadow: 0 4px 16px rgba(60,40,10,.10) !important; }
+  .mw-save > div[style*="font-size:22px"] { font-family: 'IM Fell English SC', Georgia, serif; font-size: 30px !important; font-weight: 400 !important; color: var(--red) !important; }
+  .mw-save p { color: var(--muted) !important; }
+  .mw-save .mw-name { border: 1.5px solid var(--rule) !important; border-bottom: 2px solid var(--gold) !important; border-radius: 4px !important; background: #fffdf7 !important; font-family: 'IM Fell English', Georgia, serif; font-size: 20px !important; color: var(--ink); }
+  .mw-save .mw-copy { background: #fff !important; color: var(--red) !important; border: 1.5px solid var(--red) !important; border-radius: 999px !important; }
+  .mw-save .mw-pdf { background: var(--red) !important; border-radius: 999px !important; border-bottom: 3px solid var(--gold) !important; }
+  /* En el cuadro */
+  .sg-cuadro { margin: 4px 0 6px; padding: 18px 20px 14px; background: linear-gradient(180deg, var(--lime), #fffdf7); border: 1px solid var(--rule); border-radius: 4px; text-align: center; }
+  .sg-tlabel { font-size: 27px; font-style: italic; color: var(--ink); }
+  .sg-cuadro p { font-size: 17px; color: var(--ink); line-height: 1.6; margin: 8px auto 12px; max-width: 640px; }
+  .sg-arch.wide, .sg-arch.wide > div, .sg-arch.wide img { border-radius: 50% 50% 0 0 / 18% 18% 0 0; } .sg-arch.wide { max-width: 560px; } .sg-arch.wide + .sg-tiles { max-width: 578px; }
+  .sg-arch { max-width: 340px; margin: 0 auto; padding: 8px 8px 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg,#e3d6b9,#cbb991); border: 1px solid #b9a67c; border-bottom: 0; }
+  .sg-arch > div { padding: 5px; border-radius: 999px 999px 0 0; background: linear-gradient(135deg,#f3dc93,#c99a38 28%,#8a6119 50%,#d7ad4c 72%,#f6e3a4); }
+  .sg-arch img { display: block; width: 100%; border-radius: 999px 999px 0 0; }
+  .sg-arch + .sg-tiles { max-width: 358px; margin: 0 auto 10px; height: 22px; background-size: 22px 22px; }
+  .sg-phrase { font-family: 'IM Fell English', Georgia, serif; font-size: 26px; color: var(--ink); margin-top: 6px; }
+  .sg-blank { display: inline-block; min-width: 120px; border-bottom: 2px dashed var(--gold); color: var(--muted); }
+  .sg-blank.filled { border-bottom-color: transparent; color: var(--red); }
+  .sg-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+  .sg-opts button { font-family: 'IM Fell English', Georgia, serif; font-size: 20px; color: var(--ink); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 16px; cursor: pointer; }
+  .sg-opts button:hover { border-color: var(--gold); background: var(--lime); }
+  .sg-opts button.right { background: var(--green); color: #fff; border-color: var(--green); }
+  .sg-opts button.wrong { border-color: var(--red); color: var(--red); text-decoration: line-through; }
+  .sg-fb { min-height: 22px; font-size: 15px; line-height: 1.45; margin-top: 8px; }
+  .sg-fb.ok { color: #1e8a3c; font-weight: 700; } .sg-fb.no { color: var(--red); }
+  .sg-look { margin: 14px auto 2px; max-width: 620px; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 16px; font-size: 16px; color: var(--ink); text-align: left; }
+  .sg-look summary { cursor: pointer; color: var(--blue); font-weight: 600; } .sg-look summary::marker { color: var(--gold); }
+  .sg-foot { background: var(--wood) !important; border-top: 3px solid var(--gold) !important; }
+  .sg-plaza { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); }
+  @media (max-width: 640px) { .sg-pend { display: none; } .sg-brand { left: 22px; } }
+  @media (max-width: 640px) {
+    .sg-band { height: 200px; } .sg-titlecard { margin: -70px 12px 0; } .sg-titlein { padding: 30px 14px 12px; } .sg-title { font-size: 34px; }
+    .sg-card { padding: 18px 16px; } .sg-h3 { font-size: 24px !important; }
+  }
 </style>
 </head>
 <body>
 <div class="canvas-frame">
 
-<div data-ra-skip style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SPANISH 1 <span style="font-size:22px;">&#127758;</span></div>
+<div class="sg-hero" data-ra-skip>
+  <div class="sg-ceiling"></div>
+  <div class="sg-band"><div class="sg-brand"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt=""><span><b>Optima Academy Online</b><small>An Education Experience Company</small></span></div></div>
+  <div class="sg-titlecard"><div class="sg-titlein">
+    <div class="sg-kick">Spanish 1 &nbsp;&#10070;&nbsp; M&oacute;dulo 8 &middot; La m&uacute;sica y las fiestas</div>
+    <div class="sg-where">Vocabulario &middot; M&oacute;dulo 8</div>
+    <h1 class="sg-title">Vocabulario &middot; M&oacute;dulo <span class="dg">8</span></h1>
+    <div class="sg-sub">Study cards &middot; tap a card to flip, tap &#128266; to hear it</div>
+    <svg class="sg-flourish" viewBox="0 0 340 30" fill="none" stroke="#b8892e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M150 15 C 120 15, 92 5, 66 12 C 50 17, 44 25, 34 23 C 25 21, 29 11, 38 13 C 45 15, 42 22, 35 21"/><path d="M190 15 C 220 15, 248 5, 274 12 C 290 17, 296 25, 306 23 C 315 21, 311 11, 302 13 C 295 15, 298 22, 305 21"/><path d="M170 6 L178 15 L170 24 L162 15 Z" fill="#b8892e" stroke="none"/><circle cx="154" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/><circle cx="186" cy="15" r="2.6" fill="#8e1b2c" stroke="none"/></svg>
+  </div></div>
+  <div class="sg-caption">El cuadro del m&oacute;dulo: Diego Vel&aacute;zquez, <em>Los tres m&uacute;sicos</em> (<em>The Three Musicians</em>), about 1618</div>
+  <div class="sg-info"><div><span class="sg-il">Quarter / Module</span><span class="sg-iv">Q4 &middot; M&oacute;dulo 8</span><span class="sg-is">La m&uacute;sica y las fiestas</span></div><div><span class="sg-il">Study companion</span><span class="sg-iv">Vocabulario &middot; Repaso</span></div><div><span class="sg-il">Topic</span><span class="sg-iv">18 palabras &middot; por el o&iacute;do</span></div><div><span class="sg-il">Module Theme</span><span class="sg-iv">Music &amp; Celebration</span></div></div>
 </div>
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-
-<div data-ra-skip style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q4 &middot; M&oacute;dulo 8</div>
-        <div style="font-size: 12px; color: #666;">La m&uacute;sica y las fiestas</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Study companion</div>
-        <div style="font-size: 17px; color: #0e1c42;">Vocabulario &middot; Repaso</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">18 palabras &middot; por el o&iacute;do</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Music &amp; Celebration</div>
-    </div>
-</div>
-
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">M&oacute;dulo 8 &middot; Vocabulario</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;"><span class="sol">&#9733;</span> Vocabulario &middot; M&oacute;dulo 8</div>
-        <div style="font-size: 16px; color: #666;">Glossary &middot; tap &#128266; to hear each word, then say it back out loud</div>
-    </div>
-
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; HOW TO USE THIS PAGE</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Here are all <strong>18 words</strong> of M&oacute;dulo 8 in one place &mdash; the same words you'll meet on the listening-based <em>Vocabulary Check</em> (Day 6). <strong>Set A</strong> is the nouns of music and fiesta; <strong>Set B</strong> is the verbs and the comparison words that power this module's grammar. Tap the <strong>&#128266;</strong> on each row and <em>say the word back out loud</em> before you read the English. Your real goal is to know these <em>by ear</em>: if you can hear the word and picture its meaning without reading, you're ready.</div>
+    <div class="sg-card">
+        <div class="sg-kicker">HOW TO USE THIS PAGE</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Here are all <strong>18 words</strong> of M&oacute;dulo 8 in one place &mdash; the same words you'll meet on the listening-based <em>Vocabulary Check</em>. <strong>Set A</strong> is the nouns of music and fiesta; <strong>Set B</strong> is the verbs and the comparison words that power this module's grammar. Each card shows the Spanish; <strong>tap the card</strong> to flip it and check the English. Tap the <strong>&#128266;</strong> and <em>say each word back out loud</em> before you flip. Your real goal is to know these <em>by ear</em>: if you can hear the word and picture its meaning without reading, you're ready.</div>
         <p style="font-size: 14px; color: #6b7a99; margin: 12px 0 0;">Tip: learn every noun glued to its article (<em>la, el, los</em>). The comparison words (<em>m&aacute;s, menos, mejor, peor</em>) are the ones you'll plug into the sentences you build in Lessons 8.05&ndash;8.06.</p>
     </div>
 
     <!-- SET A -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 6px;">&#127925; SET A &middot; LA M&Uacute;SICA Y LA FIESTA <span class="pill-time">nouns &middot; Day 1</span></div>
+    <div class="sg-card">
+        <div class="sg-kicker">SET A &middot; LA M&Uacute;SICA Y LA FIESTA <span class="pill-time">nouns &middot; Lesson 8.01</span></div>
         <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 4px 0;">The words of music and celebration</h3>
         <p style="font-size: 15px; color: #6b7a99; margin: 0 0 6px 0;">Twelve nouns for what you see and hear at a fiesta. Learn each one with its article.</p>
-        <div class="tablewrap"><table class="gtable">
-            <thead><tr><th style="width:34%;">Espa&ntilde;ol</th><th style="width:22%;">English</th><th style="width:44%;">Example / note</th></tr></thead>
-            <tbody>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-la-cancion.mp3" aria-label="Escuchar la canci&oacute;n">&#128266;</button>la canci&oacute;n</td><td class="en">song</td><td class="note">Feminine: <em>la</em>. Accent on the last syllable &mdash; canci<span class="pron">&oacute;</span>n. <em>Mi canci&oacute;n favorita.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-la-celebracion.mp3" aria-label="Escuchar la celebraci&oacute;n">&#128266;</button>la celebraci&oacute;n</td><td class="en">celebration</td><td class="note">The whole event. <em>La celebraci&oacute;n es en la casa de Ana.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-el-baile.mp3" aria-label="Escuchar el baile">&#128266;</button>el baile</td><td class="en">dance</td><td class="note">The dance (the noun). The verb is <em>bailar</em>. <em>El baile empieza a las nueve.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-la-guitarra.mp3" aria-label="Escuchar la guitarra">&#128266;</button>la guitarra</td><td class="en">guitar</td><td class="note">Double <em>rr</em> &mdash; roll it. <em>Ella toca la guitarra.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-el-cantante.mp3" aria-label="Escuchar el cantante">&#128266;</button>el cantante</td><td class="en">singer</td><td class="note">Same form for a woman: <em>la cantante</em>. <em>El cantante est&aacute; cantando.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-el-concierto.mp3" aria-label="Escuchar el concierto">&#128266;</button>el concierto</td><td class="en">concert</td><td class="note"><em>Hay un concierto en el parque esta noche.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-el-ritmo.mp3" aria-label="Escuchar el ritmo">&#128266;</button>el ritmo</td><td class="en">rhythm / beat</td><td class="note"><em>La cumbia tiene un ritmo muy alegre.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-la-cumbia.mp3" aria-label="Escuchar la cumbia">&#128266;</button>la cumbia</td><td class="en">cumbia (music &amp; dance style)</td><td class="note">A Latin-American style born in Colombia, danced across the region.</td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-el-tambor.mp3" aria-label="Escuchar el tambor">&#128266;</button>el tambor</td><td class="en">drum</td><td class="note">Stress the last syllable: tam<span class="pron">bor</span>. <em>El tambor marca el ritmo.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-el-festival.mp3" aria-label="Escuchar el festival">&#128266;</button>el festival</td><td class="en">festival</td><td class="note"><em>El festival dura tres d&iacute;as.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-los-fuegos-artificiales.mp3" aria-label="Escuchar los fuegos artificiales">&#128266;</button>los fuegos artificiales</td><td class="en">fireworks</td><td class="note">Always plural. <em>Los fuegos artificiales son a medianoche.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-el-disfraz.mp3" aria-label="Escuchar el disfraz">&#128266;</button>el disfraz</td><td class="en">costume</td><td class="note">Plural is <em>los disfraces</em>. Worn at Carnaval. <em>Mi disfraz es de le&oacute;n.</em></td></tr>
-            </tbody>
-        </table></div>
+        <div class="flip-grid has-art">
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: la canci&oacute;n, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-la-cancion.mp3" aria-label="Escuchar la canci&oacute;n">&#128266;</button><span class="flip-es">la canci&oacute;n</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/la-cancion.jpg" alt="A crowd in a Madrid street listens to a blind man sing and play the guitar" loading="lazy"></span><span class="flip-en">song</span><span class="flip-credit">Francisco de Goya, <em>El ciego de la guitarra</em> (<em>The Blind Guitarist</em>), 1778</span><span class="flip-note">Feminine: <em>la</em>. Accent on the last syllable &mdash; canci<span class="pron">&oacute;</span>n. <em>Mi canci&oacute;n favorita.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: la celebraci&oacute;n, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-la-celebracion.mp3" aria-label="Escuchar la celebraci&oacute;n">&#128266;</button><span class="flip-es">la celebraci&oacute;n</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/la-celebracion.jpg" alt="A crowded wedding feast in a barn: guests at a long table while two men carry in plates of food" loading="lazy"></span><span class="flip-en">celebration</span><span class="flip-credit">Pieter Bruegel the Elder, <em>The Peasant Wedding</em>, 1568</span><span class="flip-note">The whole event. <em>La celebraci&oacute;n es en la casa de Ana.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el baile, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-baile.mp3" aria-label="Escuchar el baile">&#128266;</button><span class="flip-es">el baile</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-baile.jpg" alt="Young people dance in a circle beside a river in Madrid" loading="lazy"></span><span class="flip-en">dance</span><span class="flip-credit">Francisco de Goya, <em>El baile a orillas del Manzanares</em> (<em>Dance on the Banks of the Manzanares</em>), 1777</span><span class="flip-note">The dance (the noun). The verb is <em>bailar</em>. <em>El baile empieza a las nueve.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: la guitarra, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-la-guitarra.mp3" aria-label="Escuchar la guitarra">&#128266;</button><span class="flip-es">la guitarra</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/la-guitarra.jpg" alt="A smiling young woman in a yellow jacket plays a guitar" loading="lazy"></span><span class="flip-en">guitar</span><span class="flip-credit">Johannes Vermeer, <em>The Guitar Player</em>, about 1672</span><span class="flip-note">Double <em>rr</em> &mdash; roll it. <em>Ella toca la guitarra.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el cantante, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-cantante.mp3" aria-label="Escuchar el cantante">&#128266;</button><span class="flip-es">el cantante</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-cantante.jpg" alt="A man in a black jacket sits on a bench, singing and playing a guitar" loading="lazy"></span><span class="flip-en">singer</span><span class="flip-credit">&Eacute;douard Manet, <em>The Spanish Singer</em>, 1860 (Metropolitan Museum of Art, CC0)</span><span class="flip-note">Same form for a woman: <em>la cantante</em>. <em>El cantante est&aacute; cantando.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el concierto, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-concierto.mp3" aria-label="Escuchar el concierto">&#128266;</button><span class="flip-es">el concierto</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-concierto.jpg" alt="A small concert at home: a woman at a keyboard, a man with a lute and a woman singing" loading="lazy"></span><span class="flip-en">concert</span><span class="flip-credit">Johannes Vermeer, <em>The Concert</em>, about 1664</span><span class="flip-note"><em>Hay un concierto en el parque esta noche.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el ritmo, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-ritmo.mp3" aria-label="Escuchar el ritmo">&#128266;</button><span class="flip-es">el ritmo</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-ritmo.jpg" alt="A wooden metronome ticking out the beat" loading="lazy"></span><span class="flip-en">rhythm / beat</span><span class="flip-credit">Paco from Badajoz, <em>Wittner metronome</em>, photograph, 2002 (CC BY 2.0)</span><span class="flip-note"><em>La cumbia tiene un ritmo muy alegre.</em> <span style="white-space:nowrap">(<em>alegre</em> = cheerful, lively)</span></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: la cumbia, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-la-cumbia.mp3" aria-label="Escuchar la cumbia">&#128266;</button><span class="flip-es">la cumbia</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/la-cumbia.jpg" alt="Dancers in long swirling skirts and a boy in white dance cumbia in a street in Mompox, Colombia" loading="lazy"></span><span class="flip-en">cumbia (music &amp; dance style)</span><span class="flip-credit">NatalyG2, <em>Baile de cumbia en Mompox, Bol&iacute;var</em>, photograph, 2019 (CC BY-SA 4.0)</span><span class="flip-note">A Latin-American style born in Colombia, danced across the region.</span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el tambor, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-tambor.mp3" aria-label="Escuchar el tambor">&#128266;</button><span class="flip-es">el tambor</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-tambor.jpg" alt="Two hands playing a drum" loading="lazy"></span><span class="flip-en">drum</span><span class="flip-credit">EmmanuelOEmmanuel, <em>Playing the Conga Drum</em>, photograph, 2017 (CC BY-SA 4.0)</span><span class="flip-note">Stress the last syllable: tam<span class="pron">bor</span>. <em>El tambor marca el ritmo.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el festival, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-festival.mp3" aria-label="Escuchar el festival">&#128266;</button><span class="flip-es">el festival</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-festival.jpg" alt="A smiling woman in face paint and feathers in the crowd at the Barranquilla Carnival" loading="lazy"></span><span class="flip-en">festival</span><span class="flip-credit">Eddy Milfort, <em>Carnaval de Barranquilla 2016</em>, photograph (CC BY-SA 2.0)</span><span class="flip-note"><em>El festival dura tres d&iacute;as.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: los fuegos artificiales, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-los-fuegos-artificiales.mp3" aria-label="Escuchar los fuegos artificiales">&#128266;</button><span class="flip-es">los fuegos artificiales</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/los-fuegos-artificiales.jpg" alt="Golden sparks of fireworks falling through a dark night sky" loading="lazy"></span><span class="flip-en">fireworks</span><span class="flip-credit">James McNeill Whistler, <em>Nocturne in Black and Gold: The Falling Rocket</em>, 1875</span><span class="flip-note">Always plural. <em>Los fuegos artificiales son a medianoche.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: el disfraz, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-el-disfraz.mp3" aria-label="Escuchar el disfraz">&#128266;</button><span class="flip-es">el disfraz</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/el-disfraz.jpg" alt="A carnival crowd in masks and costumes dances under a huge grinning banner" loading="lazy"></span><span class="flip-en">costume</span><span class="flip-credit">Francisco de Goya, <em>El entierro de la sardina</em> (<em>The Burial of the Sardine</em>), about 1812&ndash;1819</span><span class="flip-note">Plural is <em>los disfraces</em>. Worn at Carnaval. <em>Mi disfraz es de le&oacute;n.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- SET B -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 6px;">&#128170; SET B &middot; VERBOS Y COMPARACIONES <span class="pill-time">verbs &amp; comparing &middot; Day 2</span></div>
+    <div class="sg-card">
+        <div class="sg-kicker">SET B &middot; VERBOS Y COMPARACIONES <span class="pill-time">verbs &amp; comparing &middot; Lesson 8.02</span></div>
         <h3 style="font-size: 20px; color: #0e1c42; margin: 6px 0 4px 0;">The words that make the module move</h3>
         <p style="font-size: 15px; color: #6b7a99; margin: 0 0 6px 0;">Two action verbs and the four comparison words. These feed straight into this module's grammar: the present progressive and comparatives.</p>
-        <div class="tablewrap"><table class="gtable">
-            <thead><tr><th style="width:34%;">Espa&ntilde;ol</th><th style="width:22%;">English</th><th style="width:44%;">Example / note</th></tr></thead>
-            <tbody>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-celebrar.mp3" aria-label="Escuchar celebrar">&#128266;</button>celebrar</td><td class="en">to celebrate</td><td class="note">Regular <em>-ar</em> verb. Progressive: <em>Estamos celebr<span class="pron">ando</span>.</em> (We are celebrating.)</td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-tocar.mp3" aria-label="Escuchar tocar">&#128266;</button>tocar</td><td class="en">to play (an instrument)</td><td class="note">Use for instruments, not sports. <em>&Eacute;l est&aacute; toc<span class="pron">ando</span> el tambor.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-mas.mp3" aria-label="Escuchar m&aacute;s">&#128266;</button>m&aacute;s</td><td class="en">more</td><td class="note">Comparison: <em>m&aacute;s + adjetivo + que</em>. <em>La cumbia es m&aacute;s r&aacute;pida que la balada.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-menos.mp3" aria-label="Escuchar menos">&#128266;</button>menos</td><td class="en">less / fewer</td><td class="note">Comparison: <em>menos + adjetivo + que</em>. <em>Este concierto es menos caro que ese.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-mejor.mp3" aria-label="Escuchar mejor">&#128266;</button>mejor</td><td class="en">better / best</td><td class="note">Irregular &mdash; do NOT say <em>m&aacute;s bueno</em>. <em>Esta canci&oacute;n es mejor que la otra.</em></td></tr>
-                <tr><td class="es"><button class="say" data-audio="vocab/s2-peor.mp3" aria-label="Escuchar peor">&#128266;</button>peor</td><td class="en">worse / worst</td><td class="note">Irregular &mdash; do NOT say <em>m&aacute;s malo</em>. <em>El clima hoy es peor que ayer.</em></td></tr>
-            </tbody>
-        </table></div>
+        <div class="flip-grid has-art">
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: celebrar, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-celebrar.mp3" aria-label="Escuchar celebrar">&#128266;</button><span class="flip-es">celebrar</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/celebrar.jpg" alt="Dancers in bright yellow, green and red costumes celebrate at the Barranquilla Carnival in Colombia" loading="lazy"></span><span class="flip-en">to celebrate</span><span class="flip-credit">Jdvillalobos, <em>Garabato, Carnaval de Barranquilla</em>, photograph, 2009 (CC BY 3.0)</span><span class="flip-note">Regular <em>-ar</em> verb. Progressive: <em>Estamos celebr<span class="pron">ando</span>.</em> (We are celebrating.)</span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: tocar, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-tocar.mp3" aria-label="Escuchar tocar">&#128266;</button><span class="flip-es">tocar</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><img class="flip-art" src="img/vocab/tocar.jpg" alt="A young man in a feathered hat plays a flute" loading="lazy"></span><span class="flip-en">to play (an instrument)</span><span class="flip-credit">Dirck van Baburen, <em>The Flute Player</em>, 1620</span><span class="flip-note">Use for instruments, not sports. <em>&Eacute;l est&aacute; toc<span class="pron">ando</span> el tambor.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: m&aacute;s, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-mas.mp3" aria-label="Escuchar m&aacute;s">&#128266;</button><span class="flip-es">m&aacute;s</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><span class="flip-art flip-sign" aria-hidden="true">+</span></span><span class="flip-en">more</span><span class="flip-note">Comparison: <em>m&aacute;s + adjetivo + que</em>. <em>La cumbia es m&aacute;s alegre que el tango.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: menos, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-menos.mp3" aria-label="Escuchar menos">&#128266;</button><span class="flip-es">menos</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><span class="flip-art flip-sign" aria-hidden="true">&minus;</span></span><span class="flip-en">less / fewer</span><span class="flip-note">Comparison: <em>menos + adjetivo + que</em>. <em>Este concierto es menos caro que ese.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: mejor, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-mejor.mp3" aria-label="Escuchar mejor">&#128266;</button><span class="flip-es">mejor</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><span class="flip-art flip-sign emo" aria-hidden="true">&#128077;</span></span><span class="flip-en">better / best</span><span class="flip-note">Irregular &mdash; do NOT say <em>m&aacute;s bueno</em>. <em>Esta canci&oacute;n es mejor que la otra.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta: peor, tap to flip">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front"><button class="say" data-audio="vocab/s2-peor.mp3" aria-label="Escuchar peor">&#128266;</button><span class="flip-es">peor</span><span class="flip-hint">tap to flip</span></div>
+                    <div class="flip-face flip-back"><span class="flip-pic"><span class="flip-art flip-sign emo" aria-hidden="true">&#128078;</span></span><span class="flip-en">worse / worst</span><span class="flip-note">Irregular &mdash; do NOT say <em>m&aacute;s malo</em>. <em>El clima hoy es peor que ayer.</em></span><span class="flip-hint">tap to flip back</span></div>
+                </div>
+            </div>
+        </div>
         <div class="opt-strip">
             <div class="lbl">&#11088; PARA IR M&Aacute;S LEJOS &middot; optional</div>
-            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;">Cover the English column. Play the &#128266; on ten rows in random order and say each meaning out loud <em>before</em> you peek &mdash; that's exactly what the listening Vocabulary Check asks. Then build one sentence per comparison word: <em>La cumbia es m&aacute;s alegre que la balada</em>, <em>Este disfraz es mejor que ese</em>.</div>
+            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;">Play the &#128266; on ten cards in random order and say each meaning out loud <em>before</em> you flip &mdash; that's exactly what the listening Vocabulary Check asks.</div>
         </div>
     </div>
 
@@ -161,18 +379,20 @@
         <div style="font-size:16px; color:#1a2340; line-height:1.6;">These words open a huge world. <em>La cumbia</em> and <em>la salsa</em> fill dance floors from Colombia to Mexico; <em>el Carnaval</em> brings <em>disfraces</em>, <em>tambores</em>, and <em>fuegos artificiales</em> to streets across the Spanish-speaking world. When you name a <em>ritmo</em> or a <em>baile</em> in Spanish, you're naming something people truly live.</div>
     </div>
 
+    <div class="sg-card"><div class="sg-kicker">Las pinturas &middot; The paintings on the cards</div><p style="font-size:15px;color:#5f554a;margin:0 0 8px">Each card shows its word in a painting. Flip a card, look at the picture, and say the word again: a word tied to a picture is easier to remember.</p><ul class="sg-credits"><li>Johannes Vermeer, <em>The Guitar Player</em>, about 1672</li><li>&Eacute;douard Manet, <em>The Spanish Singer</em>, 1860 (Metropolitan Museum of Art, CC0)</li><li>Francisco de Goya, <em>El ciego de la guitarra</em> (<em>The Blind Guitarist</em>), 1778</li><li>Francisco de Goya, <em>El baile a orillas del Manzanares</em> (<em>Dance on the Banks of the Manzanares</em>), 1777</li><li>Johannes Vermeer, <em>The Concert</em>, about 1664</li><li>James McNeill Whistler, <em>Nocturne in Black and Gold: The Falling Rocket</em>, 1875</li><li>Francisco de Goya, <em>El entierro de la sardina</em> (<em>The Burial of the Sardine</em>), about 1812&ndash;1819</li><li>Pieter Bruegel the Elder, <em>The Peasant Wedding</em>, 1568</li><li>Jdvillalobos, <em>Garabato, Carnaval de Barranquilla</em>, photograph, 2009 (CC BY 3.0)</li><li>Eddy Milfort, <em>Carnaval de Barranquilla 2016</em>, photograph (CC BY-SA 2.0)</li><li>NatalyG2, <em>Baile de cumbia en Mompox, Bol&iacute;var</em>, photograph, 2019 (CC BY-SA 4.0)</li><li>EmmanuelOEmmanuel, <em>Playing the Conga Drum</em>, photograph, 2017 (CC BY-SA 4.0)</li><li>Paco from Badajoz, <em>Wittner metronome</em>, photograph, 2002 (CC BY 2.0)</li><li>Dirck van Baburen, <em>The Flute Player</em>, 1620</li></ul><p style="font-size:12.5px;color:#857a68;margin:8px 0 0">All public domain, via Wikimedia Commons, except where a credit names a photo licence (CC BY-SA).</p></div>
     <div class="markdone">
         <div class="lbl">&#9989; BEFORE YOU LEAVE</div>
-        <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then, with the English covered, play five &#128266; buttons and say each meaning out loud before peeking &mdash; if you got them by ear, you're ready for the Vocabulary Check.</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then, play five &#128266; buttons and say each meaning out loud before you flip &mdash; if you got them by ear, you're ready for the Vocabulary Check.</div>
     </div>
 
 </div>
 
-<div class="gualda" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="r"></i></div>
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Study Page</div>
+<img class="sg-plaza" src="../../img/siglo/plaza-sevilla.jpg" alt="The Plaza de San Francisco in Seville around 1850">
+<div class="sg-tiles"></div>
+<div class="sg-foot" style="padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #e9d39a;">Optima Academy Online</span> &middot; SPANISH 1 &#127758; &middot; Quarter 4 &middot; Student Study Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Vocabulario &middot; M&oacute;dulo 8 &middot; La m&uacute;sica y las fiestas</div>
-    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company &middot; Plaza de San Francisco, Sevilla, c. 1850 (all public domain)</div>
 </div>
 
 </div>
@@ -242,6 +462,23 @@
 })();
 </script>
 
+<script>
+(function () {
+  // Flip-card runtime: tap a card to flip; clicks on the audio button are ignored so the sound plays without flipping.
+  function toggle(card) { if (card) card.classList.toggle('flipped'); }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-audio]')) return;
+    toggle(e.target.closest('.flip-card'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var card = e.target.closest('.flip-card');
+    if (!card) return;
+    e.preventDefault();
+    toggle(card);
+  });
+})();
+</script>
 <script defer src="../../shared/read-aloud/read-aloud.js?target=es"></script>
 <style id="big-tables">/* bigger tables for visibility, 2026-11-10 */
 .gtable, .conj-table, .exam-map { font-size:18px; }
