@@ -442,9 +442,28 @@
         </div>
     </div>
 
-    <div class="markdone">
-        <div class="lbl">&#9989; BEFORE YOU LEAVE</div>
-        <div style="font-size: 17px; color: #1a2340; line-height: 1.6;">Click <strong>&ldquo;Mark as Done&rdquo;</strong> on this page in Canvas so your progress is recorded. Then say the two <em>yo</em> forms out loud three times each: <em>s&eacute;&hellip; conozco&hellip;</em> &mdash; those are the ones your brain will thank you for tomorrow.</div>
+    <style id="leave-box">/* big Before-you-leave box, David 2026-12-07 */
+      .leave { background:#EAF6EE; border:3px solid #2A9D5C; border-radius:12px; padding:22px 26px 24px; margin:28px 0 24px; box-shadow:0 4px 14px rgba(26,107,61,.15); }
+      .leave h3 { font-size:28px; color:#1A6B3D; margin:0 0 14px; letter-spacing:.02em; }
+      .leave .step { display:flex; gap:14px; align-items:flex-start; margin:0 0 16px; }
+      .leave .num { flex:0 0 40px; height:40px; border-radius:50%; background:#2A9D5C; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+      .leave .txt { font-size:19px; line-height:1.55; color:#1a2340; }
+      .leave .txt b.big { font-size:22px; }
+      .leave .foot { font-size:18px; line-height:1.55; color:#1a2340; margin:4px 0 6px 54px; }
+      .leave .shot { margin:12px 0 4px; display:inline-block; position:relative; padding:10px 14px; background:#fff; border:2px dashed #2A9D5C; border-radius:10px; }
+      .leave .shot img { display:block; width:440px; max-width:100%; height:auto; }
+      .leave .ring { position:absolute; left:calc(14px + 1%); top:6px; width:calc(62% - 6px); height:calc(100% - 12px); border:4px solid #d62828; border-radius:12px; animation:leavepulse 1.4s ease-in-out infinite; }
+      @keyframes leavepulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.45; transform:scale(1.04); } }
+      .leave .down { font-size:34px; line-height:1; color:#d62828; text-align:center; margin-top:6px; animation:leavebob 1.2s ease-in-out infinite; }
+      @keyframes leavebob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(7px); } }
+    </style>
+    <div class="markdone leave" role="region" aria-label="Before you leave">
+        <h3>&#9989; Before you leave</h3>
+        <div class="step"><div class="num">1</div><div class="txt"><b>Say it with the speaker.</b> Play the &#128266; examples on this page one at a time and repeat each one out loud right after the voice.</div></div>
+        <div class="step"><div class="num">2</div><div class="txt"><b class="big">Click &ldquo;Mark as done&rdquo; in Canvas.</b> It is <b>not</b> on this lesson: scroll down <b>below this lesson</b>. At the <b>bottom right</b>, next to <b>Next</b>, click this button:<br>
+            <span class="shot"><img src="../../img/canvas-mark-as-done.png" alt="Canvas's Mark as done button, a grey button with an empty circle, just to the left of the Next button"><span class="ring" aria-hidden="true"></span></span><br>
+            When the circle turns into a <b>check mark (&#10003; Done)</b>, Canvas has recorded this lesson. If it doesn&rsquo;t, your lesson does not count as finished.</div></div>
+        <div class="down" aria-hidden="true">&#9660; &#9660; &#9660;</div>
     </div>
 
     <div class="sg-card">
