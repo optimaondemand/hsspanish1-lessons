@@ -55,7 +55,7 @@
       main.appendChild(st);
     }
     main.appendChild(ta);
-    var row = el('div', 'bd-row'), btn = el('button', 'bd-btn', 'Check my plan'); btn.type = 'button'; row.appendChild(btn);
+    var row = el('div', 'bd-row'), btn = el('button', 'bd-btn', cfg.checkLabel || 'Check my plan'); btn.type = 'button'; row.appendChild(btn);
     row.appendChild(el('span', '', '<span style="font-size:13px;color:#5f554a;font-style:italic">Practice only: nothing here is graded.</span>'));
     main.appendChild(row);
     var fb = el('div', 'bd-fb'); fb.hidden = true; fb.setAttribute('aria-live', 'polite'); main.appendChild(fb);

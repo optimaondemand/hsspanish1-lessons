@@ -6,6 +6,8 @@
          | {"t": "ouest", "id": "ouest"} ; any token may carry "hint": {"<step key>": "why this is not one"} or a string.
    step = {"kind": "find", "key": "prep", "mark": "circle" | "underline", "colour": "m" | "f" | "gold", "label", "intro", "wrong"?}
         | {"kind": "link", "key": "reg", "label", "intro", "wrong"?}   (tap a token with that key, then one of its "to" ids)
+   Optional (2026-12-07): cfg.hints = true shows a "Need a hint?" button. First press = the "clue" of a target not yet found
+   (token "clue": "..."), second press on the same one = that word pulses on the page. Hints used are counted at the end.
    Reports to "All Your Work" with a 'mw-game' event when finished. One shared file; no libraries. */
 (function () {
   'use strict';
@@ -34,7 +36,7 @@
 .mq-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin-top:8px}.mq-key i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}\
 .mq-done{margin-top:12px;text-align:center}.mq-done h4{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;margin:0}\
 .mq-reset{font:inherit;font-size:13px;margin-top:8px;background:transparent;border:1px solid var(--gold);color:var(--muted);border-radius:999px;padding:4px 14px;cursor:pointer}\
-@media (max-width:600px){.mq-p{font-size:21px;line-height:2.7}.mq-page{padding:24px 14px 18px}}\
+.mq-hint{font:inherit;font-size:15px;margin:10px 0 0;background:#fff;border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer}.mq-hint:hover{background:#fbf3df}\n.mq-w.peek{background:#fff4d6;border-color:var(--gold);animation:mqpulse 1s ease-in-out 4}\n@media (max-width:600px){.mq-p{font-size:21px;line-height:2.7}.mq-page{padding:24px 14px 18px}}\
 @media (prefers-reduced-motion:reduce){.mq-w.sel,.mq-w.bad{animation:none}}';
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function sv(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
@@ -62,6 +64,9 @@
     sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: COL.m }, mk);
     this.bar = el('div', 'mq-bar'); root.appendChild(this.bar);
     this.meter = el('div', 'mq-meter'); root.appendChild(this.meter);
+    if (cfg.hints) { this.hintBtn = el('button', 'mq-hint', '&#128161; Need a hint?'); this.hintBtn.type = 'button'; root.appendChild(this.hintBtn);
+      this.hintBtn.addEventListener('click', function () { self.giveHint(); }); }
+    this.hintsUsed = 0; this.hintOn = null; this.hintLevel = 0;
     if (cfg.legend) root.appendChild(el('div', 'mq-key', cfg.legend));
     this.links = []; this.k = 0; this.sel = null; this.wrong = 0; this.found = [];
     window.addEventListener('resize', function () { self.draw(); });
@@ -81,6 +86,18 @@
     var n = this.k < this.cfg.steps.length ? this.targets().length : 0, d = this.step() && this.step().kind === 'link' ? this.links.length : this.found.length, h = '';
     for (var i = 0; i < n; i++) h += '<i class="' + (i < d ? 'on' : '') + '"></i>'; this.meter.innerHTML = h;
   };
+  Marque.prototype.giveHint = function () {
+    var st = this.step(); if (!st || st.kind !== 'find') return;
+    var self = this, left = this.targets().filter(function (w) { return self.found.indexOf(w) < 0; });
+    if (!left.length) return;
+    var w = (this.hintOn && left.indexOf(this.hintOn) >= 0) ? this.hintOn : left[0];
+    if (w !== this.hintOn) { this.hintOn = w; this.hintLevel = 0; }
+    this.hintsUsed++; this.hintLevel++;
+    if (this.hintLevel === 1 && w._tk.clue) { this.say('&#128161; ' + w._tk.clue + ' <em>Still stuck? Press the hint button again.</em>'); return; }
+    w.classList.remove('peek'); void w.offsetWidth; w.classList.add('peek');
+    setTimeout(function () { w.classList.remove('peek'); }, 4200);
+    this.say('&#128161; Look at the word that is pulsing on the page, then tap it.');
+  };
   Marque.prototype.hint = function (tk, st) { var h = tk.hint; return (h && typeof h === 'object' ? h[st.key] : h) || st.wrong || 'Not that one.'; };
   Marque.prototype.bad = function (w, msg) { this.wrong++; w.classList.remove('bad'); void w.offsetWidth; w.classList.add('bad'); this.say(msg, 'no'); };
   Marque.prototype.tap = function (w) {
@@ -88,6 +105,7 @@
     if (st.kind === 'find') {
       if (has(tk, st.key)) {
         if (this.found.indexOf(w) >= 0) { this.say('<em>' + tk.t + '</em> is already marked. Find the next one.'); return; }
+        w.classList.remove('peek'); if (w === this.hintOn) { this.hintOn = null; this.hintLevel = 0; }
         w.classList.add((st.mark === 'underline' ? 'u-' : 'c-') + (st.colour || 'm')); this.found.push(w);
         var left = this.targets().length - this.found.length;
         this.say((this.cfg.yes || '<strong>Oui&nbsp;!</strong>') + ' ' + (tk.why || '') + ' ' + (left ? left + ' to go.' : ''), 'ok'); this.update();
@@ -149,14 +167,14 @@
   Marque.prototype.end = function () {
     var self = this;
     this.say((this.cfg.bravo || '<strong>Bravo&nbsp;!</strong>') + ' ' + (this.cfg.doneText || 'Every step is done.'), 'ok');
-    var d = el('div', 'mq-done', '<h4>' + (this.cfg.doneTitle || 'Texte annot&eacute;&nbsp;!') + '</h4><div style="font-size:15px;color:#5e5a52">' + (this.wrong === 0 ? 'No slips at all.' : this.wrong + ' wrong tap' + (this.wrong > 1 ? 's' : '') + ' along the way, each one fixed.') + '</div>');
+    var d = el('div', 'mq-done', '<h4>' + (this.cfg.doneTitle || 'Texte annot&eacute;&nbsp;!') + '</h4><div style="font-size:15px;color:#5e5a52">' + (this.wrong === 0 ? 'No slips at all.' : this.wrong + ' wrong tap' + (this.wrong > 1 ? 's' : '') + ' along the way, each one fixed.') + (this.hintsUsed ? ' ' + this.hintsUsed + ' hint' + (this.hintsUsed > 1 ? 's' : '') + ' used.' : '') + '</div>');
     var r = el('button', 'mq-reset', 'Start again'); r.type = 'button'; r.addEventListener('click', function () { self.reset(); }); d.appendChild(r);
-    this.root.appendChild(d); this.doneBox = d;
+    this.root.appendChild(d); this.doneBox = d; if (this.hintBtn) this.hintBtn.hidden = true;
     var sum = this.cfg.steps.map(function (st) { return st.label; }).join('; ');
     try { window.dispatchEvent(new CustomEvent('mw-game', { detail: { name: this.cfg.title || 'Annote le texte', done: true, summary: 'Finished every step (' + sum + ')' + (this.wrong ? ', ' + this.wrong + ' wrong taps fixed' : ', no slips') + '.' } })); } catch (e) {}
   };
   Marque.prototype.reset = function () {
-    this.k = 0; this.wrong = 0; if (this.doneBox) this.doneBox.remove();
+    this.k = 0; this.wrong = 0; this.hintsUsed = 0; this.hintOn = null; this.hintLevel = 0; if (this.hintBtn) this.hintBtn.hidden = false; if (this.doneBox) this.doneBox.remove();
     this.words.forEach(function (w) { w.className = 'mq-w'; w.linked = false; w.removeAttribute('data-lab'); });
     [].slice.call(this.svg.querySelectorAll('.mq-arrow')).forEach(function (p) { p.remove(); }); this.start();
   };
