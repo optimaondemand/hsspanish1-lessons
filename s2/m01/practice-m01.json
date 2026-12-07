@@ -1,7 +1,7 @@
 {
  "lang": "es",
- "course": "Spanish 1 — Semester 2",
- "title": "Module 1 — El tiempo y los planes",
+ "course": "Spanish 1 · Semester 2",
+ "title": "Module 1 · El tiempo y los planes",
  "audioBase": "../../audio/",
  "vosotros": false,
  "words": [
@@ -100,7 +100,7 @@
   {
    "inf": "ir",
    "gloss": "to go",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "voy",
@@ -115,7 +115,7 @@
   {
    "inf": "ser",
    "gloss": "to be",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "soy",
@@ -190,7 +190,7 @@
   {
    "inf": "estar",
    "gloss": "to be",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "estoy",
@@ -205,7 +205,7 @@
   {
    "inf": "tener",
    "gloss": "to have",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "tengo",

@@ -1,7 +1,7 @@
 {
  "lang": "es",
- "course": "Spanish 1 — Semester 2",
- "title": "Module 8 — La música y las fiestas",
+ "course": "Spanish 1 · Semester 2",
+ "title": "Module 8 · La música y las fiestas",
  "audioBase": "../../audio/",
  "vosotros": false,
  "words": [
@@ -138,7 +138,7 @@
   {
    "inf": "ser",
    "gloss": "to be",
-   "tag": "irregular — learn every form · irregular preterite (fui…)",
+   "tag": "irregular: learn every form · irregular preterite (fui…)",
    "forms": {
     "present": [
      "soy",
@@ -222,7 +222,7 @@
   {
    "inf": "estar",
    "gloss": "to be",
-   "tag": "irregular — learn every form · irregular preterite (stem estuv-)",
+   "tag": "irregular: learn every form · irregular preterite (stem estuv-)",
    "forms": {
     "present": [
      "estoy",
@@ -329,7 +329,7 @@
   {
    "inf": "ir",
    "gloss": "to go",
-   "tag": "irregular — learn every form · irregular preterite (fui…)",
+   "tag": "irregular: learn every form · irregular preterite (fui…)",
    "forms": {
     "present": [
      "voy",

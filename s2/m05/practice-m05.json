@@ -1,7 +1,7 @@
 {
  "lang": "es",
- "course": "Spanish 1 — Semester 2",
- "title": "Module 5 — La comida",
+ "course": "Spanish 1 · Semester 2",
+ "title": "Module 5 · La comida",
  "audioBase": "../../audio/",
  "vosotros": false,
  "words": [
@@ -175,7 +175,7 @@
   {
    "inf": "ser",
    "gloss": "to be",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "soy",
@@ -265,7 +265,7 @@
   {
    "inf": "estar",
    "gloss": "to be",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "estoy",
@@ -385,7 +385,7 @@
   {
    "inf": "ir",
    "gloss": "to go",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "voy",

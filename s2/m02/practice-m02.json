@@ -1,7 +1,7 @@
 {
  "lang": "es",
- "course": "Spanish 1 — Semester 2",
- "title": "Module 2 — La casa",
+ "course": "Spanish 1 · Semester 2",
+ "title": "Module 2 · La casa",
  "audioBase": "../../audio/",
  "vosotros": false,
  "words": [
@@ -205,7 +205,7 @@
   {
    "inf": "ser",
    "gloss": "to be",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "soy",
@@ -295,7 +295,7 @@
   {
    "inf": "estar",
    "gloss": "to be",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "estoy",
@@ -310,7 +310,7 @@
   {
    "inf": "tener",
    "gloss": "to have",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "tengo",
@@ -415,7 +415,7 @@
   {
    "inf": "ir",
    "gloss": "to go",
-   "tag": "irregular — learn every form",
+   "tag": "irregular: learn every form",
    "forms": {
     "present": [
      "voy",
