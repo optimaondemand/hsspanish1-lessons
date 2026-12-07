@@ -311,7 +311,7 @@
   gp.go = function () {
     var self = this, i = this.i, S = SCENES[i];
     var dots = SCENES.map(function (s, k) { return '<span class="' + (k < i ? 'ok' : k === i ? 'now' : '') + '"></span>'; }).join('');
-    var opts = '<option value="">&mdash; elige &mdash;</option>' + S.opts.map(function (o, k) { return k; }).sort(function () { return Math.random() - 0.5; }).map(function (k) { return '<option value="' + k + '">' + esc(S.opts[k][0]) + '</option>'; }).join('');   // order shuffled each time; value = the option's index
+    var opts = '<option value="">elige&hellip;</option>' + S.opts.map(function (o, k) { return k; }).sort(function () { return Math.random() - 0.5; }).map(function (k) { return '<option value="' + k + '">' + esc(S.opts[k][0]) + '</option>'; }).join('');   // order shuffled each time; value = the option's index
     this.el.innerHTML = '<div class="rt-frame"><div class="rt-top"><span class="rt-place">' + esc(S.place) + ' &middot; escena ' + (i + 1) + ' de ' + SCENES.length + '</span><span class="rt-dots">' + dots + '</span><span class="rt-clock">' + S.time + '</span></div>' +
       '<div class="rt-stage"><div class="rt-b">' + scene(i, 'b', this.me) + '</div><div class="rt-a">' + scene(i, 'a', this.me) + '</div></div>' +
       '<div class="rt-bubble" style="--tail:' + this.tail(i) + '"><button type="button" class="rt-say" aria-label="Escuchar" title="Listen" style="display:none">&#128266;</button>' +

@@ -56,7 +56,7 @@
     }
     main.appendChild(ta);
     var row = el('div', 'bd-row'), btn = el('button', 'bd-btn', 'Check my plan'); btn.type = 'button'; row.appendChild(btn);
-    row.appendChild(el('span', '', '<span style="font-size:13px;color:#5f554a;font-style:italic">Practice only &mdash; nothing here is graded.</span>'));
+    row.appendChild(el('span', '', '<span style="font-size:13px;color:#5f554a;font-style:italic">Practice only: nothing here is graded.</span>'));
     main.appendChild(row);
     var fb = el('div', 'bd-fb'); fb.hidden = true; fb.setAttribute('aria-live', 'polite'); main.appendChild(fb);
     // optional (cfg.copy = the note shown after copying): copy the plan to paste into the graded assignment (David 2026-12-02, 7.07)

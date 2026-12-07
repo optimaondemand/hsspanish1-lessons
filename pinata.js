@@ -212,7 +212,7 @@
       hang.classList.remove('pg-swing', 'pg-hit'); void hang.offsetWidth; hang.classList.add('pg-hit');
       hang.addEventListener('animationend', function back() { hang.removeEventListener('animationend', back); if (!hang.disabled) { hang.classList.remove('pg-hit'); hang.classList.add('pg-swing'); } });
     }
-    hint.textContent = hits < 3 ? 'Hit ' + hits + ' of 3 — ¡otra vez! (again!)' : '¡Se rompió! (It broke!)';
+    hint.textContent = hits < 3 ? 'Hit ' + hits + ' of 3. ¡Otra vez! (Again!)' : '¡Se rompió! (It broke!)';
     if (hits >= 3) burst();
   });
 
@@ -283,7 +283,7 @@
       if (matched === N) { tray.style.display = 'none'; win(); }
     } else {
       c.classList.remove('pg-no', 'pg-sel'); void c.offsetWidth; c.classList.add('pg-no'); selected = null;
-      msg.textContent = 'Not that one — try another basket.';
+      msg.textContent = 'Not that one. Try another basket.';
       setTimeout(function () { if (!over && msg.textContent.indexOf('Not that') === 0) msg.textContent = ''; }, 1400);
     }
   }
@@ -330,7 +330,7 @@
     var secs = timed ? Math.round((Date.now() - startT) / 1000) : null;
     msg.innerHTML = timed ? '&#127881; ¡Lo lograste! (You did it!) All ' + N + ' words in ' + secs + ' seconds.' : '&#127881; ¡Muy bien! (Very good!) All ' + N + ' words matched.';
     hint.textContent = '';
-    btns.innerHTML = '<button type="button" class="pg-btn">' + (timed ? 'Play again &mdash; can you beat ' + secs + ' s?' : '&#9201; Now try it against the clock (' + SECONDS + ' s)') + '</button>';
+    btns.innerHTML = '<button type="button" class="pg-btn">' + (timed ? 'Play again: can you beat ' + secs + ' s?' : '&#9201; Now try it against the clock (' + SECONDS + ' s)') + '</button>';
     btns.firstChild.addEventListener('click', newRound);
     confetti();
     report(true, secs);

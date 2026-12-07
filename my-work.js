@@ -127,10 +127,10 @@
           if (pn) { var ps = document.createElement('span'); ps.setAttribute('style', 'font-weight:600;font-size:14px;color:#7a5300;margin-left:6px'); ps.textContent = pn; fb.appendChild(ps); } }
         else { fb.style.fontWeight = '400'; fb.style.fontSize = '14px'; fb.style.color = '#b3382c'; var aw = accentWords(inp.value); fb.textContent = it.accentOnly
             ? (aw && /\s/.test(norm(inp.value))   // a sentence: name the words to look at (David 2026-11-10)
-               ? (it.checks >= 2 ? '✗ So close — only the accents were off. Look again at: ' + aw + '. You can reveal the answer now.' : '✗ So close — the words are right, but look again at: ' + aw + ' (1 of 2).')
-               : (it.checks >= 2 ? '✗ So close — only the accents were off. Don’t forget them! You can reveal the answer now.' : '✗ So close — the words are right, but check your accents! Accents are part of the word (1 of 2).'))
+               ? (it.checks >= 2 ? '✗ So close! Only the accents were off. Look again at: ' + aw + '. You can reveal the answer now.' : '✗ So close! The words are right, but look again at: ' + aw + ' (1 of 2).')
+               : (it.checks >= 2 ? '✗ So close! Only the accents were off. Don’t forget them! You can reveal the answer now.' : '✗ So close! The words are right, but check your accents! Accents are part of the word (1 of 2).'))
             : (hintFor(inp.value) ? '✗ ' + hintFor(inp.value) + (it.checks >= 2 ? ' You can reveal the answer now.' : ' Try again (1 of 2).')
-            : (it.checks >= 2 ? '✗ Not yet — you can reveal the answer now.' : '✗ Not yet — check your spelling and accents, then try again (1 of 2).')
+            : (it.checks >= 2 ? '✗ Not yet. You can reveal the answer now.' : '✗ Not yet. Check your spelling and accents, then try again (1 of 2).')
               + (aw && /\s/.test(norm(inp.value)) ? ' Also look again at: ' + aw + '.' : ''));
           if (pn) fb.textContent += ' ' + pn; }
       };
@@ -208,7 +208,7 @@
       g.btn.disabled = !ok;
       g.btn.style.opacity = ok ? '' : '.55';
       g.btn.style.cursor = ok ? '' : 'not-allowed';
-      g.btn.textContent = ok ? g.label : (g.boxes.some(function (x) { return x._mwKey; }) ? '🔒 Try it first — Reveal unlocks after 2 tries' : '🔒 Write your answer first');
+      g.btn.textContent = ok ? g.label : (g.boxes.some(function (x) { return x._mwKey; }) ? '🔒 Try it first. Reveal unlocks after 2 tries' : '🔒 Write your answer first');
     });
   }
   updateLocks();
@@ -240,7 +240,7 @@
   card.setAttribute('style', 'margin:28px 0;padding:20px 22px;border:2px solid #1f5f8b;border-left:8px solid #1f5f8b;border-radius:8px;background:#EEF5FB;box-shadow:0 2px 8px rgba(14,28,66,.12);font-family:inherit');
   card.innerHTML =
     (persistent ? '' : '<div style="margin:0 0 12px;padding:10px 12px;background:#fff4cc;border:1px solid #e6c34a;border-radius:6px;font-size:15px;color:#5c4400">&#9888;&#65039; Your browser will not let this page save your work between visits. Copy or download your answers before you leave.</div>') +
-    '<div style="font-size:22px;font-weight:700;letter-spacing:.04em;color:#0E1C42;margin-bottom:8px;line-height:1.3">&#128196; ALL YOUR WORK &mdash; REVIEW, COPY, OR DOWNLOAD</div>' +
+    '<div style="font-size:22px;font-weight:700;letter-spacing:.04em;color:#0E1C42;margin-bottom:8px;line-height:1.3">&#128196; ALL YOUR WORK &middot; REVIEW, COPY, OR DOWNLOAD</div>' +
     '<p style="margin:0 0 14px;font-size:17px;color:#1a2340;line-height:1.5">Everything you did on this page, in one place. If your teacher asks to see your work, download it as a PDF and send it.</p>' +
     '<label style="font-size:17px;font-weight:700;color:#1a2340">Your name: <input type="text" class="mw-name" style="font-size:17px;padding:8px 12px;border:2px solid #1f5f8b;border-radius:6px;min-width:240px;background:#fff"></label>' +
     '<textarea id="gatheredOutput" readonly tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0"></textarea><div style="height:10px"></div>' +
@@ -267,7 +267,7 @@
   }
   function gameLine(g) {
     if (g.summary) return g.summary;
-    return g.done ? 'beat the clock' + (g.best != null ? ' — best time ' + g.best + ' s' : '') + ' (' + g.words + ' words)'
+    return g.done ? 'beat the clock' + (g.best != null ? ', best time ' + g.best + ' s' : '') + ' (' + g.words + ' words)'
                   : (g.practice ? 'practice round done, clock not yet beaten' : 'not finished');
   }
   function gather() {
@@ -320,7 +320,7 @@
     var journal = s.items.filter(function (x) { return x.kind === 'journal'; });
     var reflect = s.items.filter(function (x) { return x.kind === 'reflect'; });
     var jgroups = {}; journal.forEach(function (x) { (jgroups[x.part || 'My writing'] = jgroups[x.part || 'My writing'] || []).push(x); });
-    var html = '<!doctype html><html><head><meta charset="utf-8"><title>My work — ' + esc(title()) + '</title><style>' +
+    var html = '<!doctype html><html><head><meta charset="utf-8"><title>My work: ' + esc(title()) + '</title><style>' +
       'body{font:15px/1.5 Georgia,serif;color:#1a2340;margin:32px auto;max-width:760px;padding:0 20px}h1{font-size:22px;margin:0}' +
       '.meta{color:#5b6672;margin:4px 0 18px}table{border-collapse:collapse;width:100%;margin:8px 0 18px}td,th{border-bottom:1px solid #d9ded9;padding:6px 8px;text-align:left;vertical-align:top}' +
       'th{font:12px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#5b6672}.ok{color:#2f6b3a;font-weight:bold}.no{color:#b3382c;font-weight:bold}' +

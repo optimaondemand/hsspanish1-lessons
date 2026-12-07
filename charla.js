@@ -301,7 +301,7 @@
     function finish() {
       note.style.display = 'none';
       end.style.display = 'block';
-      end.innerHTML = '&iexcl;Muy bien! You finished the conversation &mdash; ' + firstTry + ' of ' + D.lines.length + ' lines right on the first try.';
+      end.innerHTML = '&iexcl;Muy bien! You finished the conversation: ' + firstTry + ' of ' + D.lines.length + ' lines right on the first try.';
       bAgain.style.display = '';
       D.people.forEach(function (p) { els[p.id].className = 'ch-p'; });
       var ew = D.endWho && byId[D.endWho];
