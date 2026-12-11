@@ -48,6 +48,8 @@
     '.mq-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(18,12,8,.55);line-height:1.3;text-align:center;padding:12px}' +
     '.mq-title h3{margin:0;font:800 clamp(22px,4vw,40px) Georgia,serif;color:#fff6d6;text-shadow:3px 3px 0 #20140c;letter-spacing:1px}' +
     '.mq-title p{margin:0;color:#fff6d6;font:600 16px "Segoe UI",Arial,sans-serif;text-shadow:2px 2px 0 #20140c}' +
+    '.mq-rules{background:rgba(251,243,220,.95);border:3px solid #20140c;box-shadow:4px 4px 0 #20140c;padding:10px 16px;text-align:left;max-width:560px;font:16px/1.45 "Segoe UI",Arial,sans-serif;color:#20140c}' +
+    '.mq-rules .ok{color:#1d5e20}.mq-rules .no{color:#8f1d12;margin-top:4px}.mq-rules .tip{margin-top:6px;font-style:italic;color:#5f554a}' +
     '.mq-go{font:800 20px "Segoe UI",Arial,sans-serif;background:#b3261e;color:#fff;border:4px solid #20140c;box-shadow:4px 4px 0 #20140c;padding:10px 26px;cursor:pointer}' +
     '.mq-go:hover{background:#cf3a2f}.mq-go:focus-visible,.mq-btn:focus-visible,.mq-small:focus-visible{outline:3px solid #2b4c8c;outline-offset:3px}' +
     '.mq-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#20140c;border:3px solid #5a3b1c;border-top:0;padding:10px}' +
@@ -478,7 +480,11 @@
       '<div class="mq-banner" hidden><span class="who"></span><span class="form" lang="es"></span><span class="inf"></span></div>' +
       '<div class="mq-say" hidden><b lang="es"></b><span></span></div>' +
       '<div class="mq-award" hidden aria-live="polite"><span class="k">&iexcl;NUEVA PIEZA! &middot; NEW PIECE</span><span class="n"></span><span class="e" lang="es"></span></div>' +
-      '<div class="mq-title"><h3>Los molinos de viento</h3><p>Giant or windmill? Read the banner before you charge.</p><button type="button" class="mq-go">&#9654; Start &middot; Empezar</button></div></div>' +
+      '<div class="mq-title"><h3>Los molinos de viento</h3><p>Each shape on the plain carries a banner with a verb form. Read it before you act!</p>' +
+      '<div class="mq-rules"><div class="ok">&#10004; <b>Right form?</b> It is a real giant: <b>CHARGE!</b></div>' +
+      '<div class="no">&#10008; <b>Wrong form?</b> It is a windmill in disguise: <b>TURN AWAY</b> and win a piece of armour.</div>' +
+      '<div class="tip">Do not fall for false forms, the way Don Quijote did!</div></div>' +
+      '<button type="button" class="mq-go">&#9654; Start &middot; Empezar</button></div></div>' +
       '<div class="mq-bar"><button type="button" class="mq-btn turn" disabled>&#8617; Turn away</button><button type="button" class="mq-btn charge" disabled>&#9876; &iexcl;Al ataque! &middot; Charge</button>' +
       '<div class="mq-keys">Keys: &larr; turn away &middot; &rarr; or Space charge</div></div>' +
       '<div class="mq-fb" role="status" aria-live="polite">Press <strong>Start</strong>. Sancho will warn you: <b class="sp">&iquest;Gigante o molino?</b> (Giant or windmill?)</div>';
