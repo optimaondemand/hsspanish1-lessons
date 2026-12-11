@@ -4,6 +4,11 @@
  "title": "Module 7 · De viaje",
  "audioBase": "../../audio/",
  "vosotros": false,
+ "module": "m07",
+ "tenses": [
+  "present",
+  "preterite"
+ ],
  "words": [
   {
    "t": "el avión",
@@ -97,7 +102,7 @@
   },
   {
    "t": "increíble",
-   "en": "incredible / amazing",
+   "en": "incredible, amazing",
    "audio": "vocab/s2-increible.mp3"
   }
  ],
@@ -123,6 +128,46 @@
      "explorasteis",
      "exploraron"
     ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "exploro",
+     "exploras",
+     "explora",
+     "exploramos",
+     "exploráis",
+     "exploran"
+    ],
+    "preterite": [
+     "exploré",
+     "exploraste",
+     "exploró",
+     "exploramos",
+     "explorasteis",
+     "exploraron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/explorar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/explorar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/explorar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/explorar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/explorar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/explorar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/explorar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/explorar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/explorar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/explorar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/explorar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/explorar-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -145,6 +190,46 @@
      "nos quedamos",
      "os quedasteis",
      "se quedaron"
+    ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "me quedo",
+     "te quedas",
+     "se queda",
+     "nos quedamos",
+     "os quedáis",
+     "se quedan"
+    ],
+    "preterite": [
+     "me quedé",
+     "te quedaste",
+     "se quedó",
+     "nos quedamos",
+     "os quedasteis",
+     "se quedaron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/quedarse-present-0.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-present-1.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-present-2.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-present-3.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-present-4.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/quedarse-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/quedarse-preterite-5.mp3"
     ]
    }
   },
@@ -169,6 +254,46 @@
      "fuisteis",
      "fueron"
     ]
+   },
+   "pat": {
+    "present": "unique",
+    "preterite": "unique"
+   },
+   "hi": {
+    "present": [
+     "so[y]",
+     "[er]es",
+     "[es]",
+     "s[o]mos",
+     "s[o]is",
+     "s[o]n"
+    ],
+    "preterite": [
+     "[fui]",
+     "[fu]iste",
+     "[fue]",
+     "[fu]imos",
+     "[fu]isteis",
+     "[fu]eron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/ser-present-0.mp3",
+     "../../wl-widgets/library/es/audio/ser-present-1.mp3",
+     "../../wl-widgets/library/es/audio/ser-present-2.mp3",
+     "../../wl-widgets/library/es/audio/ser-present-3.mp3",
+     "../../wl-widgets/library/es/audio/ser-present-4.mp3",
+     "../../wl-widgets/library/es/audio/ser-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/ser-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/ser-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/ser-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/ser-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/ser-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/ser-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -191,6 +316,46 @@
      "escuchamos",
      "escuchasteis",
      "escucharon"
+    ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "escucho",
+     "escuchas",
+     "escucha",
+     "escuchamos",
+     "escucháis",
+     "escuchan"
+    ],
+    "preterite": [
+     "escuché",
+     "escuchaste",
+     "escuchó",
+     "escuchamos",
+     "escuchasteis",
+     "escucharon"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/escuchar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/escuchar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/escuchar-preterite-5.mp3"
     ]
    }
   },
@@ -215,6 +380,46 @@
      "trabajasteis",
      "trabajaron"
     ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "trabajo",
+     "trabajas",
+     "trabaja",
+     "trabajamos",
+     "trabajáis",
+     "trabajan"
+    ],
+    "preterite": [
+     "trabajé",
+     "trabajaste",
+     "trabajó",
+     "trabajamos",
+     "trabajasteis",
+     "trabajaron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/trabajar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/trabajar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/trabajar-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -230,6 +435,29 @@
      "practicáis",
      "practican"
     ]
+   },
+   "pat": {
+    "present": "reg"
+   },
+   "hi": {
+    "present": [
+     "practico",
+     "practicas",
+     "practica",
+     "practicamos",
+     "practicáis",
+     "practican"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/practicar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/practicar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/practicar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/practicar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/practicar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/practicar-present-5.mp3"
+    ]
    }
   },
   {
@@ -244,6 +472,29 @@
      "llegamos",
      "llegáis",
      "llegan"
+    ]
+   },
+   "pat": {
+    "present": "reg"
+   },
+   "hi": {
+    "present": [
+     "llego",
+     "llegas",
+     "llega",
+     "llegamos",
+     "llegáis",
+     "llegan"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/llegar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/llegar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/llegar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/llegar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/llegar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/llegar-present-5.mp3"
     ]
    }
   },
@@ -268,6 +519,46 @@
      "tomasteis",
      "tomaron"
     ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "tomo",
+     "tomas",
+     "toma",
+     "tomamos",
+     "tomáis",
+     "toman"
+    ],
+    "preterite": [
+     "tomé",
+     "tomaste",
+     "tomó",
+     "tomamos",
+     "tomasteis",
+     "tomaron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/tomar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/tomar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/tomar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/tomar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/tomar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/tomar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/tomar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/tomar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/tomar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/tomar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/tomar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/tomar-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -290,6 +581,46 @@
      "estuvimos",
      "estuvisteis",
      "estuvieron"
+    ]
+   },
+   "pat": {
+    "present": "unique",
+    "preterite": "u"
+   },
+   "hi": {
+    "present": [
+     "esto[y]",
+     "est[á]s",
+     "est[á]",
+     "estamos",
+     "estáis",
+     "est[á]n"
+    ],
+    "preterite": [
+     "est[uve]",
+     "est[uvi]ste",
+     "est[uvo]",
+     "est[uvi]mos",
+     "est[uvi]steis",
+     "est[uvie]ron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/estar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/estar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/estar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/estar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/estar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/estar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/estar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/estar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/estar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/estar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/estar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/estar-preterite-5.mp3"
     ]
    }
   },
@@ -314,6 +645,46 @@
      "tuvisteis",
      "tuvieron"
     ]
+   },
+   "pat": {
+    "present": "yo_go",
+    "preterite": "u"
+   },
+   "hi": {
+    "present": [
+     "ten[g]o",
+     "t[i]enes",
+     "t[i]ene",
+     "tenemos",
+     "tenéis",
+     "t[i]enen"
+    ],
+    "preterite": [
+     "t[uve]",
+     "t[uv]iste",
+     "t[uvo]",
+     "t[uv]imos",
+     "t[uv]isteis",
+     "t[uv]ieron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/tener-present-0.mp3",
+     "../../wl-widgets/library/es/audio/tener-present-1.mp3",
+     "../../wl-widgets/library/es/audio/tener-present-2.mp3",
+     "../../wl-widgets/library/es/audio/tener-present-3.mp3",
+     "../../wl-widgets/library/es/audio/tener-present-4.mp3",
+     "../../wl-widgets/library/es/audio/tener-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/tener-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/tener-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/tener-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/tener-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/tener-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/tener-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -336,6 +707,46 @@
      "cocinamos",
      "cocinasteis",
      "cocinaron"
+    ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "cocino",
+     "cocinas",
+     "cocina",
+     "cocinamos",
+     "cocináis",
+     "cocinan"
+    ],
+    "preterite": [
+     "cociné",
+     "cocinaste",
+     "cocinó",
+     "cocinamos",
+     "cocinasteis",
+     "cocinaron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/cocinar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/cocinar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/cocinar-preterite-5.mp3"
     ]
    }
   },
@@ -360,6 +771,46 @@
      "comisteis",
      "comieron"
     ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "como",
+     "comes",
+     "come",
+     "comemos",
+     "coméis",
+     "comen"
+    ],
+    "preterite": [
+     "comí",
+     "comiste",
+     "comió",
+     "comimos",
+     "comisteis",
+     "comieron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/comer-present-0.mp3",
+     "../../wl-widgets/library/es/audio/comer-present-1.mp3",
+     "../../wl-widgets/library/es/audio/comer-present-2.mp3",
+     "../../wl-widgets/library/es/audio/comer-present-3.mp3",
+     "../../wl-widgets/library/es/audio/comer-present-4.mp3",
+     "../../wl-widgets/library/es/audio/comer-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/comer-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/comer-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/comer-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/comer-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/comer-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/comer-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -374,6 +825,29 @@
      "leemos",
      "leéis",
      "leen"
+    ]
+   },
+   "pat": {
+    "present": "reg"
+   },
+   "hi": {
+    "present": [
+     "leo",
+     "lees",
+     "lee",
+     "leemos",
+     "leéis",
+     "leen"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/leer-present-0.mp3",
+     "../../wl-widgets/library/es/audio/leer-present-1.mp3",
+     "../../wl-widgets/library/es/audio/leer-present-2.mp3",
+     "../../wl-widgets/library/es/audio/leer-present-3.mp3",
+     "../../wl-widgets/library/es/audio/leer-present-4.mp3",
+     "../../wl-widgets/library/es/audio/leer-present-5.mp3"
     ]
    }
   },
@@ -398,6 +872,46 @@
      "escribisteis",
      "escribieron"
     ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "escribo",
+     "escribes",
+     "escribe",
+     "escribimos",
+     "escribís",
+     "escriben"
+    ],
+    "preterite": [
+     "escribí",
+     "escribiste",
+     "escribió",
+     "escribimos",
+     "escribisteis",
+     "escribieron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/escribir-present-0.mp3",
+     "../../wl-widgets/library/es/audio/escribir-present-1.mp3",
+     "../../wl-widgets/library/es/audio/escribir-present-2.mp3",
+     "../../wl-widgets/library/es/audio/escribir-present-3.mp3",
+     "../../wl-widgets/library/es/audio/escribir-present-4.mp3",
+     "../../wl-widgets/library/es/audio/escribir-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/escribir-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/escribir-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/escribir-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/escribir-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/escribir-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/escribir-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -421,28 +935,45 @@
      "abristeis",
      "abrieron"
     ]
-   }
-  },
-  {
-   "inf": "compartir",
-   "gloss": "to share",
-   "tag": "regular -ir verb",
-   "forms": {
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
     "present": [
-     "comparto",
-     "compartes",
-     "comparte",
-     "compartimos",
-     "compartís",
-     "comparten"
+     "abro",
+     "abres",
+     "abre",
+     "abrimos",
+     "abrís",
+     "abren"
     ],
     "preterite": [
-     "compartí",
-     "compartiste",
-     "compartió",
-     "compartimos",
-     "compartisteis",
-     "compartieron"
+     "abrí",
+     "abriste",
+     "abrió",
+     "abrimos",
+     "abristeis",
+     "abrieron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/abrir-present-0.mp3",
+     "../../wl-widgets/library/es/audio/abrir-present-1.mp3",
+     "../../wl-widgets/library/es/audio/abrir-present-2.mp3",
+     "../../wl-widgets/library/es/audio/abrir-present-3.mp3",
+     "../../wl-widgets/library/es/audio/abrir-present-4.mp3",
+     "../../wl-widgets/library/es/audio/abrir-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/abrir-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/abrir-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/abrir-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/abrir-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/abrir-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/abrir-preterite-5.mp3"
     ]
    }
   },
@@ -467,6 +998,46 @@
      "fuisteis",
      "fueron"
     ]
+   },
+   "pat": {
+    "present": "unique",
+    "preterite": "unique"
+   },
+   "hi": {
+    "present": [
+     "[voy]",
+     "[va]s",
+     "[va]",
+     "[va]mos",
+     "[vai]s",
+     "[va]n"
+    ],
+    "preterite": [
+     "[fui]",
+     "[fu]iste",
+     "[fue]",
+     "[fu]imos",
+     "[fu]isteis",
+     "[fu]eron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/ir-present-0.mp3",
+     "../../wl-widgets/library/es/audio/ir-present-1.mp3",
+     "../../wl-widgets/library/es/audio/ir-present-2.mp3",
+     "../../wl-widgets/library/es/audio/ir-present-3.mp3",
+     "../../wl-widgets/library/es/audio/ir-present-4.mp3",
+     "../../wl-widgets/library/es/audio/ir-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/ir-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/ir-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/ir-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/ir-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/ir-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/ir-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -490,6 +1061,46 @@
      "hicisteis",
      "hicieron"
     ]
+   },
+   "pat": {
+    "present": "yo_go",
+    "preterite": "i"
+   },
+   "hi": {
+    "present": [
+     "ha[g]o",
+     "haces",
+     "hace",
+     "hacemos",
+     "hacéis",
+     "hacen"
+    ],
+    "preterite": [
+     "h[ice]",
+     "h[i]ciste",
+     "h[izo]",
+     "h[i]cimos",
+     "h[i]cisteis",
+     "h[i]cieron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/hacer-present-0.mp3",
+     "../../wl-widgets/library/es/audio/hacer-present-1.mp3",
+     "../../wl-widgets/library/es/audio/hacer-present-2.mp3",
+     "../../wl-widgets/library/es/audio/hacer-present-3.mp3",
+     "../../wl-widgets/library/es/audio/hacer-present-4.mp3",
+     "../../wl-widgets/library/es/audio/hacer-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/hacer-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/hacer-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/hacer-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/hacer-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/hacer-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/hacer-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -505,20 +1116,28 @@
      "veis",
      "ven"
     ]
-   }
-  },
-  {
-   "inf": "dar",
-   "gloss": "to give / take (a stroll)",
-   "tag": "irregular yo (doy)",
-   "forms": {
+   },
+   "pat": {
+    "present": "yo_other"
+   },
+   "hi": {
     "present": [
-     "doy",
-     "das",
-     "da",
-     "damos",
-     "dais",
-     "dan"
+     "v[e]o",
+     "ves",
+     "ve",
+     "vemos",
+     "v[e]is",
+     "ven"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/ver-present-0.mp3",
+     "../../wl-widgets/library/es/audio/ver-present-1.mp3",
+     "../../wl-widgets/library/es/audio/ver-present-2.mp3",
+     "../../wl-widgets/library/es/audio/ver-present-3.mp3",
+     "../../wl-widgets/library/es/audio/ver-present-4.mp3",
+     "../../wl-widgets/library/es/audio/ver-present-5.mp3"
     ]
    }
   },
@@ -543,6 +1162,46 @@
      "probasteis",
      "probaron"
     ]
+   },
+   "pat": {
+    "present": "o_ue",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "pr[ue]bo",
+     "pr[ue]bas",
+     "pr[ue]ba",
+     "probamos",
+     "probáis",
+     "pr[ue]ban"
+    ],
+    "preterite": [
+     "probé",
+     "probaste",
+     "probó",
+     "probamos",
+     "probasteis",
+     "probaron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/probar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/probar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/probar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/probar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/probar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/probar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/probar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/probar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/probar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/probar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/probar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/probar-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -565,6 +1224,46 @@
      "viajamos",
      "viajasteis",
      "viajaron"
+    ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "viajo",
+     "viajas",
+     "viaja",
+     "viajamos",
+     "viajáis",
+     "viajan"
+    ],
+    "preterite": [
+     "viajé",
+     "viajaste",
+     "viajó",
+     "viajamos",
+     "viajasteis",
+     "viajaron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/viajar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/viajar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/viajar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/viajar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/viajar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/viajar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/viajar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/viajar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/viajar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/viajar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/viajar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/viajar-preterite-5.mp3"
     ]
    }
   },
@@ -589,6 +1288,46 @@
      "terminasteis",
      "terminaron"
     ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "termino",
+     "terminas",
+     "termina",
+     "terminamos",
+     "termináis",
+     "terminan"
+    ],
+    "preterite": [
+     "terminé",
+     "terminaste",
+     "terminó",
+     "terminamos",
+     "terminasteis",
+     "terminaron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/terminar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/terminar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/terminar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/terminar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/terminar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/terminar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/terminar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/terminar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/terminar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/terminar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/terminar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/terminar-preterite-5.mp3"
+    ]
    }
   },
   {
@@ -612,7 +1351,807 @@
      "pasasteis",
      "pasaron"
     ]
+   },
+   "pat": {
+    "present": "reg",
+    "preterite": "reg"
+   },
+   "hi": {
+    "present": [
+     "paso",
+     "pasas",
+     "pasa",
+     "pasamos",
+     "pasáis",
+     "pasan"
+    ],
+    "preterite": [
+     "pasé",
+     "pasaste",
+     "pasó",
+     "pasamos",
+     "pasasteis",
+     "pasaron"
+    ]
+   },
+   "audio": {
+    "present": [
+     "../../wl-widgets/library/es/audio/pasar-present-0.mp3",
+     "../../wl-widgets/library/es/audio/pasar-present-1.mp3",
+     "../../wl-widgets/library/es/audio/pasar-present-2.mp3",
+     "../../wl-widgets/library/es/audio/pasar-present-3.mp3",
+     "../../wl-widgets/library/es/audio/pasar-present-4.mp3",
+     "../../wl-widgets/library/es/audio/pasar-present-5.mp3"
+    ],
+    "preterite": [
+     "../../wl-widgets/library/es/audio/pasar-preterite-0.mp3",
+     "../../wl-widgets/library/es/audio/pasar-preterite-1.mp3",
+     "../../wl-widgets/library/es/audio/pasar-preterite-2.mp3",
+     "../../wl-widgets/library/es/audio/pasar-preterite-3.mp3",
+     "../../wl-widgets/library/es/audio/pasar-preterite-4.mp3",
+     "../../wl-widgets/library/es/audio/pasar-preterite-5.mp3"
+    ]
    }
   }
- ]
+ ],
+ "mix": true,
+ "stars": true,
+ "studio": true,
+ "patterns": [
+  {
+   "id": "present:reg",
+   "tense": "present",
+   "label": "Regular",
+   "rule": "Drop <b>-ar</b>, <b>-er</b> or <b>-ir</b> and add the endings. Nothing else changes.",
+   "verbs": [
+    "explorar",
+    "quedarse",
+    "escuchar",
+    "trabajar",
+    "practicar",
+    "llegar",
+    "tomar",
+    "cocinar",
+    "comer",
+    "leer",
+    "escribir",
+    "abrir",
+    "viajar",
+    "terminar",
+    "pasar"
+   ]
+  },
+  {
+   "id": "present:o_ue",
+   "tense": "present",
+   "label": "Stem change o → ue",
+   "rule": "The <b>o</b> in the stem becomes <b>ue</b> inside the <b>boot</b> (yo, tú, él, ellos). Nosotros keeps the <b>o</b>.",
+   "verbs": [
+    "probar"
+   ]
+  },
+  {
+   "id": "present:yo_go",
+   "tense": "present",
+   "label": "Yo ends in -go",
+   "rule": "Only the <b>yo</b> form is special: it ends in <b>-go</b> (tengo, hago, digo). Some of these, like tener and venir, also change the stem in tú, él and ellos.",
+   "verbs": [
+    "tener",
+    "hacer"
+   ]
+  },
+  {
+   "id": "present:yo_other",
+   "tense": "present",
+   "label": "Special yo form",
+   "rule": "Only the <b>yo</b> form is special (veo, sé, quepo). The other forms are regular.",
+   "verbs": [
+    "ver"
+   ]
+  },
+  {
+   "id": "present:unique",
+   "tense": "present",
+   "label": "One of a kind",
+   "rule": "These verbs follow no pattern: learn all five forms as words (soy, eres, es…).",
+   "verbs": [
+    "ser",
+    "estar",
+    "ir"
+   ]
+  },
+  {
+   "id": "preterite:reg",
+   "tense": "preterite",
+   "label": "Regular",
+   "rule": "<b>-ar</b>: é, aste, ó, amos, aron. <b>-er/-ir</b>: í, iste, ió, imos, ieron. Watch the accents on yo and él.",
+   "verbs": [
+    "explorar",
+    "quedarse",
+    "escuchar",
+    "trabajar",
+    "tomar",
+    "cocinar",
+    "comer",
+    "escribir",
+    "abrir",
+    "probar",
+    "viajar",
+    "terminar",
+    "pasar"
+   ]
+  },
+  {
+   "id": "preterite:i",
+   "tense": "preterite",
+   "label": "New stem with i",
+   "rule": "A new stem with <b>i</b> (quis-, vin-, hic-). No accents. Watch <b>hizo</b>: c becomes z.",
+   "verbs": [
+    "hacer"
+   ]
+  },
+  {
+   "id": "preterite:u",
+   "tense": "preterite",
+   "label": "New stem with u",
+   "rule": "A new stem with <b>u</b> (tuv-, estuv-, pud-, pus-, sup-). Endings e, iste, o, imos, ieron, with no accents.",
+   "verbs": [
+    "estar",
+    "tener"
+   ]
+  },
+  {
+   "id": "preterite:unique",
+   "tense": "preterite",
+   "label": "One of a kind",
+   "rule": "<b>Ser</b> and <b>ir</b> share the same forms (fui, fuiste, fue, fuimos, fueron). <b>Dar</b> and <b>ver</b> use the -er endings without accents (di, vi).",
+   "verbs": [
+    "ser",
+    "ir"
+   ]
+  }
+ ],
+ "semester": [
+  {
+   "inf": "ir",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "ser",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "estudiar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "trabajar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "practicar",
+   "tenses": [
+    "present"
+   ]
+  },
+  {
+   "inf": "tomar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "estar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "tener",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "comer",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "leer",
+   "tenses": [
+    "present"
+   ]
+  },
+  {
+   "inf": "comprender",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "limpiar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "ordenar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "hablar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "cocinar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "correr",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "vivir",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "doblar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "hacer",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "salir",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "conocer",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "ver",
+   "tenses": [
+    "present"
+   ]
+  },
+  {
+   "inf": "llegar",
+   "tenses": [
+    "present"
+   ]
+  },
+  {
+   "inf": "despertarse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "levantarse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "ducharse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "lavarse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "cepillarse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "peinarse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "afeitarse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "sentarse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "acostarse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "escuchar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "comprar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "probar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "necesitar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "compartir",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "viajar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "visitar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "caminar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "bailar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "cantar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "nadar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "preparar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "terminar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "pasar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "ganar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "escribir",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "explorar",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "quedarse",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  },
+  {
+   "inf": "abrir",
+   "tenses": [
+    "present",
+    "preterite"
+   ]
+  }
+ ],
+ "libraryVerbs": [
+  "ser",
+  "estudiar",
+  "hablar",
+  "escuchar",
+  "trabajar",
+  "practicar",
+  "llegar",
+  "enseñar",
+  "tomar",
+  "necesitar",
+  "usar",
+  "estar",
+  "tener",
+  "cocinar",
+  "comer",
+  "beber",
+  "leer",
+  "correr",
+  "aprender",
+  "comprender",
+  "vivir",
+  "escribir",
+  "abrir",
+  "recibir",
+  "compartir",
+  "asistir",
+  "ir",
+  "limpiar",
+  "ordenar",
+  "doblar",
+  "hacer",
+  "salir",
+  "conocer",
+  "ver",
+  "despertarse",
+  "levantarse",
+  "ducharse",
+  "lavarse",
+  "cepillarse",
+  "peinarse",
+  "afeitarse",
+  "sentarse",
+  "acostarse",
+  "comprar",
+  "probar",
+  "viajar",
+  "visitar",
+  "caminar",
+  "bailar",
+  "cantar",
+  "nadar",
+  "preparar",
+  "terminar",
+  "pasar",
+  "ganar",
+  "explorar",
+  "quedarse"
+ ],
+ "libraryTenses": {
+  "ser": [
+   "present",
+   "preterite"
+  ],
+  "estudiar": [
+   "present",
+   "preterite"
+  ],
+  "hablar": [
+   "present",
+   "preterite"
+  ],
+  "escuchar": [
+   "present",
+   "preterite"
+  ],
+  "trabajar": [
+   "present",
+   "preterite"
+  ],
+  "practicar": [
+   "present"
+  ],
+  "llegar": [
+   "present"
+  ],
+  "enseñar": [
+   "present",
+   "preterite"
+  ],
+  "tomar": [
+   "present",
+   "preterite"
+  ],
+  "necesitar": [
+   "present",
+   "preterite"
+  ],
+  "usar": [
+   "present",
+   "preterite"
+  ],
+  "estar": [
+   "present",
+   "preterite"
+  ],
+  "tener": [
+   "present",
+   "preterite"
+  ],
+  "cocinar": [
+   "present",
+   "preterite"
+  ],
+  "comer": [
+   "present",
+   "preterite"
+  ],
+  "beber": [
+   "present",
+   "preterite"
+  ],
+  "leer": [
+   "present"
+  ],
+  "correr": [
+   "present",
+   "preterite"
+  ],
+  "aprender": [
+   "present",
+   "preterite"
+  ],
+  "comprender": [
+   "present",
+   "preterite"
+  ],
+  "vivir": [
+   "present",
+   "preterite"
+  ],
+  "escribir": [
+   "present",
+   "preterite"
+  ],
+  "abrir": [
+   "present",
+   "preterite"
+  ],
+  "recibir": [
+   "present",
+   "preterite"
+  ],
+  "compartir": [
+   "present",
+   "preterite"
+  ],
+  "asistir": [
+   "present",
+   "preterite"
+  ],
+  "ir": [
+   "present",
+   "preterite"
+  ],
+  "limpiar": [
+   "present",
+   "preterite"
+  ],
+  "ordenar": [
+   "present",
+   "preterite"
+  ],
+  "doblar": [
+   "present",
+   "preterite"
+  ],
+  "hacer": [
+   "present",
+   "preterite"
+  ],
+  "salir": [
+   "present",
+   "preterite"
+  ],
+  "conocer": [
+   "present",
+   "preterite"
+  ],
+  "ver": [
+   "present"
+  ],
+  "despertarse": [
+   "present",
+   "preterite"
+  ],
+  "levantarse": [
+   "present",
+   "preterite"
+  ],
+  "ducharse": [
+   "present",
+   "preterite"
+  ],
+  "lavarse": [
+   "present",
+   "preterite"
+  ],
+  "cepillarse": [
+   "present",
+   "preterite"
+  ],
+  "peinarse": [
+   "present",
+   "preterite"
+  ],
+  "afeitarse": [
+   "present",
+   "preterite"
+  ],
+  "sentarse": [
+   "present",
+   "preterite"
+  ],
+  "acostarse": [
+   "present",
+   "preterite"
+  ],
+  "comprar": [
+   "present",
+   "preterite"
+  ],
+  "probar": [
+   "present",
+   "preterite"
+  ],
+  "viajar": [
+   "present",
+   "preterite"
+  ],
+  "visitar": [
+   "present",
+   "preterite"
+  ],
+  "caminar": [
+   "present",
+   "preterite"
+  ],
+  "bailar": [
+   "present",
+   "preterite"
+  ],
+  "cantar": [
+   "present",
+   "preterite"
+  ],
+  "nadar": [
+   "present",
+   "preterite"
+  ],
+  "preparar": [
+   "present",
+   "preterite"
+  ],
+  "terminar": [
+   "present",
+   "preterite"
+  ],
+  "pasar": [
+   "present",
+   "preterite"
+  ],
+  "ganar": [
+   "present",
+   "preterite"
+  ],
+  "explorar": [
+   "present",
+   "preterite"
+  ],
+  "quedarse": [
+   "present",
+   "preterite"
+  ]
+ },
+ "libraryLabel": "all my Spanish so far",
+ "libraryNote": "Every verb you have learned in Spanish 1 so far. ",
+ "how": "Extra practice with <b>this module's own words and verbs</b>, nothing new. In the <b>Taller de verbos</b> (verb workshop), first choose <b>which verbs</b>: this module's, the whole <b>semester so far</b>, or the <b>verb library</b> (every verb you have learned in Spanish 1 so far), always in the tenses you know. Then fill in whole <b>verb tables</b>, drill one <b>pattern</b> at a time, or take the <b>Mixed challenge</b>. Press <b>🔊</b> to hear any form. Earn a <b>★</b> for each table and pattern you get perfect. Nothing is graded or recorded."
 }
