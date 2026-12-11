@@ -13,6 +13,13 @@
    Practice only; reports to All Your Work with a 'mw-game' event when the walk is finished. */
 (function () {
   'use strict';
+  // v3 (2026-12-11, David approved): painted town (ElevenLabs), Mexican voices (Perla, Pablo), flamenco music, swaying trees.
+  var SB = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
+  var IMGB = SB + 'img/game/paseo/', VOXB = SB + 'audio/game/paseo/';
+  if (!window.PASEO_PAINT) window.PASEO_PAINT = { museo: IMGB + 'museo.jpg', banco: IMGB + 'banco.jpg', mercado: IMGB + 'mercado.jpg', hospital: IMGB + 'hospital.jpg',
+    restaurante: IMGB + 'restaurante.jpg', tienda: IMGB + 'tienda.jpg', catedral: IMGB + 'catedral.png', house1: IMGB + 'casa.jpg', house5: IMGB + 'casa2.jpg',
+    sky: IMGB + 'cielo.jpg', arbol: IMGB + 'arbol.png', fuente: IMGB + 'fuente.png', guia: IMGB + 'guia.png', gente1: IMGB + 'gente1.png', gente2: IMGB + 'gente2.png', gente3: IMGB + 'gente3.png' };
+  if (!window.PASEO_TILES) window.PASEO_TILES = { calle: { src: IMGB + 'calle.jpg', scale: .6 }, plaza: { src: IMGB + 'plaza.jpg', scale: .375 } };
   var VW = 960, VH = 540, FOV = 1.2, CAMH = .5, REACH = 3.2, HOR = VH / 2;
   var FW = 480, FH = 135;   // the street surface is cast at half resolution, then scaled
   // ------------------------------------------------------------------ the town: 22 x 22 cells. '.' street, 'p' plaza, '#' building
@@ -49,6 +56,11 @@
     { c: ['#e8cfa3', '#d6b886'], h: 1.15, d: ['#7a4a26', '#4f2e16'], b: 1 }, { c: ['#d98c6e', '#c27456'], h: 1.4, d: ['#3f6d8f', '#2a4d68'], b: 1, f: 1 },
     { c: ['#bcd6c0', '#9dbfa3'], h: 1.0, d: ['#7a4a26', '#4f2e16'], b: 0, f: 1 }, { c: ['#f3e3b5', '#dcc796'], h: 1.3, d: ['#5a7a3a', '#3e5a26'], b: 1 },
     { c: ['#c9a3c8', '#b088af'], h: 1.1, d: ['#7a4a26', '#4f2e16'], b: 0 }, { c: ['#f0c27a', '#d9a65a'], h: 1.25, d: ['#8e1b2c', '#6f1422'], b: 1, f: 1 }];
+  var TILES = {};   // POC: painted street surfaces, sampled per pixel
+  (function () { var L = window.PASEO_TILES || {}; Object.keys(L).forEach(function (k) { var im = new Image(); im.onload = function () {
+    var c = document.createElement('canvas'), n = 256; c.width = n; c.height = n; var x = c.getContext('2d'); x.drawImage(im, 0, 0, n, n);
+    TILES[k] = { d: x.getImageData(0, 0, n, n).data, n: n, s: L[k].scale || 1 }; }; im.src = L[k].src || L[k]; }); })();
+  function tile(k, wx, wy) { var T = TILES[k]; if (!T) return null; var u = ((wx * T.s) % 1 + 1) % 1, v = ((wy * T.s) % 1 + 1) % 1, o = (((v * T.n) | 0) * T.n + ((u * T.n) | 0)) * 4; return [T.d[o], T.d[o + 1], T.d[o + 2]]; }
   function texOf(cx, cy, side) {
     var f = FRONT[cx + ',' + cy + side];
     return f || { t: 'house' + Math.floor(rnd(cx * 31 + cy * 17 + side.charCodeAt(0) * 7) * HOUSES.length), k: 0 };
@@ -386,6 +398,39 @@
     for (var hh = 0; hh < 2400; hh += 120) P.ell(hh + 60, 300, 110, 38 + rnd(hh) * 22, ['#8aa58a', '#6e8a6e']);
     for (var cl = 0; cl < 12; cl++) { var cx = cl * 205 + 60, cy = 40 + (cl % 3) * 26; P.ell(cx, cy, 60, 13, 'rgba(255,255,255,.85)'); P.ell(cx + 34, cy - 8, 38, 13, 'rgba(255,255,255,.85)'); P.ell(cx - 30, cy + 2, 30, 9, 'rgba(255,255,255,.7)'); }
     T.sky = sky;
+    // POC 2026-12-11: painted ElevenLabs facades + sky drawn into the same canvases once loaded (layout unchanged)
+    var PAINT = window.PASEO_PAINT || {};
+    Object.keys(PAINT).forEach(function (key) {
+      var im = new Image();
+      im.onload = function () {
+        if (key === 'arbol') {   // painted tree: 9 frames bent a little more toward the top, swaying left to right
+          var base = T.arbol.img, W0 = base.width, H0 = base.height, frames = [];
+          for (var k = 0; k < 9; k++) {
+            var amp = (k - 4) / 4 * W0 * 0.035, f = document.createElement('canvas'); f.width = W0; f.height = H0; var fx = f.getContext('2d');
+            for (var y = 0; y < H0; y += 2) { var bend = Math.pow(1 - y / H0, 2); fx.drawImage(im, 0, y / H0 * im.height, im.width, 2 / H0 * im.height, amp * bend, y, W0, 2); }
+            frames.push(f);
+          }
+          var bx = base.getContext('2d'); bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, W0, H0); bx.drawImage(frames[4], 0, 0);
+          T.arbolFrames = frames; return;
+        }
+        if (key === 'sky') {
+          var x = sky.getContext('2d'), sh = Math.round(im.width / 4); x.clearRect(0, 0, 2400, 300);
+          x.drawImage(im, 0, im.height - sh, im.width, sh, 0, 0, 1200, 300);
+          x.save(); x.translate(2400, 0); x.scale(-1, 1); x.drawImage(im, 0, im.height - sh, im.width, sh, 0, 0, 1200, 300); x.restore();
+          return;
+        }
+        var t = T[key]; if (!t) return; var c = t.img, x2 = c.getContext('2d');
+        x2.setTransform(1, 0, 0, 1, 0, 0); x2.clearRect(0, 0, c.width, c.height);
+        if (t.top) {
+          x2.drawImage(im, 0, 0, c.width, c.height);
+          var dd = x2.getImageData(0, 0, c.width, c.height).data;
+          for (var i = 0; i < t.top.length; i++) { var yy = 0; while (yy < c.height && dd[(yy * c.width + i) * 4 + 3] < 20) yy++; t.top[i] = yy; }
+        } else {   // a person sprite: fit the figure's height, feet on the bottom, centred
+          var sc = c.height * .97 / im.height, w = im.width * sc; x2.drawImage(im, (c.width - w) / 2, c.height - im.height * sc, w, im.height * sc);
+        }
+      };
+      im.src = PAINT[key];
+    });
     return T;
   }
 
@@ -414,6 +459,10 @@
         bt.addEventListener('pointerdown', on); bt.addEventListener('pointerup', off); bt.addEventListener('pointerleave', off); bt.addEventListener('pointercancel', off); }
       pad.appendChild(bt);
     });
+    g.music = new Audio(VOXB + 'musica.mp3'); g.music.loop = true; g.music.volume = .28; g.musicOn = true;
+    var mb = el('button', '', '&#9835; M&uacute;sica: on'); mb.type = 'button';
+    mb.addEventListener('click', function () { g.musicOn = !g.musicOn; mb.innerHTML = '&#9835; M&uacute;sica: ' + (g.musicOn ? 'on' : 'off'); if (g.musicOn) g.music.play().catch(function () {}); else g.music.pause(); g.stage.focus(); });
+    pad.appendChild(mb);
     pad.appendChild(el('span', 'ps-keys', '<kbd>W</kbd> <kbd>S</kbd> walk &middot; <kbd>A</kbd> <kbd>D</kbd> turn &middot; <kbd>E</kbd> select'));
     root.appendChild(pad);
     var panel = el('div', 'ps-panel'); this.roundEl = el('div', 'ps-round'); this.qEl = el('div', 'ps-q'); this.fbEl = el('div', 'ps-fb');
@@ -424,7 +473,7 @@
     this.ctx = cv.getContext('2d'); this.T = buildTextures(); this.zbuf = new Float32Array(VW);
     this.floor = canvas(FW, FH); this.fctx = this.floor.getContext('2d'); this.fimg = this.fctx.createImageData(FW, FH); this.f32 = new Uint32Array(this.fimg.data.buffer);
     this.reset(); this.t = 0; this.player = new Audio(); this.keys = {};
-    this.intro.querySelector('.ps-go').addEventListener('click', function () { g.intro.hidden = true; g.begin(); });
+    this.intro.querySelector('.ps-go').addEventListener('click', function () { g.intro.hidden = true; if (g.musicOn) g.music.play().catch(function () {}); g.begin(); });
     this.pausedBtn.addEventListener('click', function () { g.pausedBtn.hidden = true; g.stage.focus(); });
     var KEYS = { KeyW: 'fwd', ArrowUp: 'fwd', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' };
     stage.addEventListener('keydown', function (e) {
@@ -441,7 +490,7 @@
   }
   var gp = Game.prototype;
   gp.reset = function () { this.px = 2; this.py = 2; this.pa = .62; this.found = {}; };
-  gp.play = function (clip) { try { this.player.pause(); this.player.src = this.base + clip; this.player.currentTime = 0; var p = this.player.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
+  gp.play = function (clip) { try { this.player.pause(); this.player.src = VOXB + String(clip).split('/').pop(); this.player.currentTime = 0; var p = this.player.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
   gp.ding = function (ok) {
     try { var A = this.ac || (this.ac = new (window.AudioContext || window.webkitAudioContext)()), t = A.currentTime;
       (ok ? [660, 880, 1320] : [220, 180]).forEach(function (f, i) { var o = A.createOscillator(), gn = A.createGain(); o.type = ok ? 'triangle' : 'sine'; o.frequency.value = f; gn.gain.setValueAtTime(0, t + i * .09); gn.gain.linearRampToValueAtTime(.12, t + i * .09 + .02); gn.gain.exponentialRampToValueAtTime(.001, t + i * .09 + .3); o.connect(gn); gn.connect(A.destination); o.start(t + i * .09); o.stop(t + i * .09 + .35); }); } catch (e) {}
@@ -584,11 +633,13 @@
         else if (MAP[cy].charCodeAt(cx) === 112) {   // the plaza: big pale slabs and a red ring round the fountain
           var dd = Math.sqrt((wx - 11) * (wx - 11) + (wy - 11) * (wy - 11));
           if (dd < 2.2 && dd > 1.9) { r = 170; g = 120; b = 90; }
+          else if (TILES.plaza) { var tp = tile('plaza', wx, wy); r = tp[0]; g = tp[1]; b = tp[2]; }
           else { var a = wx * 1.5, c = wy * 1.5, fa = a - Math.floor(a), fc = c - Math.floor(c), v = (rnd(Math.floor(a) * 7 + Math.floor(c) * 13) * 18) | 0;
             if (fa < .05 || fc < .05) { r = 160; g = 146; b = 120; } else { r = 213 + v; g = 199 + v; b = 169 + v; } }
         } else {
           var walk = (ux < .2 && solid(cx - 1, cy)) || (ux > .8 && solid(cx + 1, cy)) || (uy < .2 && solid(cx, cy - 1)) || (uy > .8 && solid(cx, cy + 1));
           if (walk) { var e2 = wx * 2 + wy * 2, fe = e2 - Math.floor(e2); if (fe < .06) { r = 150; g = 138; b = 112; } else { r = 214; g = 200; b = 168; } }
+          else if (TILES.calle) { var tc = tile('calle', wx, wy); r = tc[0]; g = tc[1]; b = tc[2]; }
           else { var rowc = Math.floor(wy * 5), q = wx * 5 + (rowc & 1) * .5, fq = q - Math.floor(q), fr = wy * 5 - rowc, w2 = (rnd(Math.floor(q) * 3 + rowc * 11) * 26) | 0;
             if (fq < .12 || fr < .14) { r = 112; g = 98; b = 76; } else { var sh = 1 - Math.abs(fq - .56) * .35; r = (155 + w2) * sh; g = (139 + w2) * sh; b = (111 + w2) * sh; } }
         }
@@ -634,6 +685,7 @@
       if (Math.abs(a) > FOV) return;
       var dist = q.d * Math.cos(a); if (dist < .25) return;
       var sx = VW / 2 + Math.tan(a) * proj, size = proj / dist * SPR_H[q.s.t], img = T[q.s.t].img;
+      if (q.s.t === 'arbol' && T.arbolFrames) { var ph = Date.now() / 900 + q.s.x * 1.7 + q.s.y * 0.9, fr = T.arbolFrames.length; img = T.arbolFrames[Math.floor(((Math.sin(ph) + 1) / 2) * (fr - 1) + .5)]; }   // POC: the painted tree sways
       var x0 = Math.floor(sx - size / 2), y1 = HOR + CAMH * proj / dist, y0 = y1 - size;
       for (var x = Math.max(0, x0 - (x0 & 1)); x < Math.min(VW, x0 + size); x += 2) { if (g.zbuf[x] < dist) continue; var u = Math.floor((x - x0) / size * img.width); if (u < 0 || u >= img.width) continue; c.drawImage(img, u, 0, 1, img.height, x, y0, 2, size); }
     });
